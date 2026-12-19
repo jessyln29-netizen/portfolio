@@ -1,4 +1,5 @@
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, Link, useSearchParams } from "react-router-dom";
+import { CaseHeaderA, CaseHeaderB } from "../components/CaseHeader";
 import { motion } from "framer-motion";
 import { getProject, projects, aiProjects, methodProjects, type CaseSection } from "../data/projects";
 import Reveal from "../components/Reveal";
@@ -71,6 +72,9 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const project = getProject(id);
+  const [params] = useSearchParams();
+  const opcao = params.get("opcao") === "2" ? 2 : 1;
+  const hasSwitch = params.has("opcao");
 
   if (!project) {
     return (
@@ -101,39 +105,33 @@ export default function ProjectDetail() {
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       style={{ paddingBottom: 40 }}
     >
-      <div className="back-bar">
-        <button className="back-btn" onClick={() => navigate(isMethod ? "/#metodos-ia" : isAi ? "/#projetos-ia" : "/#trabalho")}>
-          <ArrowLeft /> Voltar para projetos
-        </button>
-      </div>
-
-      <div className="pd-head">
-        <div className="pd-head-main">
-          <p className="card-kicker">{project.kicker}</p>
-          <h1 className="pd-title">{project.name}</h1>
-          {project.summary.split("\n\n").map((para, i) => (
-            <p className="pd-summary" key={i}>
-              {para}
-            </p>
+      {hasSwitch && (
+        <div className="ch-switch" role="group" aria-label="Comparar opções de cabeçalho">
+          {[1, 2].map((n) => (
+            <button key={n} type="button" className={opcao === n ? "is-active" : ""} onClick={() => navigate(`/projeto/${project.id}?opcao=${n}`, { replace: true })}>
+              Opção {n}
+            </button>
           ))}
         </div>
-        <div className="pd-meta-row">
-          {project.meta.map((m) => (
-            <div key={m.label}>
-              <strong>{m.label}</strong>
-              {m.value}
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
+      {(() => {
+        const H = opcao === 2 ? CaseHeaderB : CaseHeaderA;
+        const go = (p: { id: string }) => navigate(`/projeto/${p.id}${hasSwitch ? `?opcao=${opcao}` : ""}`);
+        return (
+          <H
+            key={project.id}
+            project={project}
+            index={index}
+            total={all.length}
+            onBack={() => navigate(isMethod ? "/#metodos-ia" : isAi ? "/#projetos-ia" : "/#trabalho")}
+            onPrev={() => go(all[(index - 1 + all.length) % all.length])}
+            onNext={() => go(next)}
+          />
+        );
+      })()}
 
       {rich ? (
         <>
-          {project.heroImage && (
-            <Reveal className="cs-hero">
-              <img src={project.heroImage} alt={project.heroImageAlt ?? project.name} />
-            </Reveal>
-          )}
           {project.sections!.map((s, i) => (
             <CaseSectionBlock s={s} key={i} />
           ))}
@@ -189,7 +187,7 @@ export default function ProjectDetail() {
       {project.appCta && <AppCta {...project.appCta} />}
 
       <div className="pd-nav-next">
-        <button className="back-btn" onClick={() => navigate(`/projeto/${next.id}`)}>
+        <button className="back-btn" onClick={() => navigate(`/projeto/${next.id}${hasSwitch ? `?opcao=${opcao}` : ""}`)}>
           Ver {next.name} <ArrowRight />
         </button>
       </div>
