@@ -16,7 +16,7 @@ function ScrollManager() {
       const attempt = () => {
         const el = document.getElementById(id);
         if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 88, behavior: "smooth" });
         } else if (tries++ < 20) {
           timer = window.setTimeout(attempt, 50);
         }

@@ -69,11 +69,38 @@ export default function Nav() {
     return () => window.removeEventListener("resize", measure);
   }, [target]);
 
+  const headerRef = useRef<HTMLElement>(null);
+
+  /* Fecha o menu ao trocar de página, com Esc ou com um toque fora dele. */
+  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
-    if (location.pathname !== "/") navigate(`/#${id}`);
-    else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`);
+      return;
+    }
+    /* Espera o menu fechar antes de rolar, para o destino não se mover. */
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
   };
 
   const home = (e: React.MouseEvent) => {
@@ -84,7 +111,7 @@ export default function Nav() {
   };
 
   return (
-    <header className="site-nav">
+    <header className="site-nav" ref={headerRef}>
       <div className="lg-nav">
         <a className="nav-mark" href="/" onClick={home}>
           Jéssica <span>Nascimento</span>
@@ -126,7 +153,9 @@ export default function Nav() {
         <div className="lg-actions">
           <ThemeToggle />
           <button
+            type="button"
             className="nav-burger"
+            aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -140,7 +169,9 @@ export default function Nav() {
 
       {open && (
         <motion.nav
+          id="menu-mobile"
           className="mobile-menu"
+          aria-label="Menu"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
