@@ -115,69 +115,79 @@ function CollapsingCards({ list }: { list: Project[] }) {
   );
 }
 
-/* ---------- Métodos IA: título à esquerda, tela no centro, texto à direita ---------- */
+/* ---------- Métodos IA: painel de destaque ---------- */
 export function MetodosIA() {
   const navigate = useNavigate();
   const p = methodProjects[0];
   if (!p) return null;
   const ease = [0.22, 1, 0.36, 1] as const;
+  const open = () => navigate(`/projeto/${p.id}`);
+  const up = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-80px" },
+    transition: { duration: 0.7, delay, ease },
+  });
   return (
-    <section id="metodos-ia" className="mx">
-      <div className="mx-glow" aria-hidden="true" />
-      <div className="mx-wrap">
-        <div className="mx-left">
-          <Reveal>
-            <h2 className="section-title mx-heading">Métodos IA</h2>
-          </Reveal>
-          <motion.p
-            className="mx-title"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, ease }}
-          >
-            <b>O método por trás</b> dos meus projetos
-          </motion.p>
-        </div>
+    <section id="metodos-ia" className="mx2">
+      <div className="wrap">
+        <div className="mx2-card">
+          <div className="mx2-grid" aria-hidden="true" />
+          <div className="mx2-glow" aria-hidden="true" />
 
-        <div className="mx-center">
-          <motion.button
-            type="button"
-            className="mx-device"
-            onClick={() => navigate(`/projeto/${p.id}`)}
-            aria-label={`Abrir o caso ${p.name}`}
-            initial={{ opacity: 0, scale: 0.9, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ type: "spring", stiffness: 110, damping: 18 }}
-            whileHover={{ y: -6 }}
-          >
-            <span className="mx-screen">
+          <div className="mx2-copy">
+            <motion.p className="mx2-eyebrow" {...up(0)}>
+              <i aria-hidden="true" /> 02 · Como eu trabalho com IA
+            </motion.p>
+            <motion.h2 className="section-title mx2-title" {...up(0.06)}>
+              Métodos IA
+            </motion.h2>
+            <motion.p className="mx2-role" {...up(0.12)}>
+              <b>O método por trás</b> dos meus projetos
+            </motion.p>
+            <motion.p className="mx2-text" {...up(0.18)}>
+              Como organizo a IA em processos. Mais do que uma ferramenta, este caso mostra como eu penso: antes de pedir
+              qualquer coisa à IA, organizo o processo, escrevo o método e decido onde a decisão continua sendo humana.
+            </motion.p>
+            <motion.ul className="mx2-chips" aria-label="O que o Sobrinho organiza" {...up(0.24)}>
+              {["Agentes", "Workflows", "Skills", "Personas"].map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </motion.ul>
+            <motion.div {...up(0.3)}>
+              <button type="button" className="hm-btn hm-btn-primary mx2-btn" onClick={open}>
+                Ver o caso {p.name} <ArrowUpRight />
+              </button>
+            </motion.div>
+          </div>
+
+          <div className="mx2-visual">
+            <motion.button
+              type="button"
+              className="mx2-device"
+              onClick={open}
+              aria-label={`Abrir o caso ${p.name}`}
+              initial={{ opacity: 0, x: 60, rotate: -2 }}
+              whileInView={{ opacity: 1, x: 0, rotate: -2 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ type: "spring", stiffness: 90, damping: 18 }}
+              whileHover={{ rotate: 0, y: -6 }}
+            >
+              <span className="mx2-bar" aria-hidden="true"><i /><i /><i /></span>
               <img src={sbAgentes} alt="Sobrinho: lista de agentes de design e a configuração do agente estrategista de produto" />
-            </span>
-          </motion.button>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3, ease }}
-          >
-            <button type="button" className="hm-btn hm-btn-primary mx-btn" onClick={() => navigate(`/projeto/${p.id}`)}>
-              Ver o caso {p.name} <ArrowUpRight />
-            </button>
-          </motion.div>
+            </motion.button>
+            <motion.span
+              className="mx2-badge glass"
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 0.7 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 240, damping: 16, delay: 0.45 }}
+            >
+              <b>10</b> agentes de design
+            </motion.span>
+          </div>
         </div>
-
-        <motion.p
-          className="mx-text"
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, delay: 0.1, ease }}
-        >
-          Como organizo a IA em processos. Mais do que uma ferramenta, este caso mostra como eu penso: antes de pedir
-          qualquer coisa à IA, organizo o processo, escrevo o método e decido onde a decisão continua sendo humana.
-        </motion.p>
       </div>
     </section>
   );
