@@ -127,18 +127,17 @@ export function MetodosIA() {
       <div className="mx-wrap">
         <div className="mx-left">
           <Reveal>
-            <span className="mx-chip">Métodos IA</span>
+            <h2 className="section-title mx-heading">Métodos IA</h2>
           </Reveal>
-          <motion.h2
+          <motion.p
             className="mx-title"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.9, ease }}
           >
-            <span>O método por trás</span>
-            <span>dos meus projetos</span>
-          </motion.h2>
+            <b>O método por trás</b> dos meus projetos
+          </motion.p>
         </div>
 
         <div className="mx-center">
