@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import { projects, aiProjects, methodProjects, type Project } from "../data/projects";
+import sbAgentes from "../assets/sb-agentes.webp";
 
 const ArrowUpRight = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -114,67 +115,70 @@ function CollapsingCards({ list }: { list: Project[] }) {
   );
 }
 
-/* ---------- Métodos IA: título dividido com a imagem no vão ---------- */
+/* ---------- Métodos IA: título à esquerda, tela no centro, texto à direita ---------- */
 export function MetodosIA() {
   const navigate = useNavigate();
   const p = methodProjects[0];
   if (!p) return null;
+  const ease = [0.22, 1, 0.36, 1] as const;
   return (
-    <section id="metodos-ia" className="split-hero">
-      <div className="split-sky" aria-hidden="true" />
-      <div className="wrap">
-        <Reveal className="split-label">
-          <h2 className="section-title">Métodos IA</h2>
-          <span className="section-num">02 · Como eu trabalho com IA</span>
-        </Reveal>
-
-        <motion.div
-          className="split-line"
-          initial="closed"
-          whileInView="open"
-          viewport={{ once: true, margin: "-120px" }}
-        >
-          <motion.span
-            className="split-word"
-            variants={{ closed: { x: 60, opacity: 0 }, open: { x: 0, opacity: 1 } }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+    <section id="metodos-ia" className="mx">
+      <div className="mx-glow" aria-hidden="true" />
+      <div className="mx-wrap">
+        <div className="mx-left">
+          <Reveal>
+            <span className="mx-chip">Métodos IA</span>
+          </Reveal>
+          <motion.h2
+            className="mx-title"
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.9, ease }}
           >
-            O método por trás
-          </motion.span>
+            <span>O método por trás</span>
+            <span>dos meus projetos</span>
+          </motion.h2>
+        </div>
 
+        <div className="mx-center">
           <motion.button
             type="button"
-            className="split-gap"
+            className="mx-device"
             onClick={() => navigate(`/projeto/${p.id}`)}
             aria-label={`Abrir o caso ${p.name}`}
-            variants={{ closed: { width: 0, opacity: 0, rotate: -6 }, open: { width: "var(--gap-w)", opacity: 1, rotate: -3 } }}
-            transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.15 }}
-            whileHover={{ rotate: 0, scale: 1.03 }}
+            initial={{ opacity: 0, scale: 0.9, y: 30 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ type: "spring", stiffness: 110, damping: 18 }}
+            whileHover={{ y: -6 }}
           >
-            <img src={p.cover} alt={p.coverAlt} />
-            <span className="split-pill">
-              {p.name} <ArrowUpRight />
+            <span className="mx-screen">
+              <img src={sbAgentes} alt="Sobrinho: lista de agentes de design e a configuração do agente estrategista de produto" />
             </span>
           </motion.button>
-
-          <motion.span
-            className="split-word"
-            variants={{ closed: { x: -60, opacity: 0 }, open: { x: 0, opacity: 1 } }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3, ease }}
           >
-            dos meus projetos
-          </motion.span>
-        </motion.div>
+            <button type="button" className="hm-btn hm-btn-primary mx-btn" onClick={() => navigate(`/projeto/${p.id}`)}>
+              Ver o caso {p.name} <ArrowUpRight />
+            </button>
+          </motion.div>
+        </div>
 
-        <Reveal className="split-foot">
-          <p>
-            Como organizo a IA em processos. Mais do que uma ferramenta, este caso mostra como eu penso: antes de pedir
-            qualquer coisa à IA, organizo o processo, escrevo o método e decido onde a decisão continua sendo humana.
-          </p>
-          <button type="button" className="hm-btn hm-btn-primary" onClick={() => navigate(`/projeto/${p.id}`)}>
-            Ver o caso {p.name} <ArrowUpRight />
-          </button>
-        </Reveal>
+        <motion.p
+          className="mx-text"
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.9, delay: 0.1, ease }}
+        >
+          Como organizo a IA em processos. Mais do que uma ferramenta, este caso mostra como eu penso: antes de pedir
+          qualquer coisa à IA, organizo o processo, escrevo o método e decido onde a decisão continua sendo humana.
+        </motion.p>
       </div>
     </section>
   );
