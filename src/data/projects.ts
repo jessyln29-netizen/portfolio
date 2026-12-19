@@ -77,6 +77,19 @@ import ezSlide13 from "../assets/ez-slide13.webp";
 import ezSlide14 from "../assets/ez-slide14.webp";
 import ezSlide15 from "../assets/ez-slide15.webp";
 
+import sbCover from "../assets/sb-cover.webp";
+import sbHero from "../assets/sb-hero.webp";
+import sbWorkflow from "../assets/sb-workflow.webp";
+import sbEscopo from "../assets/sb-escopo.webp";
+import sbEtapa from "../assets/sb-etapa.webp";
+import sbAgentes from "../assets/sb-agentes.webp";
+import sbArquivo from "../assets/sb-arquivo.webp";
+import sbSkills from "../assets/sb-skills.webp";
+import sbPersonas from "../assets/sb-personas.webp";
+import sbRun from "../assets/sb-run.webp";
+import sbMenu from "../assets/sb-menu.webp";
+import sbCelular from "../assets/sb-celular.webp";
+
 export type ProjectBlock =
   | { label: string; paragraphs: string[] }
   | { label: string; items: string[] };
@@ -382,6 +395,237 @@ export const projects: Project[] = [
 
 /** Projetos criados com apoio de IA (seção "Projetos IA"). Adicione aqui. */
 export const aiProjects: Project[] = [
+  {
+    id: "sobrinho",
+    name: "Sobrinho",
+    tag: "IA aplicada · Design Engineering",
+    cover: sbCover,
+    coverAlt: "Capa do Sobrinho: o rosto do mascote, um cartão do workflow validar-feature e telas da plataforma no computador e no celular",
+    kicker: "Meu processo de produto transformado em um time de agentes de IA.",
+    cardDesc:
+      "Plataforma de workflows, agentes, skills e personas sintéticas que roda no Claude Code com um comando.",
+    summary:
+      "Eu usava IA todos os dias no meu trabalho de PO e designer, e todos os dias explicava tudo de novo: quem é o público, qual o formato, o que já tinha sido decidido. Cada conversa começava do zero e o resultado dependia de quanto contexto eu lembrava de colar.\n\nO Sobrinho é a resposta a esse problema. É uma plataforma onde eu monto, de forma visual, um time de agentes de IA para o dia a dia de produto: workflows para cada etapa do meu processo, agentes com papel definido, skills com os meus métodos e personas sintéticas para levantar hipóteses. Com um botão, tudo vira um pacote para o Claude Code, e um comando coloca o time para trabalhar.\n\nMais do que uma ferramenta, este caso mostra como eu penso: antes de pedir qualquer coisa à IA, organizo o processo, escrevo o método e decido onde a decisão continua sendo humana.",
+    meta: [
+      {
+        label: "Meu papel",
+        value:
+          "Idealização e produto · Product Design · Design Engineering\nPesquisa de boas práticas · Arquitetura da informação · UI · Prototipação funcional",
+      },
+      { label: "Tipo", value: "Plataforma pessoal · Ferramenta de trabalho para designers e POs" },
+      {
+        label: "IA no processo",
+        value:
+          "Claude: construção da interface, pesquisa e revisão\nClaude Code: execução dos workflows gerados pela plataforma",
+      },
+      { label: "Ano", value: "2026" },
+    ],
+    heroImage: sbHero,
+    heroImageAlt:
+      "Sobrinho em três telas: o workflow validar-feature, a biblioteca de agentes e a versão de celular com o menu de vidro",
+    sections: [
+      {
+        kicker: "Ponto de partida",
+        title: "Explicar tudo de novo, todos os dias",
+        paragraphs: [
+          "Meu trabalho passa pelas mesmas etapas em quase todo projeto: escopo vindo da liderança, mapeamento das áreas impactadas, pesquisa, discovery, personas, jornada, ideação, referências e design system, telas, QA, apresentação da primeira versão, correções, handoff e quebra em tasks.",
+          "Mesmo assim, o jeito de pedir ajuda à IA não se repetia. Cada conversa era um começo do zero, e a qualidade da entrega variava conforme o dia e o contexto que eu lembrava de passar.",
+        ],
+        compare: [
+          {
+            title: "Como eu usava a IA",
+            tone: "no",
+            items: [
+              "Um chat genérico para tudo",
+              "Contexto colado à mão a cada conversa",
+              "Formato de entrega diferente toda vez",
+              "Nenhum ponto claro de revisão humana",
+            ],
+          },
+          {
+            title: "Como passei a usar",
+            tone: "yes",
+            items: [
+              "Um time com papéis definidos",
+              "Métodos escritos uma vez e reaproveitados",
+              "Entregas no mesmo padrão, com checagem",
+              "Etapas que param e pedem minha aprovação",
+            ],
+          },
+        ],
+        quote: "O problema não era a ferramenta. Era a falta de organização.",
+      },
+      {
+        kicker: "Antes de desenhar",
+        title: "Estudar como a IA decide",
+        paragraphs: [
+          "Antes de escrever qualquer agente, pesquisei como o Claude escolhe e executa tarefas. A documentação da Anthropic sobre subagentes e skills mostrou algo decisivo: o Claude decide qual agente ou skill usar pela descrição. Uma frase vaga como “ajuda com pesquisa” não funciona; uma frase como “use para sintetizar entrevistas e separar evidência de hipótese”, sim.",
+          "Também estudei guias de estrutura de prompt e o que a Nielsen Norman Group fala sobre usuários sintéticos. Desses estudos saíram as regras que guiam toda a plataforma.",
+        ],
+        bullets: [
+          "Começar pela solução mais simples e compor peças pequenas",
+          "Descrição curta e específica decide quando cada peça é usada",
+          "Cada agente com papel, entradas, processo, entrega, limites e checagem",
+          "Skills enxutas: dizer só o que a IA ainda não sabe",
+          "Persona sintética serve para hipótese, nunca para decisão final",
+        ],
+      },
+      {
+        kicker: "O conceito",
+        title: "A IA como um time, não como um chat",
+        image: sbWorkflow,
+        imageAlt: "Workflow validar-feature no Sobrinho: entrevista sintética e análise heurística alimentando a síntese dos achados e o relatório de decisão",
+        caption: "O workflow validar-feature: duas etapas em paralelo, uma síntese que para e pede aprovação e um relatório final.",
+        layout: "imageFull",
+        paragraphs: [
+          "O Sobrinho organiza o trabalho em quatro peças que se combinam. Cada uma tem uma função clara, e é essa separação que permite reaproveitar e revisar o que a IA faz.",
+        ],
+        bullets: [
+          "Workflows (12): fluxos visuais, um para cada etapa do meu processo, mais fluxos avulsos",
+          "Agentes (10): especialistas como estrategista de produto, pesquisador de UX, designer de interação e redator",
+          "Skills (39): os meus métodos, como roteiro de entrevista, análise heurística, user stories e handoff",
+          "Personas sintéticas (3): perfis para entrevistas simuladas que levantam hipóteses",
+        ],
+      },
+      {
+        kicker: "Do processo ao sistema",
+        title: "Cada etapa do meu processo virou um workflow",
+        image: sbEtapa,
+        imageAlt: "Workflow de escopo com a etapa selecionada: quem executa, persona, skills usadas e opção de parar para aprovação",
+        caption: "Cada etapa define quem executa, com qual método, se usa persona e se para para eu aprovar.",
+        layout: "imageFull",
+        paragraphs: [
+          "Mapeei o meu processo real em 11 workflows: escopo, áreas impactadas, pesquisa, discovery, definição, referências e design system, telas, QA das telas, apresentação da V1, entrega aos devs e tasks.",
+          "Em cada etapa eu escolho o agente que executa, as skills que ele segue, a persona que serve de contexto e o tipo de entrega. As etapas se ligam por dependência, e as que rodam em paralelo ficam na mesma rodada.",
+          "A decisão mais importante foi o ponto de aprovação: em etapas críticas, o fluxo para, mostra o resultado e só segue com o meu ok. A IA acelera, mas a decisão continua sendo minha.",
+        ],
+      },
+      {
+        kicker: "Agentes",
+        title: "Agente é papel, não prompt",
+        image: sbAgentes,
+        imageAlt: "Biblioteca de agentes com o formulário do estrategista de produto: quando usar, papel e missão, o que recebe e como trabalha",
+        caption: "Cada agente tem campos fixos, e o “quando usar” é a frase que faz o Claude chamar o agente certo.",
+        layout: "imageFull",
+        paragraphs: [
+          "A primeira versão dos agentes tinha só uma frase de instrução. Depois da pesquisa, reescrevi os 10 com uma estrutura completa, para que cada um tenha um papel claro e saiba onde parar.",
+        ],
+        bullets: [
+          "Quando usar: a frase que decide quando o agente é chamado",
+          "Papel e missão, em poucas frases",
+          "O que recebe e como trabalha, passo a passo",
+          "O que entrega, com formato definido",
+          "O que não faz e quando parar para perguntar",
+          "Checagem antes de entregar e com quem colabora",
+          "Ferramentas e modelo de cada agente",
+        ],
+      },
+      {
+        kicker: "Por baixo da interface",
+        title: "Tudo vira arquivo que o Claude Code entende",
+        image: sbArquivo,
+        imageAlt: "Arquivo gerado para o agente estrategista-de-produto, com nome, descrição, ferramentas e corpo dividido em seções",
+        caption: "O formulário gera o arquivo do agente no formato do Claude Code, pronto para usar.",
+        layout: "imageFull",
+        paragraphs: [
+          "A interface é visual, mas o resultado é técnico: cada agente vira um arquivo em .claude/agents, cada skill um SKILL.md em .claude/skills e cada workflow um comando em .claude/commands.",
+          "Escolhi esse formato porque ele é aberto e revisável. Qualquer pessoa do time consegue ler, ajustar e versionar o que a IA vai seguir.",
+        ],
+      },
+      {
+        kicker: "Skills",
+        title: "O método escrito uma vez",
+        image: sbSkills,
+        imageAlt: "Biblioteca de skills com a skill leitura-de-escopo: o que faz e quando usar, passo a passo e modelo de entrega",
+        caption: "Cada skill tem passo a passo, modelo de entrega, regras e checagem final.",
+        layout: "imageFull",
+        paragraphs: [
+          "Agente e skill são coisas diferentes: o agente é quem faz, a skill é como se faz. Essa separação permite que o mesmo método seja usado por agentes diferentes.",
+          "As 39 skills seguem o guia oficial de skills da Anthropic: descrição em terceira pessoa dizendo o que faz e quando usar, passos numerados, um modelo de entrega que a IA adapta com bom senso, regras e uma checagem final que ela confere antes de entregar.",
+        ],
+      },
+      {
+        kicker: "Personas sintéticas",
+        title: "Hipótese, nunca evidência",
+        image: sbPersonas,
+        imageAlt: "Biblioteca de personas sintéticas com perfil, objetivo, dores e jeito de falar",
+        layout: "imageFull",
+        paragraphs: [
+          "As personas sintéticas servem para entrevistas simuladas e para dar contexto a avaliações. Elas ajudam a chegar mais preparada na pesquisa com pessoas reais, mas não a substituem.",
+          "Essa regra está escrita na plataforma: todo arquivo de persona avisa que o que ela diz é hipótese, e os workflows marcam como hipótese tudo o que vem dela.",
+        ],
+        quote: "Persona sintética gera hipótese, nunca evidência.",
+      },
+      {
+        kicker: "Do protótipo ao dia a dia",
+        title: "Um botão, um pacote, um comando",
+        image: sbRun,
+        imageAlt: "Cartão Rodar no Claude Code com o comando do workflow e o botão copiar",
+        caption: "Cada workflow mostra o comando para rodar no Claude Code.",
+        layout: "imageRight",
+        paragraphs: [
+          "O botão Baixar pacote gera um arquivo com a biblioteca inteira: agentes, skills, personas, os comandos de todos os workflows, um modelo de briefing e um README explicando como instalar.",
+          "No projeto, basta descompactar, escrever o briefing e rodar o comando do workflow. O Claude chama cada agente na ordem do fluxograma, salva os resultados e para onde eu pedi aprovação.",
+        ],
+      },
+      {
+        kicker: "Decisões de interface",
+        title: "Cortar para lapidar",
+        image: sbMenu,
+        imageAlt: "Menu lateral de vidro do Sobrinho com o rosto do mascote no topo e o item Agentes ativo",
+        caption: "O menu de vidro: nomes sempre visíveis, negrito só no item ativo.",
+        layout: "imageRight",
+        paragraphs: [
+          "A primeira versão tinha projetos, etapas, memória, entregas e tasks. Eu me empolguei. Para lapidar a estrutura, escondi tudo e deixei só a biblioteca: workflows, agentes, skills e personas. Os dados ficaram guardados para voltar depois.",
+          "Na interface, tirei a cara de IA, testei esquemas de cor lado a lado e escolhi o Indigo Harbor, um tema escuro com azul-índigo. Usei os tokens do shadcn/ui como base, levei a lista de workflows para um submenu e criei um menu lateral de vidro, centralizado, com nomes sempre visíveis.",
+          "Também revisei acessibilidade no caminho, como o contraste de botões desativados, e testei cada mudança em várias larguras de tela.",
+        ],
+      },
+      {
+        kicker: "O nome",
+        title: "Por que Sobrinho",
+        image: sbCelular,
+        imageAlt: "Sobrinho no celular: tela de Agentes com a barra de menu de vidro na parte de baixo",
+        caption: "No celular, o menu vira uma barra embaixo, com o item ativo saltando para cima.",
+        layout: "imageLeft",
+        paragraphs: [
+          "Todo mundo tem um sobrinho que resolve tudo: arruma o Wi-Fi, edita o vídeo, faz o logo da empresa do tio. No mercado, isso virou o “efeito sobrinho”: entrega rápida, mas sem estratégia.",
+          "A IA é o novo sobrinho, e corre o mesmo risco. O nome assume esse arquétipo e responde à crítica: o Sobrinho dá à IA o que faltava, papel, método e alguém que decide.",
+        ],
+        quote: "O sobrinho, agora com método.",
+      },
+      {
+        kicker: "Aprendizados",
+        title: "O que construir o Sobrinho me ensinou",
+        bullets: [
+          "Organização vem antes da ferramenta: processo claro gera resultado consistente",
+          "Agente é papel, não prompt: sem limites claros, ele vira um chat genérico",
+          "Método não é agente: um é quem faz, o outro é como se faz",
+          "A descrição decide: a IA escolhe quem chamar pelo texto do quando usar",
+          "Cortar também é design: menos estrutura deixou o essencial mais forte",
+          "A IA acelera, mas as decisões de produto e de interface continuam sendo minhas",
+        ],
+        quote: "IA sem organização é atalho. Com organização, vira processo.",
+      },
+      {
+        kicker: "Próximos passos",
+        title: "Do protótipo para o uso real",
+        paragraphs: [
+          "Agora o foco é usar o Sobrinho no dia a dia: rodar os workflows em projetos reais, ajustar o que não sair bom e preencher as skills com exemplos dos meus próprios casos, para que as entregas fiquem cada vez mais no meu padrão.",
+        ],
+      },
+    ],
+    galleryTitle: "A plataforma, tela a tela",
+    gallery: [
+      { id: 1, title: "Workflow validar-feature", description: "Etapas em paralelo, síntese com aprovação e relatório", imageSrc: sbWorkflow },
+      { id: 2, title: "Editando uma etapa", description: "Agente, persona, skills e ponto de aprovação", imageSrc: sbEtapa },
+      { id: 3, title: "Workflow de escopo", description: "A primeira etapa do meu processo real", imageSrc: sbEscopo },
+      { id: 4, title: "Biblioteca de agentes", description: "10 especialistas com estrutura completa", imageSrc: sbAgentes },
+      { id: 5, title: "Arquivo gerado", description: "O agente no formato do Claude Code", imageSrc: sbArquivo },
+      { id: 6, title: "Biblioteca de skills", description: "39 métodos com modelo e checagem", imageSrc: sbSkills },
+      { id: 7, title: "Personas sintéticas", description: "Perfis para levantar hipóteses", imageSrc: sbPersonas },
+    ],
+  },
   {
     id: "ezcall",
     name: "EzCall",
