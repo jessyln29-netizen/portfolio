@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "Sobre", id: "sobre" },
@@ -12,19 +13,67 @@ const links = [
   { label: "Contato", id: "contato" },
 ];
 
+/* Mola com leve ultrapassagem, como a lente do tab bar de vidro. */
+const spring = { type: "spring" as const, stiffness: 420, damping: 22, mass: 0.9 };
+
 export default function Nav() {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<number | null>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const [box, setBox] = useState<{ x: number; w: number } | null>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+
+  const target = hover ?? active;
+
+  /* Seção visível no momento: a lente descansa sobre ela. */
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActive(null);
+      return;
+    }
+    const els = links.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(links.findIndex((l) => l.id === e.target.id));
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    const onTop = () => {
+      if (window.scrollY < 200) setActive(null);
+    };
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, [location.pathname]);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (target === null) return;
+      const el = itemRefs.current[target];
+      const wrap = linksRef.current;
+      if (!el || !wrap) return;
+      const a = el.getBoundingClientRect();
+      const b = wrap.getBoundingClientRect();
+      setBox({ x: a.left - b.left, w: a.width });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [target]);
 
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
-    if (location.pathname !== "/") {
-      navigate(`/#${id}`);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }
+    if (location.pathname !== "/") navigate(`/#${id}`);
+    else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const home = (e: React.MouseEvent) => {
@@ -36,29 +85,57 @@ export default function Nav() {
 
   return (
     <header className="site-nav">
-      <div className="nav-pill">
+      <div className="lg-nav">
         <a className="nav-mark" href="/" onClick={home}>
           Jéssica <span>Nascimento</span>
         </a>
 
-        <nav className="links">
-          {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
+        <div className="lg-links" ref={linksRef} onMouseLeave={() => setHover(null)}>
+          {box && (
+            <motion.span
+              className="lg-lens"
+              aria-hidden="true"
+              initial={false}
+              animate={{ x: box.x - 6, width: box.w + 12, opacity: target === null ? 0 : 1, scale: target === null ? 0.92 : 1 }}
+              transition={spring}
+            >
+              <span className="lg-lens-rim" />
+            </motion.span>
+          )}
+          <nav className="links" aria-label="Seções">
+            {links.map((l, i) => (
+              <a
+                key={l.id}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                href={`#${l.id}`}
+                onClick={go(l.id)}
+                onMouseEnter={() => setHover(i)}
+                onFocus={() => setHover(i)}
+                onBlur={() => setHover(null)}
+                className={target === i ? "on" : ""}
+                aria-current={active === i ? "true" : undefined}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-        <button
-          className="nav-burger"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className={open ? "open" : ""} />
-          <span className={open ? "open" : ""} />
-          <span className={open ? "open" : ""} />
-        </button>
+        <div className="lg-actions">
+          <ThemeToggle />
+          <button
+            className="nav-burger"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className={open ? "open" : ""} />
+            <span className={open ? "open" : ""} />
+            <span className={open ? "open" : ""} />
+          </button>
+        </div>
       </div>
 
       {open && (

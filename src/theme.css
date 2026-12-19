@@ -1,0 +1,147 @@
+/* =====================================================================
+   TEMA INDIGO HARBOR · claro e escuro · LIQUID GLASS · INTER
+   Primary #6A8DD8 · Destructive #CD6E7B
+   ===================================================================== */
+:root,
+:root[data-theme="dark"]{
+  --paper: #050505;
+  --paper-deep: #0E0E10;
+  --ink: #F2F2F7;
+  --ink-soft: #BDBEC8;
+  --muted: #8B8D98;
+  --accent: #6A8DD8;
+  --accent-ink: #8AA6E4;
+  --accent-deep: #0A0A0A;
+  --line: #262626;
+  --white: #FFFFFF;
+  --destructive: #CD6E7B;
+  --on-accent: #FFFFFF;
+
+  --glass-bg: rgba(255,255,255,0.055);
+  --glass-bg-strong: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-hi: rgba(255,255,255,0.28);
+  --glass-blur: blur(18px) saturate(170%);
+  --glass-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(255,255,255,0.04), 0 24px 48px -28px rgba(0,0,0,0.9);
+  --nav-bg: rgba(18,20,28,0.46);
+  --nav-ring: rgba(255,255,255,0.07);
+  --panel: rgba(10,10,12,0.55);
+  --grid-line: rgba(255,255,255,0.035);
+  --amb-a: rgba(106,141,216,0.30);
+  --amb-b: rgba(205,110,123,0.16);
+  --amb-c: rgba(106,141,216,0.16);
+  --shadow-deep: 0 30px 60px -30px rgba(0,0,0,0.95);
+  color-scheme: dark;
+}
+:root[data-theme="light"]{
+  --paper: #FAFAFC;
+  --paper-deep: #F1F2F6;
+  --ink: #0A0A0A;
+  --ink-soft: #3E424D;
+  --muted: #6B6F7B;
+  --accent: #6A8DD8;
+  --accent-ink: #4A6BC0;
+  --accent-deep: #FFFFFF;
+  --line: #E5E5E5;
+  --white: #FFFFFF;
+  --destructive: #C2566A;
+  --on-accent: #FFFFFF;
+
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-bg-strong: rgba(255,255,255,0.80);
+  --glass-border: rgba(10,10,20,0.08);
+  --glass-hi: rgba(255,255,255,0.95);
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(10,10,20,0.03), 0 20px 40px -26px rgba(20,30,70,0.28);
+  --nav-bg: rgba(255,255,255,0.55);
+  --nav-ring: rgba(10,10,20,0.06);
+  --panel: rgba(255,255,255,0.6);
+  --grid-line: rgba(10,10,20,0.045);
+  --amb-a: rgba(106,141,216,0.22);
+  --amb-b: rgba(205,110,123,0.12);
+  --amb-c: rgba(106,141,216,0.12);
+  --shadow-deep: 0 30px 60px -32px rgba(20,30,70,0.35);
+  color-scheme: light;
+}
+
+body{ background: var(--paper); color: var(--ink); transition: background-color .35s ease, color .35s ease; }
+
+/* ---------- Inter em todo o site (os style guides de cada produto mantêm as fontes deles) ---------- */
+body, body *:not(:where(.oz-ds, .ro-ds, .en-ds, .cstages-box) *){
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+.section-title{ font-weight: 800; letter-spacing: -0.035em; }
+.section-num, .cs-kicker, .pd-label, .t-date, nav.links a, .tag, .hx-track span{ letter-spacing: 0.02em; }
+
+/* ---------- luz ambiente: dá ao vidro algo para refratar ---------- */
+body::before{
+  content:""; position: fixed; inset: -20vh -10vw; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vw 42vw at 12% 8%, var(--amb-a), transparent 62%),
+    radial-gradient(36vw 36vw at 92% 34%, var(--amb-b), transparent 60%),
+    radial-gradient(48vw 40vw at 40% 96%, var(--amb-c), transparent 62%);
+  filter: blur(10px);
+}
+#root{ position: relative; z-index: 0; }
+
+/* ---------- receita do vidro líquido ---------- */
+.glass,
+.hx-badge, .hx-btn-secondary, .btn-ghost,
+.tag, .cs-compare-col, .cardstack-arrow, .back-btn,
+.contact-links a, .method-grid, .shot-chip, .hero-meta, .card-caption .tag{
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.hx-btn-secondary::before, .cs-compare-col::before, .contact-links a::before,
+.method-grid::before, .back-btn::before, .hx-badge::before, .glass::before{
+  content:""; position:absolute; inset:0; border-radius: inherit; pointer-events:none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 38%, transparent 60%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- superfícies ---------- */
+.hx-title em, .hero-mark, h1.name em, .stat-num, .t-co, .pd-label, .cs-kicker{ color: var(--accent-ink); }
+.hx-btn-primary{ background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 14px 30px -14px rgba(106,141,216,0.8); }
+.hx-btn-primary:hover{ background: #7C9CE0; }
+.hx-btn-secondary{ color: var(--ink); }
+.hx-btn-secondary:hover{ background: var(--glass-bg-strong); border-color: rgba(106,141,216,0.6); color: var(--ink); }
+.shot, .screen-frame{ background: var(--paper-deep); border-color: var(--line); }
+.shot-chip{ color: var(--ink); }
+.btn-solid{ background: var(--accent); color: var(--on-accent); }
+.btn-ghost, .tag{ color: var(--ink-soft); }
+.cardstack-arrow{ color: var(--ink); }
+.cs-figure img, .sobre-photo{ border-color: var(--line); box-shadow: var(--shadow-deep); }
+.back-btn{ color: var(--ink-soft); }
+.back-btn:hover{ border-color: var(--accent); color: var(--ink); }
+#trajetoria{ background: transparent; }
+
+.method, .contact, footer{ background: transparent; color: var(--ink); }
+.method .section-title, .contact .section-title, .contact .contact-lead{ color: var(--ink); }
+.method-grid{ gap: 1px; border-radius: 20px; overflow: hidden; background: var(--glass-border); }
+.method-item{ background: var(--panel); }
+.method-item h3, .method-item .method-title{ color: var(--ink); }
+.method-item p{ color: var(--ink-soft); }
+footer{ color: var(--muted); }
+.contact-links a{ color: var(--ink); }
+.contact-links a:hover{ background: var(--glass-bg-strong); border-color: rgba(106,141,216,0.6); color: var(--ink); }
+.contact-links a.contact-primary{ background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.contact-links a.contact-primary:hover{ background: #7C9CE0; color: var(--on-accent); }
+
+.cs-compare-no{ background: rgba(205,110,123,0.06); }
+.cs-compare-yes li::before{ background: rgba(57,221,162,0.16); color: #1FA97A; }
+.cs-compare-no li::before{ background: rgba(205,110,123,0.18); color: var(--destructive); }
+.projects-empty{ background: var(--glass-bg); border-color: var(--glass-border); }
+
+::selection{ background: var(--accent); color: var(--on-accent); }
+a:focus-visible, button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-transparency: reduce){
+  .glass, .hx-badge, .hx-btn-secondary, .btn-ghost, .tag, .cs-compare-col, .cardstack-arrow,
+  .back-btn, .contact-links a, .method-grid, .shot-chip, .hero-meta, .lg-nav, .lg-lens{
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--paper-deep) !important;
+  }
+}
