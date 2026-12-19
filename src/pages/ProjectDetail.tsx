@@ -1,6 +1,6 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { getProject, projects, aiProjects, type CaseSection } from "../data/projects";
+import { getProject, projects, aiProjects, methodProjects, type CaseSection } from "../data/projects";
 import Reveal from "../components/Reveal";
 import DesignSystemShowcase from "../components/DesignSystemShowcase";
 import RaceOnStyleGuide from "../components/RaceOnStyleGuide";
@@ -87,7 +87,8 @@ export default function ProjectDetail() {
   }
 
   const isAi = aiProjects.some((p) => p.id === project.id);
-  const all = [...aiProjects, ...projects];
+  const isMethod = methodProjects.some((p) => p.id === project.id);
+  const all = [...methodProjects, ...aiProjects, ...projects];
   const index = all.findIndex((p) => p.id === project.id);
   const next = all[(index + 1) % all.length];
   const rich = !!project.sections;
@@ -101,7 +102,7 @@ export default function ProjectDetail() {
       style={{ paddingBottom: 40 }}
     >
       <div className="back-bar">
-        <button className="back-btn" onClick={() => navigate(isAi ? "/#projetos-ia" : "/#trabalho")}>
+        <button className="back-btn" onClick={() => navigate(isMethod ? "/#metodos-ia" : isAi ? "/#projetos-ia" : "/#trabalho")}>
           <ArrowLeft /> Voltar para projetos
         </button>
       </div>

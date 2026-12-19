@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 
 const links = [
   { label: "Sobre", id: "sobre" },
+  { label: "Métodos IA", id: "metodos-ia" },
   { label: "Projetos IA", id: "projetos-ia" },
   { label: "Projetos pessoais", id: "trabalho" },
   { label: "Trajetória", id: "trajetoria" },

@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
-import { projects, aiProjects, type Project } from "../data/projects";
+import { projects, aiProjects, methodProjects, type Project } from "../data/projects";
 
 type Props = {
   id: string;
@@ -9,9 +9,10 @@ type Props = {
   num: string;
   list: Project[];
   emptyText?: string;
+  intro?: string;
 };
 
-function ProjectsSection({ id, title, num, list, emptyText }: Props) {
+function ProjectsSection({ id, title, num, list, emptyText, intro }: Props) {
   const navigate = useNavigate();
 
   return (
@@ -23,6 +24,8 @@ function ProjectsSection({ id, title, num, list, emptyText }: Props) {
             <span className="section-num">{num}</span>
           </div>
         </Reveal>
+
+        {intro && <p className="projects-intro">{intro}</p>}
 
         {list.length === 0 && emptyText && <p className="projects-empty">{emptyText}</p>}
 
@@ -65,12 +68,24 @@ function ProjectsSection({ id, title, num, list, emptyText }: Props) {
   );
 }
 
+export function MetodosIA() {
+  return (
+    <ProjectsSection
+      id="metodos-ia"
+      title="Métodos IA"
+      num="02 · Como eu trabalho com IA"
+      intro="O método por trás dos meus projetos: como organizo a IA em processos, papéis e pontos de decisão, para que cada entrega tenha um porquê."
+      list={methodProjects}
+    />
+  );
+}
+
 export function ProjetosIA() {
   return (
     <ProjectsSection
       id="projetos-ia"
       title="Projetos criados com apoio da IA"
-      num="02 · Design + IA"
+      num="03 · Design + IA"
       list={aiProjects}
       emptyText="Novos projetos entram aqui em breve."
     />
@@ -78,5 +93,5 @@ export function ProjetosIA() {
 }
 
 export default function Projetos() {
-  return <ProjectsSection id="trabalho" title="Projetos pessoais" num="03 · Trabalho selecionado" list={projects} />;
+  return <ProjectsSection id="trabalho" title="Projetos pessoais" num="04 · Trabalho selecionado" list={projects} />;
 }
