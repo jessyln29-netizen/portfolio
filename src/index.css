@@ -709,6 +709,6 @@ a.reset{ color: inherit; text-decoration: none; }
 .metodos-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
 .metodos-copy .section-title.big{font-size:clamp(2.6rem,6.5vw,4.4rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1}
 .metodos-copy .section-num{display:block;margin-top:16px}
-.metodos-text{margin:28px 0 0;max-width:30ch;font-family:'Inter',sans-serif;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.45;color:var(--ink);text-wrap:pretty}
+.metodos-text{margin:28px 0 0;max-width:540px;font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--ink)}
 .metodos-card{width:100%}
 @media (max-width:860px){.metodos-grid{grid-template-columns:1fr;gap:36px}.metodos-text{max-width:none}}
