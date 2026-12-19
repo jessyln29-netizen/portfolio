@@ -1,5 +1,5 @@
-import { useParams, useNavigate, Link, useSearchParams } from "react-router-dom";
-import { CaseHeaderA, CaseHeaderB } from "../components/CaseHeader";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { CaseHeaderA } from "../components/CaseHeader";
 import { motion } from "framer-motion";
 import { getProject, projects, aiProjects, methodProjects, type CaseSection } from "../data/projects";
 import Reveal from "../components/Reveal";
@@ -72,9 +72,6 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const project = getProject(id);
-  const [params] = useSearchParams();
-  const opcao = params.get("opcao") === "2" ? 2 : 1;
-  const hasSwitch = params.has("opcao");
 
   if (!project) {
     return (
@@ -105,18 +102,9 @@ export default function ProjectDetail() {
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       style={{ paddingBottom: 40 }}
     >
-      {hasSwitch && (
-        <div className="ch-switch" role="group" aria-label="Comparar opções de cabeçalho">
-          {[1, 2].map((n) => (
-            <button key={n} type="button" className={opcao === n ? "is-active" : ""} onClick={() => navigate(`/projeto/${project.id}?opcao=${n}`, { replace: true })}>
-              Opção {n}
-            </button>
-          ))}
-        </div>
-      )}
       {(() => {
-        const H = opcao === 2 ? CaseHeaderB : CaseHeaderA;
-        const go = (p: { id: string }) => navigate(`/projeto/${p.id}${hasSwitch ? `?opcao=${opcao}` : ""}`);
+        const H = CaseHeaderA;
+        const go = (p: { id: string }) => navigate(`/projeto/${p.id}`);
         return (
           <H
             key={project.id}
@@ -187,7 +175,7 @@ export default function ProjectDetail() {
       {project.appCta && <AppCta {...project.appCta} />}
 
       <div className="pd-nav-next">
-        <button className="back-btn" onClick={() => navigate(`/projeto/${next.id}${hasSwitch ? `?opcao=${opcao}` : ""}`)}>
+        <button className="back-btn" onClick={() => navigate(`/projeto/${next.id}`)}>
           Ver {next.name} <ArrowRight />
         </button>
       </div>
