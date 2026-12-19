@@ -18,31 +18,6 @@ const pop = (delay: number, rotate = 0) => ({
   transition: { type: "spring" as const, stiffness: 260, damping: 16, delay },
 });
 
-const socials = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/j%C3%A9ssica-nascimento-954b43120/",
-    icon: (
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
-    ),
-  },
-  {
-    label: "E-mail",
-    href: "mailto:jessyln29@gmail.com?subject=Oportunidade%20-%20Product%20Design%20%2B%20IA",
-    icon: (
-      <>
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-10 6L2 7" />
-      </>
-    ),
-  },
-  {
-    label: "WhatsApp",
-    href: "https://wa.me/5531984215541",
-    icon: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
-  },
-];
-
 export default function Hero() {
   return (
     <section className="hero-m">
@@ -67,26 +42,6 @@ export default function Hero() {
             Conectando negócio e experiência para escalar, inovar e liderar. Do discovery ao protótipo funcional, com IA no
             processo.
           </motion.p>
-
-          <motion.div className="hm-actions" {...up(0.3)}>
-            <a className="hm-btn hm-btn-primary" href="#projetos-ia" onClick={scrollTo("projetos-ia")}>
-              Ver projetos
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-            <ul className="hm-socials" aria-label="Contatos">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a className="glass" href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" aria-label={s.label} title={s.label}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      {s.icon}
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
 
           <motion.a className="hm-status" href="#contato" onClick={scrollTo("contato")} {...up(0.38)}>
             <i aria-hidden="true" />

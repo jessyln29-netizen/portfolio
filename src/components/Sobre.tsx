@@ -55,7 +55,10 @@ export default function Sobre() {
           </Reveal>
 
           <Reveal className="sobre-aside" delay={0.1}>
-            <div className="hero-meta">
+            <div className="sobre-glass-stage">
+            <span className="sg-orb sg-orb-a" aria-hidden="true" />
+            <span className="sg-orb sg-orb-b" aria-hidden="true" />
+            <div className="hero-meta sobre-glass">
               <div>
                 <strong>Residente em Contagem, MG</strong>Atuação remota para times do Brasil e EUA
               </div>
@@ -68,6 +71,7 @@ export default function Sobre() {
               <div>
                 <strong>Hoje</strong>Product Designer Sênior na EzPag
               </div>
+            </div>
             </div>
           </Reveal>
         </div>

@@ -354,3 +354,46 @@ header.site-nav{ position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
 @media (max-width: 640px){ .mx-wrap{ padding: 0 16px; } .mx{ padding: 80px 0; } }
 
 @media (max-width: 1080px){ .mx-title{ white-space: normal; } }
+
+/* ---------- SOBRE: cartão de vidro líquido grande ---------- */
+.sobre-glass-stage{ position: relative; isolation: isolate; padding: 18px 0; }
+.sg-orb{ position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; opacity: .72; }
+.sg-orb-a{ width: 58%; aspect-ratio: 1; top: -6%; right: -8%; background: radial-gradient(circle at 35% 35%, #9DB5EC, #6A8DD8 55%, #3F5FA8 100%); animation: sg-float 11s ease-in-out infinite; }
+.sg-orb-b{ width: 38%; aspect-ratio: 1; bottom: -4%; left: -6%; background: radial-gradient(circle at 35% 35%, #F0A9B3, #CD6E7B 60%, #9A4656 100%); animation: sg-float 13s ease-in-out infinite reverse; }
+@keyframes sg-float{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(-14px, 18px); } }
+.hero-meta.sobre-glass{
+  position: relative; overflow: hidden;
+  margin: 0; padding: clamp(32px, 3.4vw, 48px); gap: 28px;
+  border-left: 1px solid rgba(255,255,255,0.22); border-radius: 32px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.06)), rgba(8,8,12,0.28);
+  border: 1px solid rgba(255,255,255,0.22);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,0.45),
+    inset 0 -1px 0 rgba(255,255,255,0.08),
+    inset 1px 0 0 rgba(255,255,255,0.12),
+    inset 0 0 30px rgba(255,255,255,0.05),
+    0 30px 70px -30px rgba(0,0,0,0.75);
+}
+@supports (backdrop-filter: url(#lg-refract)) and (not (-webkit-hyphens: none)){
+  .hero-meta.sobre-glass{ backdrop-filter: url(#lg-refract) blur(18px) saturate(180%); }
+}
+.hero-meta.sobre-glass::before{
+  content:""; position:absolute; inset:0; border-radius: inherit; pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 15% -10%, rgba(255,255,255,0.28), transparent 55%),
+    linear-gradient(200deg, transparent 60%, rgba(138,166,228,0.18) 100%);
+}
+.hero-meta.sobre-glass::after{
+  content:""; position:absolute; top: 0; left: 8%; right: 8%; height: 1px; pointer-events:none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+}
+.hero-meta.sobre-glass > div{ position: relative; font-size: 0.92rem; color: var(--ink-soft); }
+.hero-meta.sobre-glass strong{ font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+:root[data-theme="light"] .hero-meta.sobre-glass{
+  background: linear-gradient(145deg, rgba(255,255,255,0.62), rgba(255,255,255,0.32) 45%, rgba(255,255,255,0.5));
+  border-color: rgba(255,255,255,0.9);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(20,30,70,0.06), 0 30px 60px -30px rgba(30,50,110,0.4);
+}
+@media (prefers-reduced-motion: reduce){ .sg-orb{ animation: none; } }
