@@ -469,3 +469,61 @@ header.site-nav{ position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
   .mx2-badge{ top: auto; left: auto; right: 12px; bottom: 14px; padding: 10px 14px; font-size: 0.85rem; }
   .mx2-badge b{ font-size: 1.3rem; }
 }
+
+/* ---------- COMO EU TRABALHO: trilho de etapas ---------- */
+.pr-stage{ position: relative; }
+.pr-rail{ position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 8px; border-radius: 999px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.pr-line{ position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; transform: translateY(-50%); background: var(--line); pointer-events: none; }
+.pr-line i{ position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent), #CD6E7B); transform-origin: left; }
+.pr-step{ position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 0.95rem; font-weight: 500; overflow: hidden; transition: color .25s; }
+.pr-step:hover{ color: var(--ink); }
+.pr-step.is-active{ color: var(--ink); font-weight: 600; }
+.pr-lens{ position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(255,255,255,0.1), inset 6px 0 10px -8px rgba(138,166,228,0.9), inset -6px 0 10px -8px rgba(138,166,228,0.9), 0 10px 24px -12px rgba(0,0,0,0.6);
+  -webkit-backdrop-filter: blur(6px) saturate(170%); backdrop-filter: blur(6px) saturate(170%); }
+:root[data-theme="light"] .pr-lens{ background: linear-gradient(180deg, #fff, rgba(255,255,255,0.7)); box-shadow: inset 0 1px 0 #fff, inset 6px 0 10px -8px rgba(106,141,216,0.8), inset -6px 0 10px -8px rgba(106,141,216,0.8), 0 10px 24px -12px rgba(30,50,110,0.35); }
+.pr-dot{ display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font-size: 0.75rem; font-weight: 700;
+  background: var(--paper); border: 1px solid var(--line); color: var(--muted); transition: all .3s; }
+.pr-step.is-done .pr-dot{ border-color: var(--accent); color: var(--accent-ink); }
+.pr-step.is-active .pr-dot{ background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 5px rgba(106,141,216,0.22); }
+.pr-step.is-ai.is-active .pr-dot{ background: linear-gradient(135deg, var(--accent), #CD6E7B); box-shadow: 0 0 0 5px rgba(205,110,123,0.2), 0 0 24px rgba(106,141,216,0.6); }
+.pr-label{ white-space: nowrap; }
+.pr-timer{ position: absolute; left: 18px; right: 18px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--accent); transform-origin: left; opacity: .8; }
+
+.pr-panel{ position: relative; overflow: hidden; margin-top: 20px; min-height: 300px; padding: clamp(32px, 5vw, 60px);
+  border-radius: 32px; border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(106,141,216,0.12), rgba(255,255,255,0.02) 55%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 30px 70px -40px rgba(0,0,0,0.8); }
+.pr-panel.is-ai{ background: linear-gradient(135deg, rgba(106,141,216,0.22), rgba(205,110,123,0.12) 60%, rgba(255,255,255,0.02)); }
+:root[data-theme="light"] .pr-panel{ background: linear-gradient(135deg, rgba(106,141,216,0.14), rgba(255,255,255,0.7) 55%); box-shadow: inset 0 1px 0 #fff, 0 30px 60px -40px rgba(30,50,110,0.35); }
+.pr-ghost{ position: absolute; right: clamp(12px, 4vw, 48px); bottom: -0.18em; font-size: clamp(9rem, 20vw, 17rem); font-weight: 800; letter-spacing: -0.06em; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--glass-border); pointer-events: none; user-select: none; transition: opacity .3s; }
+.pr-content{ position: relative; max-width: 640px; }
+.pr-kicker{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
+.pr-ai{ padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.06em; color: #fff; background: linear-gradient(135deg, var(--accent), #CD6E7B); }
+.pr-title{ margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: var(--ink); }
+.pr-desc{ margin: 18px 0 0; font-size: 1.1rem; line-height: 1.6; color: var(--ink-soft); }
+.pr-tags{ list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; }
+.pr-tags li{ padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; color: var(--ink); border: 1px solid var(--glass-border); background: var(--glass-bg); }
+.pr-nav{ position: absolute; top: clamp(24px, 4vw, 40px); right: clamp(24px, 4vw, 40px); display: flex; gap: 8px; }
+.pr-arrow{ display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; color: var(--ink);
+  border: 1px solid var(--glass-border); background: var(--glass-bg); transition: background .2s, transform .2s; }
+.pr-arrow:hover{ background: var(--accent); color: #fff; transform: translateY(-1px); }
+.pr-arrow svg{ width: 18px; height: 18px; }
+.pr-loop{ display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 0; font-size: 0.92rem; color: var(--muted); text-align: center; }
+.pr-loop svg{ width: 16px; height: 16px; flex: none; color: var(--accent); }
+
+@media (max-width: 900px){
+  .pr-rail{ border-radius: 28px; }
+  .pr-label{ display: none; }
+  .pr-step{ min-height: 52px; }
+  .pr-nav{ position: static; margin-top: 28px; }
+  .pr-ghost{ font-size: 8rem; }
+}
+.pr-line{ top: auto; bottom: -1px; left: 32px; right: 32px; transform: none; height: 2px; background: transparent; }
+.pr-line i{ border-radius: 2px; }
+@media (max-width: 900px){ .pr-loop{ justify-content: flex-start; text-align: left; } .pr-line{ left: 24px; right: 24px; } }
