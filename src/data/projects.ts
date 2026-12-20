@@ -63,19 +63,23 @@ import afNovoConclusao from "../assets/af-novo-conclusao.webp";
 import ezCta from "../assets/ez-cta.webp";
 import ezAntes1 from "../assets/ez-antes1.webp";
 import ezAntes2 from "../assets/ez-antes2.webp";
-import ezLista from "../assets/ez-lista.webp";
-import ezDetalhe from "../assets/ez-detalhe.webp";
-import ezVendas from "../assets/ez-vendas.webp";
-import ezFunil from "../assets/ez-funil.webp";
-import ezObjecoes from "../assets/ez-objecoes.webp";
-import ezCobranca from "../assets/ez-cobranca.webp";
-import ezSlide01 from "../assets/ez-slide01.webp";
 import ezSlide02 from "../assets/ez-slide02.webp";
 import ezSlide04 from "../assets/ez-slide04.webp";
 import ezSlide12 from "../assets/ez-slide12.webp";
 import ezSlide13 from "../assets/ez-slide13.webp";
 import ezSlide14 from "../assets/ez-slide14.webp";
-import ezSlide15 from "../assets/ez-slide15.webp";
+import ez6Detalhe from "../assets/ez6-detalhe.webp";
+import ez6Lista from "../assets/ez6-lista.webp";
+import ez6Cards from "../assets/ez6-cards.webp";
+import ez6Meta from "../assets/ez6-meta.webp";
+import ez6Atrito from "../assets/ez6-atrito.webp";
+import ez6Perguntas from "../assets/ez6-perguntas.webp";
+import ez6Tom from "../assets/ez6-tom.webp";
+import ez6Termos from "../assets/ez6-termos.webp";
+import ez6Vendas from "../assets/ez6-vendas.webp";
+import ez6Cobranca from "../assets/ez6-cobranca.webp";
+import ez6Criterios from "../assets/ez6-criterios.webp";
+import ez6Demanda from "../assets/ez6-demanda.webp";
 
 import apCapa from "../assets/ap-capa.webp";
 import apCard from "../assets/ap-card.webp";
@@ -582,7 +586,7 @@ export const aiProjects: Project[] = [
     kicker: "Transformando milhares de conversas em decisões de produto.",
     cardDesc:
       "De repositório de gravações a uma camada de análise com IA para vendas, cobrança e produto.",
-    summary: "O EzCall grava e transcreve todas as ligações de vendas e cobrança da EzPag. O problema era que esse enorme volume de informação existia, mas praticamente não era utilizado.\n\nAnalisei 98 transcrições reais com apoio de IA, identifiquei padrões de comportamento, gargalos de produto e problemas operacionais e transformei esse diagnóstico em uma nova experiência para o EzCall: um sistema capaz de transformar conversas em dados estruturados, evidências e decisões acionáveis.",
+    summary: "O EzCall grava e transcreve todas as ligações de vendas e cobrança da EzPag. O problema era que esse enorme volume de informação existia, mas praticamente não era utilizado.\n\nAnalisei 98 transcrições reais com apoio de IA, identifiquei padrões de comportamento, gargalos de produto e problemas operacionais e transformei esse diagnóstico em uma nova experiência para o EzCall: um sistema capaz de transformar conversas em dados estruturados, evidências e decisões acionáveis.\n\nDepois, levei o protótipo para discovery com CX, Cobrança e Vendas. A versão 6 nasceu dessas conversas: menos indicadores de vaidade, mais o que cada liderança realmente precisa acompanhar.",
     meta: [
       {
         label: "Meu papel",
@@ -595,11 +599,11 @@ export const aiProjects: Project[] = [
         value:
           "Claude + ChatGPT\nAnálise de transcrições · classificação de padrões · exploração de soluções · prototipação funcional · apoio à implementação",
       },
-      { label: "Ano", value: "2026" },
+      { label: "Ano", value: "2026 · versão 6" },
     ],
-    heroImage: ezDetalhe,
+    heroImage: ez6Detalhe,
     heroImageAlt:
-      "Detalhe de uma ligação no EzCall: transcrição separada por falante, resumo, próximos passos e tempo de fala",
+      "Detalhe de uma ligação no EzCall: transcrição por falante, resumo e termos mapeados com o minuto de cada menção",
     sections: [
       {
         kicker: "Ponto de partida",
@@ -685,9 +689,9 @@ export const aiProjects: Project[] = [
       {
         kicker: "Do diagnóstico ao produto",
         title: "Um pipeline com evidência em cada número",
-        image: ezLista,
+        image: ez6Lista,
         imageAlt: "Lista de ligações do EzCall com resumo, resultado, atendente, duração e data",
-        caption: "Todas as ligações transcritas e resumidas, com o desfecho de cada uma",
+        caption: "Todas as ligações transcritas e resumidas, com o desfecho de cada uma. Ligações sem identificador do agente aparecem como “Não identificado”. Dados fictícios.",
         layout: "imageFull",
         paragraphs: [
           "Desenhei o pipeline de processamento: classificar o tipo de ligação, extrair dados estruturados com evidência obrigatória em um trecho da transcrição, e atribuir o atendente pelo cadastro, nunca pelo que é dito na ligação.",
@@ -695,27 +699,77 @@ export const aiProjects: Project[] = [
         ],
       },
       {
+        kicker: "Discovery com as áreas",
+        title: "A versão 6 nasceu das conversas com CX, Cobrança e Vendas",
+        paragraphs: [
+          "Com o protótipo em mãos, fiz discovery com CX e Cobrança e, depois, com Vendas. Cada conversa mudou o que o EzCall mede. A versão 6 saiu da anterior, com dados fictícios para demonstração e uma opção nos ajustes para trocar para a leitura manual da amostra real.",
+          "Três mudanças valem para o produto todo:",
+        ],
+        bullets: [
+          "O período virou um calendário com seleção livre de datas, no lugar dos atalhos Hoje, 7 dias e 30 dias.",
+          "A lista de ligações deixa claro que é por ali que o CX confere o que foi combinado com o cliente, já que ele não terá painel próprio na V1. Saíram os termos rápidos e o filtro “Acima de 2 min”.",
+          "As telas foram levadas para o Figma como camadas editáveis, para o time de design seguir a partir delas.",
+        ],
+      },
+      {
+        kicker: "Detalhe da ligação",
+        title: "Conferir o combinado sem ouvir o áudio inteiro",
+        image: ez6Cards,
+        imageAlt: "Cards de termos mapeados nesta ligação, com contagem e minuto da primeira menção, e dos primeiros 2 minutos com o checklist do processo",
+        caption: "Termos mapeados e os primeiros 2 minutos de uma ligação de venda. Dados fictícios.",
+        layout: "imageRight",
+        paragraphs: [
+          "O card “Termos mapeados nesta ligação” mostra cada termo com a contagem de falas e o minuto da primeira menção. Um clique destaca o trecho na transcrição, e quem precisa conferir um valor ou um prazo chega direto nele.",
+          "Em Vendas, o card “Primeiros 2 minutos” mostra se a ligação passou de 2 minutos, em que momento o processo foi explicado e um checklist do processo EzPag com o minuto de cada item.",
+        ],
+      },
+      {
         kicker: "Desempenho de vendas",
         title: "Separar o que é do vendedor do que é do produto",
-        image: ezVendas,
-        imageAlt: "Tela de desempenho de vendas: indicadores e atrito de processo por etapa",
-        caption: "Indicadores do time e as etapas onde o cliente trava durante o fechamento",
+        image: ez6Meta,
+        imageAlt: "Bloco de meta de ligações acima de 2 minutos, por vendedor e nível, com a meta mensal e quem explicou o processo em até 2 minutos",
+        caption: "Meta de ligações acima de 2 minutos por vendedor e nível. Dados fictícios.",
         layout: "imageFull",
         paragraphs: [
-          "A tela de desempenho mostra conversão, tempo de ligação, clareza na explicação da quitação e onde cada ligação parou. O bloco de atrito de processo isola o tempo gasto com documentação, validação de cartão e assinatura: tempo que depende do produto, não do vendedor.",
+          "Na discovery com Vendas, a taxa de conversão, as unidades e a receita saíram da tela: a venda nem sempre fecha na mesma ligação, e o número culpava o vendedor por algo que acontece depois. No lugar entrou a meta de ligações acima de 2 minutos, por vendedor e nível, com o indicador “Explicou o processo em até 2 min”.",
+          "Também revi a composição do tempo por vendedor, o funil de desfecho, os motivos de perda, as objeções com taxa de quebra, o ranking com Nota IA, a aderência ao roteiro e a oferta adicional. A demanda reprimida agora traz os modelos pedidos com cor e armazenamento, para apoiar a compra de aparelhos.",
+        ],
+      },
+      {
+        kicker: "Atrito de processo",
+        title: "Quatro etapas validadas, e quanto elas custam",
+        image: ez6Atrito,
+        imageAlt: "Atrito de processo nas etapas de cartão, micro-cobrança, documento e assinatura, e o custo das ligações de suporte",
+        caption: "As quatro etapas validadas com a liderança de vendas e o custo das ligações de suporte. Dados fictícios.",
+        layout: "imageFull",
+        paragraphs: [
+          "O atrito de processo isola as quatro etapas validadas com a liderança: cadastro do cartão, validação por micro-cobrança, upload de documento e assinatura. Inclui o custo das ligações de suporte de processo, que só existem porque a plataforma falhou: tempo que depende do produto, não do vendedor.",
           "Todo número é clicável e leva às ligações e ao trecho que o sustenta. Onde o dado ainda depende do pipeline ou dos dados de contrato, a tela diz isso em vez de inventar um valor.",
         ],
       },
       {
         kicker: "Cobrança",
         title: "A área de maior volume era a que menos enxergávamos",
-        image: ezCobranca,
-        imageAlt: "Tela de desempenho de cobrança: indicadores, funil do bloqueio e falha de sincronização",
-        caption: "Cobrança acontece toda semana e, até aqui, não gerava nenhuma informação estruturada",
+        image: ez6Perguntas,
+        imageAlt: "Matriz de perguntas da liderança de cobrança, respondidas por analista e por nível",
+        caption: "As perguntas da liderança, respondidas por nível e por analista. Dados fictícios.",
         layout: "imageFull",
         paragraphs: [
           "Fechamento acontece uma vez por cliente; cobrança acontece toda semana, por meses. Mais da metade das ligações lidas era de cobrança, e o sistema não produzia nada sobre ela.",
-          "Especifiquei os indicadores dessa área: funil do bloqueio, falhas de desbloqueio por falta de conexão, conciliação de pagamento e quem está na linha quando não é o titular.",
+          "Na versão 6, refiz o painel a partir do quadro da própria liderança: as funções de T1, T2 e T3, as 10 perguntas que ela faz, as palavras-chave e os analistas por nível, cruzados com a discovery. O painel ganhou abas por nível e KPIs novos, como o desbloqueio que falhou no primeiro comando e quem liga sem ser o titular.",
+          "Entraram blocos como “Quando o cliente eleva o tom”, atendimento receptivo, negociação e cash price, confirmação do e-mail e terceiros no mercado secundário. Saiu o que não respondia a nenhuma pergunta da liderança. A rubrica mede a condução, sem pontuar pagamento obtido nem velocidade.",
+        ],
+      },
+      {
+        kicker: "Critérios",
+        title: "Cada liderança define o que entra na nota",
+        image: ez6Termos,
+        imageAlt: "Tela de critérios com os termos mapeados de CX, Cobrança e Vendas e o grupo de palavras de alerta",
+        caption: "Termos mapeados por área e o grupo de palavras de alerta. Dados fictícios.",
+        layout: "imageFull",
+        paragraphs: [
+          "As rubricas agora são por equipe e por nível, com pesos e itens inegociáveis. A nota não define a pessoa: mostra se a ligação passou pelos pontos que a liderança estabeleceu. Os termos mapeados foram atualizados para CX, Cobrança e Vendas.",
+          "Criei também o grupo “Palavras de alerta”, com termos como deportação, prisão, polícia e imigração. Quando um deles aparece, a ligação vai para revisão humana.",
         ],
       },
       {
@@ -725,7 +779,7 @@ export const aiProjects: Project[] = [
         imageAlt: "Slide: cada ligação vira informação para produto, pessoas e operação",
         layout: "imageFull",
         paragraphs: [
-          "A mesma leitura automática alimenta produto (onde o cliente trava e quanto tempo isso custa), pessoas (devolutiva sobre a etapa exata a corrigir e ligações-modelo para treinamento) e operação (bloqueios, conciliação e promessas conferíveis contra o sistema).",
+          "A mesma leitura automática alimenta produto (onde o cliente trava e quanto tempo isso custa), pessoas (devolutiva sobre a etapa exata a corrigir e ligações-modelo para treinamento) e operação (bloqueios e promessas conferíveis contra o sistema).",
         ],
       },
       {
@@ -749,9 +803,9 @@ export const aiProjects: Project[] = [
           "Tempo de análise: ler uma ligação inteira para entender o que aconteceu dá lugar a resumo, desfecho e próximos passos prontos em segundos.",
           "Conversão: 34% das ligações de venda e suporte travam em documentação. Com o atrito medido em escala, produto ataca a causa e o vendedor para de perder fechamentos que não dependem dele.",
           "Validação de cartão: a etapa de micro-cobrança concentrou repetições e links expirando. Vira um indicador acompanhado, não um problema invisível.",
-          "Cobrança: 53% das ligações da amostra eram de cobrança, área que até então não gerava nenhuma informação estruturada. Passa a ter funil de bloqueio, desbloqueio e conciliação.",
+          "Cobrança: 53% das ligações da amostra eram de cobrança, área que até então não gerava nenhuma informação estruturada. Passa a ter as perguntas da liderança respondidas por nível, com desbloqueio no primeiro comando e quem liga sem ser o titular.",
           "Coaching: cada vendedor recebe devolutiva sobre a etapa exata a corrigir, e as melhores ligações do próprio time viram material de treinamento.",
-          "Risco e conformidade: promessas, explicação da quitação e exposição de dados passam a ser conferidas em toda ligação, reduzindo exposição a disputas e chargebacks.",
+          "Risco e conformidade: promessas, explicação da quitação e exposição de dados passam a ser conferidas em toda ligação, reduzindo exposição a disputas e chargebacks. Palavras de alerta mandam a ligação para revisão humana.",
           "Visão de ponta a ponta: venda, contrato e cobrança ligados pelo número do contrato respondem se o que foi prometido na venda explica o que acontece depois.",
         ],
       },
@@ -787,14 +841,16 @@ export const aiProjects: Project[] = [
     },
     galleryTitle: "O produto, tela a tela",
     gallery: [
-      { id: 1, title: "Ligações", description: "Todas as ligações transcritas, resumidas e com desfecho", imageSrc: ezLista },
-      { id: 2, title: "Detalhe da ligação", description: "Transcrição por falante, resumo, próximos passos e tempo de fala", imageSrc: ezDetalhe },
-      { id: 3, title: "Desempenho de vendas", description: "Indicadores do time e atrito de processo por etapa", imageSrc: ezVendas },
-      { id: 4, title: "Funil de desfecho", description: "Como as ligações de fechamento terminam e por quê", imageSrc: ezFunil },
-      { id: 5, title: "Objeções e ranking", description: "Frequência, taxa de quebra e visão por vendedor", imageSrc: ezObjecoes },
-      { id: 6, title: "Desempenho de cobrança", description: "Bloqueio, desbloqueio e falhas de sincronização", imageSrc: ezCobranca },
-      { id: 7, title: "A apresentação", description: "O que as ligações estão dizendo", imageSrc: ezSlide01 },
-      { id: 8, title: "Fechamento", description: "A resposta já está gravada. Falta perguntar.", imageSrc: ezSlide15 },
+      { id: 1, title: "Ligações", description: "Todas as ligações transcritas, resumidas e com desfecho", imageSrc: ez6Lista },
+      { id: 2, title: "Detalhe da ligação", description: "Transcrição por falante, resumo e termos mapeados", imageSrc: ez6Detalhe },
+      { id: 3, title: "Desempenho de vendas", description: "Indicadores do time no período", imageSrc: ez6Vendas },
+      { id: 4, title: "Meta acima de 2 minutos", description: "Por vendedor e nível, com a meta mensal", imageSrc: ez6Meta },
+      { id: 5, title: "Atrito de processo", description: "As quatro etapas e o custo do suporte", imageSrc: ez6Atrito },
+      { id: 6, title: "Demanda reprimida", description: "Modelos pedidos com cor e armazenamento", imageSrc: ez6Demanda },
+      { id: 7, title: "Desempenho de cobrança", description: "Abas por nível e KPIs novos", imageSrc: ez6Cobranca },
+      { id: 8, title: "Perguntas da liderança", description: "Respondidas por nível e por analista", imageSrc: ez6Perguntas },
+      { id: 9, title: "Quando o cliente eleva o tom", description: "Motivos e como o analista retoma", imageSrc: ez6Tom },
+      { id: 10, title: "Critérios", description: "Rubricas por equipe e nível, com pesos", imageSrc: ez6Criterios },
     ],
   },
   {
