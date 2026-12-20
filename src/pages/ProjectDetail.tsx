@@ -5,6 +5,7 @@ import { getProject, projects, aiProjects, methodProjects, type CaseSection } fr
 import Reveal from "../components/Reveal";
 import DesignSystemShowcase from "../components/DesignSystemShowcase";
 import RaceOnStyleGuide from "../components/RaceOnStyleGuide";
+import AppEzpagStyleGuide from "../components/AppEzpagStyleGuide";
 import EzuiStyleGuide from "../components/EzuiStyleGuide";
 import EnviaStyleGuide from "../components/EnviaStyleGuide";
 import CreationStages from "../components/CreationStages";
@@ -172,6 +173,7 @@ export default function ProjectDetail() {
       {project.designSystem === "raceon" && <RaceOnStyleGuide />}
       {project.designSystem === "envia" && <EnviaStyleGuide />}
       {project.designSystem === "ezui" && <EzuiStyleGuide />}
+      {project.designSystem === "appezpag" && <AppEzpagStyleGuide />}
       {project.appCta && <AppCta {...project.appCta} />}
 
       <div className="pd-nav-next">

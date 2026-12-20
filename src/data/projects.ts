@@ -136,7 +136,7 @@ export type Project = {
   gallery?: { id: number; title: string; description: string; imageSrc: string }[];
   galleryTitle?: string;
   galleryVariant?: "landscape" | "poster";
-  designSystem?: "orizon" | "raceon" | "envia" | "ezui";
+  designSystem?: "orizon" | "raceon" | "envia" | "ezui" | "appezpag";
   appCta?: { image: string; url: string; alt: string; accent?: string; accentText?: string; label?: string };
   // caso simples (Envia+, Coin Run)
   screenCaption?: string;
@@ -404,6 +404,175 @@ export const projects: Project[] = [
 
 /** Projetos criados com apoio de IA (seção "Projetos IA"). Adicione aqui. */
 export const aiProjects: Project[] = [
+  {
+    id: "app-ezpag",
+    name: "App EzPag",
+    tag: "App do cliente · MVP em validação",
+    cover: apCard,
+    coverAlt: "App EzPag em dois celulares, em modo escuro: a próxima parcela e uma promoção de iPhone",
+    kicker: "O atendimento e a loja da EzPag, no bolso do cliente.",
+    cardDesc:
+      "App do cliente para brasileiros nos EUA: parcelas, compra, seguro e chamados, sem precisar ligar.",
+    summary:
+      "O App EzPag é o aplicativo do cliente da EzPag, feito para imigrantes brasileiros nos EUA que compram iPhone e iPad parcelado em semanas. Hoje quase tudo passa pelo atendimento humano, e a venda depende de um vendedor.\n\nNo app, o cliente vê e paga parcelas, regulariza atrasos, quita, abre chamado de entrega, aciona o seguro e compra um novo aparelho sozinho. Conduzi o projeto do discovery ao MVP prototipado, com a IA como parceira de execução.",
+    meta: [
+      { label: "Meu papel", value: "Product Design · UX/UI · Prototyping · AI-Assisted Development" },
+      { label: "Produto", value: "App do cliente · Autoatendimento e loja self-service" },
+      { label: "IA no processo", value: "Claude\nProtótipo navegável · arquivo do Figma · documento de QA · slides de apresentação" },
+      { label: "Status", value: "MVP prototipado · em validação · 2026" },
+    ],
+    heroImage: apCapa,
+    heroImageAlt: "App EzPag, MVP em modo escuro: tela inicial com a próxima parcela, o aparelho em pagamento e uma promoção",
+    sections: [
+      {
+        kicker: "O problema",
+        title: "Tudo passava pelo atendimento, e toda venda dependia de um vendedor",
+        image: apBriefing,
+        imageAlt: "Briefing e objetivos: público, problema, objetivo do MVP e métrica-guia",
+        caption: "Público, problema, objetivo do MVP e a métrica que guiou o projeto.",
+        layout: "imageFull",
+        paragraphs: [
+          "O app resolve dois problemas. O primeiro é o excesso de demanda no atendimento: hoje o cliente precisa ligar para consultar parcelas, pagar atrasos, quitar, saber da entrega ou acionar o seguro. Isso gera volume e espera.",
+          "O segundo é a venda que depende de vendedor. O app tem uma loja self-service, como um e-commerce: o cliente escolhe o aparelho, envia documentos, passa pela análise de crédito, escolhe parcelas, dia de cobrança e entrega, paga e assina, tudo sem falar com ninguém.",
+        ],
+      },
+      {
+        kicker: "A referência",
+        title: "Um super app, com a cara da EzPag",
+        paragraphs: [
+          "A referência de experiência é o super app do Banco Inter: um lugar só para cuidar do que o cliente já tem e comprar o próximo aparelho. O visual é em verde, com o Liquid Glass do iOS 26 e modo escuro.",
+          "Clientes em atraso, em PDD ou com suspeita de fraude veem a vitrine, mas não conseguem comprar. Os casos sensíveis saem do app e vão para um canal humano dedicado no WhatsApp.",
+        ],
+      },
+      {
+        kicker: "Meu papel",
+        title: "Regras de negócio e decisões de fluxo",
+        paragraphs: [
+          "Como Gestora de Produto, conduzi o projeto desde o discovery. Defini as regras de negócio e tomei as decisões de fluxo que dão forma ao app.",
+        ],
+        bullets: [
+          "Recompra e bloqueios: quem pode comprar de novo e quem só vê a vitrine.",
+          "Descontos de regularização e de quitação.",
+          "Um chamado de entrega por aparelho.",
+          "Antifraude com aprovação automática, mandando para análise só os pedidos com sinais.",
+          "Documentos, cartão com validação facial e assinatura no Link Unificado, com o app funcionando como hub da compra.",
+        ],
+      },
+      {
+        kicker: "Como a IA entrou",
+        title: "O Claude como parceiro de execução",
+        paragraphs: [
+          "As regras e as correções foram minhas. A IA transformou cada decisão em algo testável, e com isso saí de um discovery para um MVP validável muito mais rápido do que seria desenhando tela por tela.",
+        ],
+        bullets: [
+          "Prototipação: um protótipo navegável com cerca de 90 telas, em versão clara e escura, com um painel para simular perfis de cliente (em dia, em atraso, PDD, vários aparelhos, cliente novo) e resultados da análise.",
+          "Figma: o arquivo do app com as telas em modo escuro e a biblioteca de componentes.",
+          "QA: o documento de contexto com todas as regras e padrões de interface, e o PDF e o ZIP das telas para um agente de QA revisar o protótipo.",
+          "Comunicação: os slides de apresentação do app para a reunião geral.",
+        ],
+      },
+      {
+        kicker: "Processo",
+        title: "Cada rodada de QA virou uma decisão de produto",
+        image: apProcesso,
+        imageAlt: "Linha do tempo com 11 iterações, das rodadas de QA até a compra via link externo",
+        caption: "Onze iterações, em ordem: do QA inicial à compra pelo link externo.",
+        layout: "imageFull",
+        paragraphs: [
+          "Os achados do QA viraram ajustes concretos: relato obrigatório no chamado, correção dos extratos, botões de “Aprovado para outro aparelho” e o contraste do botão principal dentro do WCAG AA. No caminho, o app migrou para o EzUI v2 em verde, ganhou Liquid Glass, área do cliente, modo escuro e a compra pelo link externo.",
+        ],
+      },
+      {
+        kicker: "Decisões de design",
+        title: "Princípios que valem para todas as telas",
+        image: apPrincipios,
+        imageAlt: "Seis princípios: uma ação principal por tela, sem ligar para ninguém, valores sempre claros, etapas curtas, Liquid Glass com moderação e linguagem do cliente",
+        caption: "As regras que guiaram o desenho e o QA.",
+        layout: "imageFull",
+      },
+      {
+        kicker: "Jornada do usuário",
+        title: "Acesso: criar conta ou entrar, sem depender do atendimento",
+        image: apAcesso,
+        imageAlt: "Blueprint do fluxo de acesso com 8 telas, ações do cliente, frontstage, backstage, pontos de falha e oportunidades",
+        caption: "Fluxo 1 de 9. Cada tela com o que o cliente faz, o que o app mostra, quem atua nos bastidores e onde pode falhar.",
+        layout: "imageFull",
+        paragraphs: [
+          "Mapeei cada fluxo como um blueprint de serviço: além da tela, o que acontece nos bastidores, quais sistemas entram, onde estão os pontos de falha e as oportunidades, e qual área é responsável. O maior risco do acesso é o cliente da base que trocou de número ou nunca criou senha.",
+        ],
+      },
+      {
+        kicker: "Jornada do usuário",
+        title: "Documentos: tudo de uma vez, num só lugar",
+        image: apDocumentos,
+        imageAlt: "Blueprint do fluxo de documentos da compra com 10 telas: passaporte, selfie e extratos",
+        caption: "Fluxo 3 de 9. Passaporte, selfie com documento e extratos, com um hub que mostra o que falta.",
+        layout: "imageFull",
+        paragraphs: [
+          "O cliente envia passaporte, selfie e extratos num hub só, no lugar do link por etapa usado hoje. O que já foi enviado fica salvo, e um extrato recusado mostra o motivo na mesma tela para evitar idas e vindas com o atendimento.",
+        ],
+      },
+      {
+        kicker: "Jornada do usuário",
+        title: "Análise, pagamento e assinatura",
+        image: apAnalise,
+        imageAlt: "Blueprint do fluxo de análise, pagamento e assinatura com 14 telas",
+        caption: "Fluxo 4 de 9. Do resultado da análise ao pedido confirmado.",
+        layout: "imageFull",
+        paragraphs: [
+          "Aprovado, o cliente escolhe 48 ou 60 semanas, o dia da cobrança e o frete, cadastra o cartão, faz a validação facial e assina o contrato. Quem não foi aprovado para o aparelho escolhido vê as alternativas aprovadas, em vez de simplesmente receber um não.",
+        ],
+      },
+      {
+        kicker: "Escopo",
+        title: "Nove fluxos no MVP",
+        image: apEscopo,
+        imageAlt: "Fluxos do MVP: acesso, cobrança e contrato, vários aparelhos, loja, compra, seguro, chamado de entrega e ajuda",
+        caption: "Os fluxos desenhados e as pendências registradas.",
+        layout: "imageFull",
+      },
+      {
+        kicker: "Impacto esperado",
+        title: "O que muda na operação",
+        paragraphs: [
+          "O app ainda não está no ar. O MVP está prototipado e em validação, e o próximo passo é fechar o cronograma de desenvolvimento com Tecnologia.",
+        ],
+        bullets: [
+          "Menos volume na central de atendimento.",
+          "Vendas em autoatendimento, a qualquer hora e fora do horário comercial.",
+          "Cliente informado por notificação, sem precisar ligar para saber o status.",
+        ],
+      },
+      {
+        kicker: "Próximos passos",
+        title: "O que ainda falta definir",
+        bullets: [
+          "O número do WhatsApp para os casos de PDD e fraude.",
+          "A oferta para o cliente depois da quitação.",
+          "A integração dos chamados com o sistema interno.",
+        ],
+      },
+    ],
+    designSystem: "appezpag",
+    appCta: {
+      image: apCapa,
+      url: "/prototipos/app-ezpag/",
+      alt: "Teste o protótipo do App EzPag: parcelas, loja, compra, seguro e chamados, em modo escuro",
+      accent: "#08D48B",
+      accentText: "#19191C",
+      label: "Abrir protótipo · requer senha",
+    },
+    galleryTitle: "O projeto, em quadros",
+    gallery: [
+      { id: 1, title: "Capa", description: "MVP em modo escuro", imageSrc: apCapa },
+      { id: 2, title: "Briefing", description: "Público, problema, objetivo e métrica", imageSrc: apBriefing },
+      { id: 3, title: "Processo", description: "Onze iterações guiadas pelo QA", imageSrc: apProcesso },
+      { id: 4, title: "Princípios", description: "Regras para todas as telas", imageSrc: apPrincipios },
+      { id: 5, title: "Acesso", description: "Blueprint do fluxo 1", imageSrc: apAcesso },
+      { id: 6, title: "Documentos", description: "Blueprint do fluxo 3", imageSrc: apDocumentos },
+      { id: 7, title: "Análise e pagamento", description: "Blueprint do fluxo 4", imageSrc: apAnalise },
+    ],
+  },
   {
     id: "ezcall",
     name: "EzCall",
@@ -1055,166 +1224,6 @@ export const aiProjects: Project[] = [
       { id: 5, title: "Leads", description: "A jornada e a atribuição de cada lead", imageSrc: etLeads },
       { id: 6, title: "Monitoramento", description: "Saúde do rastreamento e alertas", imageSrc: etMonitor },
       { id: 7, title: "Registros sem vínculo", description: "O que corrigir antes do fechamento", imageSrc: etSemvinculo },
-    ],
-  },
-  {
-    id: "app-ezpag",
-    name: "App EzPag",
-    tag: "App do cliente · MVP em validação",
-    cover: apCard,
-    coverAlt: "App EzPag em dois celulares, em modo escuro: a próxima parcela e uma promoção de iPhone",
-    kicker: "O atendimento e a loja da EzPag, no bolso do cliente.",
-    cardDesc:
-      "App do cliente para brasileiros nos EUA: parcelas, compra, seguro e chamados, sem precisar ligar.",
-    summary:
-      "O App EzPag é o aplicativo do cliente da EzPag, feito para imigrantes brasileiros nos EUA que compram iPhone e iPad parcelado em semanas. Hoje quase tudo passa pelo atendimento humano, e a venda depende de um vendedor.\n\nNo app, o cliente vê e paga parcelas, regulariza atrasos, quita, abre chamado de entrega, aciona o seguro e compra um novo aparelho sozinho. Conduzi o projeto do discovery ao MVP prototipado, com a IA como parceira de execução.",
-    meta: [
-      { label: "Meu papel", value: "Product Design · UX/UI · Prototyping · AI-Assisted Development" },
-      { label: "Produto", value: "App do cliente · Autoatendimento e loja self-service" },
-      { label: "IA no processo", value: "Claude\nProtótipo navegável · arquivo do Figma · documento de QA · slides de apresentação" },
-      { label: "Status", value: "MVP prototipado · em validação · 2026" },
-    ],
-    heroImage: apCapa,
-    heroImageAlt: "App EzPag, MVP em modo escuro: tela inicial com a próxima parcela, o aparelho em pagamento e uma promoção",
-    sections: [
-      {
-        kicker: "O problema",
-        title: "Tudo passava pelo atendimento, e toda venda dependia de um vendedor",
-        image: apBriefing,
-        imageAlt: "Briefing e objetivos: público, problema, objetivo do MVP e métrica-guia",
-        caption: "Público, problema, objetivo do MVP e a métrica que guiou o projeto.",
-        layout: "imageFull",
-        paragraphs: [
-          "O app resolve dois problemas. O primeiro é o excesso de demanda no atendimento: hoje o cliente precisa ligar para consultar parcelas, pagar atrasos, quitar, saber da entrega ou acionar o seguro. Isso gera volume e espera.",
-          "O segundo é a venda que depende de vendedor. O app tem uma loja self-service, como um e-commerce: o cliente escolhe o aparelho, envia documentos, passa pela análise de crédito, escolhe parcelas, dia de cobrança e entrega, paga e assina, tudo sem falar com ninguém.",
-        ],
-      },
-      {
-        kicker: "A referência",
-        title: "Um super app, com a cara da EzPag",
-        paragraphs: [
-          "A referência de experiência é o super app do Banco Inter: um lugar só para cuidar do que o cliente já tem e comprar o próximo aparelho. O visual segue o design system EzUI v2, em verde, com o Liquid Glass do iOS 26 e modo escuro.",
-          "Clientes em atraso, em PDD ou com suspeita de fraude veem a vitrine, mas não conseguem comprar. Os casos sensíveis saem do app e vão para um canal humano dedicado no WhatsApp.",
-        ],
-      },
-      {
-        kicker: "Meu papel",
-        title: "Regras de negócio e decisões de fluxo",
-        paragraphs: [
-          "Como Gestora de Produto, conduzi o projeto desde o discovery com o Rick. Defini as regras de negócio e tomei as decisões de fluxo que dão forma ao app.",
-        ],
-        bullets: [
-          "Recompra e bloqueios: quem pode comprar de novo e quem só vê a vitrine.",
-          "Descontos de regularização e de quitação.",
-          "Um chamado de entrega por aparelho.",
-          "Antifraude com aprovação automática, mandando para análise só os pedidos com sinais.",
-          "Documentos, cartão com validação facial e assinatura no Link Unificado, com o app funcionando como hub da compra.",
-        ],
-      },
-      {
-        kicker: "Como a IA entrou",
-        title: "O Claude como parceiro de execução",
-        paragraphs: [
-          "As regras e as correções foram minhas. A IA transformou cada decisão em algo testável, e com isso saí de um discovery para um MVP validável muito mais rápido do que seria desenhando tela por tela.",
-        ],
-        bullets: [
-          "Prototipação: um protótipo navegável com cerca de 90 telas, em versão clara e escura, com um painel para simular perfis de cliente (em dia, em atraso, PDD, vários aparelhos, cliente novo) e resultados da análise.",
-          "Figma: o arquivo do app com as telas em modo escuro e a biblioteca de componentes.",
-          "QA: o documento de contexto com todas as regras e padrões de interface, e o PDF e o ZIP das telas para um agente de QA revisar o protótipo.",
-          "Comunicação: os slides de apresentação do app para a reunião geral.",
-        ],
-      },
-      {
-        kicker: "Processo",
-        title: "Cada rodada de QA virou uma decisão de produto",
-        image: apProcesso,
-        imageAlt: "Linha do tempo com 11 iterações, das rodadas de QA até a compra via link externo",
-        caption: "Onze iterações, em ordem: do QA inicial à compra pelo link externo.",
-        layout: "imageFull",
-        paragraphs: [
-          "Os achados do QA viraram ajustes concretos: relato obrigatório no chamado, correção dos extratos, botões de “Aprovado para outro aparelho” e o contraste do botão principal dentro do WCAG AA. No caminho, o app migrou para o EzUI v2 em verde, ganhou Liquid Glass, área do cliente, modo escuro e a compra pelo link externo.",
-        ],
-      },
-      {
-        kicker: "Decisões de design",
-        title: "Princípios que valem para todas as telas",
-        image: apPrincipios,
-        imageAlt: "Seis princípios: uma ação principal por tela, sem ligar para ninguém, valores sempre claros, etapas curtas, Liquid Glass com moderação e linguagem do cliente",
-        caption: "As regras que guiaram o desenho e o QA.",
-        layout: "imageFull",
-      },
-      {
-        kicker: "Jornada do usuário",
-        title: "Acesso: criar conta ou entrar, sem depender do atendimento",
-        image: apAcesso,
-        imageAlt: "Blueprint do fluxo de acesso com 8 telas, ações do cliente, frontstage, backstage, pontos de falha e oportunidades",
-        caption: "Fluxo 1 de 9. Cada tela com o que o cliente faz, o que o app mostra, quem atua nos bastidores e onde pode falhar.",
-        layout: "imageFull",
-        paragraphs: [
-          "Mapeei cada fluxo como um blueprint de serviço: além da tela, o que acontece nos bastidores, quais sistemas entram, onde estão os pontos de falha e as oportunidades, e qual área é responsável. O maior risco do acesso é o cliente da base que trocou de número ou nunca criou senha.",
-        ],
-      },
-      {
-        kicker: "Jornada do usuário",
-        title: "Documentos: tudo de uma vez, num só lugar",
-        image: apDocumentos,
-        imageAlt: "Blueprint do fluxo de documentos da compra com 10 telas: passaporte, selfie e extratos",
-        caption: "Fluxo 3 de 9. Passaporte, selfie com documento e extratos, com um hub que mostra o que falta.",
-        layout: "imageFull",
-        paragraphs: [
-          "O cliente envia passaporte, selfie e extratos num hub só, no lugar do link por etapa usado hoje. O que já foi enviado fica salvo, e um extrato recusado mostra o motivo na mesma tela para evitar idas e vindas com o atendimento.",
-        ],
-      },
-      {
-        kicker: "Jornada do usuário",
-        title: "Análise, pagamento e assinatura",
-        image: apAnalise,
-        imageAlt: "Blueprint do fluxo de análise, pagamento e assinatura com 14 telas",
-        caption: "Fluxo 4 de 9. Do resultado da análise ao pedido confirmado.",
-        layout: "imageFull",
-        paragraphs: [
-          "Aprovado, o cliente escolhe 48 ou 60 semanas, o dia da cobrança e o frete, cadastra o cartão, faz a validação facial e assina o contrato. Quem não foi aprovado para o aparelho escolhido vê as alternativas aprovadas, em vez de simplesmente receber um não.",
-        ],
-      },
-      {
-        kicker: "Escopo",
-        title: "Nove fluxos no MVP",
-        image: apEscopo,
-        imageAlt: "Fluxos do MVP: acesso, cobrança e contrato, vários aparelhos, loja, compra, seguro, chamado de entrega e ajuda",
-        caption: "Os fluxos desenhados e as pendências registradas.",
-        layout: "imageFull",
-      },
-      {
-        kicker: "Impacto esperado",
-        title: "O que muda na operação",
-        paragraphs: [
-          "O app ainda não está no ar. O MVP está prototipado e em validação, e o próximo passo é fechar o cronograma de desenvolvimento com Tecnologia.",
-        ],
-        bullets: [
-          "Menos volume na central de atendimento.",
-          "Vendas em autoatendimento, a qualquer hora e fora do horário comercial.",
-          "Cliente informado por notificação, sem precisar ligar para saber o status.",
-        ],
-      },
-      {
-        kicker: "Próximos passos",
-        title: "O que ainda falta definir",
-        bullets: [
-          "O número do WhatsApp para os casos de PDD e fraude.",
-          "A oferta para o cliente depois da quitação.",
-          "A integração dos chamados com o sistema interno.",
-        ],
-      },
-    ],
-    galleryTitle: "O projeto, em quadros",
-    gallery: [
-      { id: 1, title: "Capa", description: "MVP em modo escuro", imageSrc: apCapa },
-      { id: 2, title: "Briefing", description: "Público, problema, objetivo e métrica", imageSrc: apBriefing },
-      { id: 3, title: "Processo", description: "Onze iterações guiadas pelo QA", imageSrc: apProcesso },
-      { id: 4, title: "Princípios", description: "Regras para todas as telas", imageSrc: apPrincipios },
-      { id: 5, title: "Acesso", description: "Blueprint do fluxo 1", imageSrc: apAcesso },
-      { id: 6, title: "Documentos", description: "Blueprint do fluxo 3", imageSrc: apDocumentos },
-      { id: 7, title: "Análise e pagamento", description: "Blueprint do fluxo 4", imageSrc: apAnalise },
     ],
   },
 ];

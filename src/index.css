@@ -712,3 +712,51 @@ a.reset{ color: inherit; text-decoration: none; }
 .metodos-text{margin:28px 0 0;max-width:540px;font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--ink)}
 .metodos-card{width:100%}
 @media (max-width:860px){.metodos-grid{grid-template-columns:1fr;gap:36px}.metodos-text{max-width:none}}
+
+/* ---------- App EzPag · EZUI v2 verde, modo escuro ---------- */
+.ap-ds{ --roxo:#08D48B; --roxo-light:#39DDA2; --roxo-dark:#0A8F5F; --coral:#08D48B; --en-ink:#FFFFFF; --en-muted:#A1A1A1; --en-line:rgba(255,255,255,.1); --en-bg:#0A0A0A; --en-card:#171717; }
+.ap-ds .en-radius-box{ background: rgba(8,212,139,.12); border-color:#08D48B; }
+.ap-ds .en-type-scale-row{ grid-template-columns: 170px minmax(0,1fr); }
+@media (max-width: 640px){ .ap-ds .en-type-scale-row{ grid-template-columns: 1fr; gap:4px; } }
+.ap-ds .en-swatch:hover{ box-shadow: 0 10px 24px -14px rgba(0,0,0,.8); }
+.apds-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; }
+@media (max-width: 860px){ .apds-grid{ grid-template-columns: 1fr; } }
+.apds-stack{ display:flex; flex-direction:column; gap:10px; max-width: 340px; }
+.apb{ font-family:'Inter',sans-serif; font-weight:600; font-size:1rem; height:56px; padding:0 24px; border-radius:999px; border:0; cursor:default; }
+.apb-sm{ height:44px; font-size:.92rem; }
+.apb-primary{ background:#08D48B; color:#19191C; }
+.apb-tonal{ background:#262626; color:#39DDA2; }
+.apb-text{ background:transparent; color:#39DDA2; height:44px; }
+.apbadge{ font-family:'Inter',sans-serif; font-weight:600; font-size:.78rem; padding:5px 11px; border-radius:999px; }
+.apbadge-success{ background:rgba(8,212,139,.14); color:#39DDA2; }
+.apbadge-warning{ background:rgba(255,200,57,.14); color:#FFD361; }
+.apbadge-error{ background:rgba(255,56,92,.14); color:#FF889D; }
+.apbadge-info{ background:rgba(64,117,255,.16); color:#8CACFF; }
+.apds-steps{ display:flex; flex-direction:column; gap:8px; padding:14px 16px; border-radius:16px; background:#262626; max-width: 440px; font-family:'Inter',sans-serif; }
+.apds-steps-top{ display:flex; justify-content:space-between; gap:12px; font-size:.7rem; font-weight:600; letter-spacing:.02em; color:#A1A1A1; text-transform:uppercase; }
+.apds-steps strong{ font-size:.95rem; color:#fff; }
+.apds-steps-bar{ display:grid; grid-template-columns: repeat(3,1fr); gap:6px; }
+.apds-steps-bar i{ height:4px; border-radius:4px; background:rgba(255,255,255,.14); }
+.apds-steps-bar i.on{ background:#08D48B; }
+.apds-fields{ display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width: 420px; }
+.apfield{ display:flex; flex-direction:column; gap:8px; font-family:'Inter',sans-serif; }
+.apfield span{ font-size:.85rem; font-weight:500; color:#EFEFF0; }
+.apfield input{ font:inherit; font-size:.92rem; height:48px; padding:0 14px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#313135; color:#fff; width:100%; }
+.apfield-focus input{ border-color:#08D48B; box-shadow:0 0 0 4px rgba(8,212,139,.22); }
+.apds-card{ display:flex; flex-direction:column; gap:6px; padding:20px; border-radius:20px; background:#262626; max-width: 360px; font-family:'Inter',sans-serif; }
+.apds-card + .apds-card{ margin-top:10px; }
+.apds-over{ font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#A1A1A1; }
+.apds-value{ font-size:2.6rem; font-weight:700; letter-spacing:-.03em; color:#fff; line-height:1.05; }
+.apds-sub{ font-size:.85rem; color:#A1A1A1; }
+.apds-card .apb{ margin-top:10px; background:#313135; }
+.apds-device-name{ font-size:1rem; font-weight:600; color:#fff; }
+.apds-progress{ height:6px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden; margin:6px 0 2px; }
+.apds-progress b{ display:block; height:100%; background:#08D48B; border-radius:999px; }
+.apds-glass-stage{ position:relative; max-width: 380px; height: 120px; border-radius:20px; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px;
+  background: radial-gradient(60% 90% at 30% 20%, #08D48B 0%, transparent 60%), radial-gradient(50% 80% at 80% 40%, #4075FF 0%, transparent 60%), #171717; }
+.apds-tabbar{ display:flex; gap:4px; padding:6px; border-radius:999px; font-family:'Inter',sans-serif; font-size:.8rem; font-weight:600;
+  background: rgba(40,40,44,.48); -webkit-backdrop-filter: blur(9px) saturate(190%); backdrop-filter: blur(9px) saturate(190%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.14); }
+.apds-tabbar span{ padding:8px 14px; border-radius:999px; color:#EFEFF0; }
+.apds-tabbar span.on{ background: rgba(255,255,255,.16); color:#39DDA2; }
+.apds-steps-top span:first-child{ white-space:nowrap; }
