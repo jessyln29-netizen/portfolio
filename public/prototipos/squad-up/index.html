@@ -366,14 +366,14 @@ class Component extends DCLogic {
       SEMANA: [
         ['Pelotão Cerrado', 'PC', '12 membros', 86, 9, 4, '2.480', '▲ 2'],
         ['Blindados do Sul', 'BS', '9 membros', 74, 5, 5, '2.215', '▼ 1'],
-        ['Esquadrão Vovó', 'EV', '14 membros', 69, 11, 2, '1.990', '▲ 3'],
+        ['Esquadrão da Vovó', 'EV', '14 membros', 69, 11, 2, '1.990', '▲ 3'],
         ['Madrugada FC', 'MF', '8 membros', 58, 4, 3, '1.740', '—'],
         ['Os Sem Mapa', 'SM', '11 membros', 51, 6, 2, '1.610', '▼ 2'],
         ['Linha Fina', 'LF', '7 membros', 44, 3, 3, '1.320', '▲ 1'],
         ['Fumaça Verde', 'FV', '10 membros', 39, 2, 2, '1.105', '▼ 1']
       ],
       TEMPORADA: [
-        ['Esquadrão Vovó', 'EV', '14 membros', 612, 74, 21, '18.940', '▲ 1'],
+        ['Esquadrão da Vovó', 'EV', '14 membros', 612, 74, 21, '18.940', '▲ 1'],
         ['Pelotão Cerrado', 'PC', '12 membros', 590, 52, 24, '18.310', '▼ 1'],
         ['Os Sem Mapa', 'SM', '11 membros', 501, 47, 18, '15.770', '▲ 2'],
         ['Blindados do Sul', 'BS', '9 membros', 488, 31, 22, '15.020', '—'],
@@ -383,7 +383,7 @@ class Component extends DCLogic {
       ]
     }[per];
     const medal = ['#FF7A2E', '#E8E2D0', '#C9925E'];
-    const BADGE = { 'Pelotão Cerrado': 'assets/cerrado2.webp', 'Os Sem Mapa': 'assets/semmapa2.webp', 'Madrugada FC': 'assets/madrugada2.webp', 'Blindados do Sul': 'assets/blindados2.webp', 'Linha Fina': 'assets/linha-fina.webp', 'Fumaça Verde': 'assets/fumaca-verde.webp' };
+    const BADGE = { 'Pelotão Cerrado': 'assets/cerrado2.webp', 'Os Sem Mapa': 'assets/semmapa2.webp', 'Madrugada FC': 'assets/madrugada2.webp', 'Blindados do Sul': 'assets/blindados2.webp', 'Linha Fina': 'assets/linha-fina.webp', 'Fumaça Verde': 'assets/fumaca-verde.webp', 'Esquadrão da Vovó': 'assets/vovo.webp' };
     const ri = Math.min(this.state.rkSel || 0, data.length - 1);
     const d = data[ri];
     const col = medal[ri] || '#B9B6A6';
