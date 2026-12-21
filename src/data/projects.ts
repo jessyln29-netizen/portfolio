@@ -12,6 +12,11 @@ import ozFlow5 from "../assets/oz-flow5.webp";
 import ozFlow6 from "../assets/oz-flow6.webp";
 import ozFlow7 from "../assets/oz-flow7.webp";
 import ozFlow8 from "../assets/oz-flow8.webp";
+import suHero from "../assets/su-hero.webp";
+import suRanking from "../assets/su-ranking.webp";
+import suArsenalHome from "../assets/su-arsenal-home.webp";
+import suArsenal from "../assets/su-arsenal.webp";
+import suRecrutamento from "../assets/su-recrutamento.webp";
 import roHero from "../assets/ro-hero.webp";
 import roCenario from "../assets/ro-cenario.webp";
 import roDesafios from "../assets/ro-desafios.webp";
@@ -148,6 +153,103 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "squad-up",
+    name: "Squad Up",
+    tag: "UI/UX · Conceito",
+    cover: suHero,
+    coverAlt: "Home do Squad Up: ninguém joga Battlefield sozinho, com vídeo de esquadrão ao fundo",
+    kicker: "Site de comunidade · Projeto conceitual · 2026",
+    cardDesc:
+      "Conceito de site de fã para a comunidade de Battlefield 6, feito para criar vínculo entre jogadores e não só mostrar números.",
+    summary:
+      "Um QG da comunidade de Battlefield 6: encontrar esquadrão, ser reconhecido por quem jogou junto e montar a arma do seu jeito. Um conceito sobre o que acontece quando o centro do jogo deixa de ser o K/D e passa a ser o time.",
+    meta: [
+      { label: "Meu papel", value: "Product Design · UX/UI · Direção visual · AI-Assisted Prototyping" },
+      { label: "Tipo", value: "Site de comunidade · conceito de fã" },
+      { label: "Telas", value: "Home, Recrutamento, ID de soldado e Arsenal" },
+      { label: "Observação", value: "Projeto conceitual feito por fã. Não é afiliado à EA, à DICE ou a Battlefield." },
+    ],
+    heroImage: suHero,
+    heroImageAlt: "Hero do Squad Up com vídeo em loop, menu em vidro e card de esquadrão aberto",
+    galleryTitle: "O site, tela a tela",
+    gallery: [
+      { id: 1, title: "Ninguém joga sozinho", description: "Home com vídeo em loop e esquadrão aberto", imageSrc: suHero },
+      { id: 2, title: "Ranking que não conta kill", description: "Pelotões ranqueados por selos, novatos e operações", imageSrc: suRanking },
+      { id: 3, title: "A arma da sua classe", description: "Vitrine do Arsenal na Home", imageSrc: suArsenalHome },
+      { id: 4, title: "Monte a arma do seu jeito", description: "Arsenal com componentes e atributos", imageSrc: suArsenal },
+      { id: 5, title: "Quem falta no seu esquadrão?", description: "Mural de recrutamento por classe", imageSrc: suRecrutamento },
+    ],
+    sections: [
+      {
+        kicker: "Introdução",
+        title: "Ninguém joga Battlefield sozinho.",
+        paragraphs: [
+          "O Squad Up é um conceito de site para quem ama Battlefield 6. A ideia não é ser mais um painel de estatísticas, e sim um lugar onde a comunidade se encontra: achar um esquadrão que jogue do seu jeito, guardar as jogadas que ninguém acreditaria e ser reconhecido por quem dividiu a partida com você.",
+          "É um projeto pessoal, feito para explorar direção visual, interação e como transformar um jogo competitivo em uma experiência de vínculo.",
+        ],
+      },
+      {
+        kicker: "Cenário",
+        title: "Partida aleatória, time calado",
+        image: suRecrutamento,
+        imageAlt: "Mural de recrutamento do Squad Up com filtros por classe e anúncios de esquadrões",
+        caption: "O recrutamento começa pelo que falta no time, não pelo nível do jogador",
+        layout: "imageRight",
+        paragraphs: [
+          "Battlefield é um jogo de esquadrão, mas muita gente joga sozinha: entra em partida aleatória, ninguém fala no microfone e o reconhecimento vem só do placar. Quem joga de suporte, revive e entrega munição quase nunca aparece.",
+          "Por isso o recrutamento parte da pergunta certa: quem falta no seu esquadrão? Cada anúncio mostra a classe que está faltando, a plataforma, o horário e o estilo do grupo, como ter microfone ou aceitar iniciantes.",
+        ],
+      },
+      {
+        kicker: "Decisão de produto",
+        title: "Um ranking em que kill não conta",
+        image: suRanking,
+        imageAlt: "Ranking dos pelotões com escudo em destaque e lista de posições",
+        caption: "Pontos vêm de selos dados por outros jogadores, novatos ajudados e operações",
+        layout: "imageLeft",
+        paragraphs: [
+          "A decisão mais importante foi mudar o que o site valoriza. O ranking dos pelotões não conta abates: os pontos vêm dos selos que outros jogadores dão, dos novatos que o pelotão ajudou e das operações da comunidade.",
+          "O ranking virou vitrine: o nome do pelotão em destaque, o escudo no centro e as posições numa lista lateral. Quem está no topo é o time em que todo mundo quer jogar.",
+        ],
+      },
+      {
+        kicker: "Arsenal",
+        title: "A arma certa para quem você é",
+        image: suArsenal,
+        imageAlt: "Página do Arsenal com lista de armas, componentes e atributos",
+        caption: "Troque mira, cano, empunhadura e carregador e veja o impacto em cada atributo",
+        layout: "imageFull",
+        paragraphs: [
+          "Em vez de dizer qual arma é a melhor, o Arsenal pergunta como você joga. Dá para buscar por classe ou por estilo (agressivo, versátil, longa distância, suporte ao time), trocar os componentes e ver na hora o que ganha e o que perde.",
+          "Cada arma diz para quem ela é, e a build mais curtida pela comunidade aparece pronta para aplicar.",
+        ],
+      },
+      {
+        kicker: "Direção visual",
+        title: "Liquid glass sobre o campo de batalha",
+        paragraphs: [
+          "As cores vêm da primeira versão: areia, laranja e um preto esverdeado que lembram poeira e explosão. Por cima, painéis em liquid glass deixam o vídeo e as imagens aparecerem por trás, inspirados em sites de jogos como o de Call of Duty.",
+          "A tipografia condensada e em caixa alta dá peso de pôster de guerra aos títulos, e a fonte mono traz o tom de rádio e de ficha militar nos rótulos.",
+        ],
+      },
+      {
+        kicker: "Desafios",
+        title: "O que precisou ser resolvido",
+        bullets: [
+          "Criar vínculo entre jogadores sem copiar a lógica de placar dos sites de estatística.",
+          "Valorizar papéis pouco vistos, como suporte e engenheiro, no ranking e no recrutamento.",
+          "Manter legibilidade com painéis de vidro sobre vídeo e imagens cheias de detalhe.",
+          "Explicar componentes de arma para iniciantes sem afastar quem já é experiente.",
+          "Deixar claro que é um conceito de fã, sem logos oficiais e com aviso de não afiliação.",
+        ],
+        image: suArsenalHome,
+        imageAlt: "Vitrine do Arsenal na Home com o nome da classe ao fundo e a arma recomendada",
+        caption: "Cada classe com a arma que combina com ela, direto da Home",
+        layout: "imageFull",
+      },
+    ],
+  },
   {
     id: "orizon",
     name: "Orizon Mudanças",
