@@ -147,6 +147,8 @@ export type Project = {
   galleryVariant?: "landscape" | "poster";
   designSystem?: "orizon" | "raceon" | "envia" | "ezui" | "appezpag";
   appCta?: { image: string; url: string; alt: string; accent?: string; accentText?: string; label?: string };
+  /** Botão extra no fim da página do case (ex.: abrir o site do projeto). */
+  endCta?: { url: string; label: string; title?: string; accent?: string; accentText?: string };
   // caso simples (Envia+, Coin Run)
   screenCaption?: string;
   blocks?: ProjectBlock[];
@@ -172,13 +174,12 @@ export const projects: Project[] = [
     ],
     heroImage: suHero,
     heroImageAlt: "Hero do Squad Up com vídeo em loop, menu em vidro e card de esquadrão aberto",
-    appCta: {
-      image: suHero,
+    endCta: {
       url: "/prototipos/squad-up/",
-      alt: "Abrir o site do Squad Up: home com vídeo, ranking dos pelotões, recrutamento e arsenal",
+      label: "Ver o site",
+      title: "Agora é com você: entre no QG.",
       accent: "#FF6A1A",
       accentText: "#1A0D05",
-      label: "Ver o site",
     },
     galleryTitle: "O site, tela a tela",
     gallery: [

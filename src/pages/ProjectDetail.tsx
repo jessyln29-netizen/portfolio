@@ -176,6 +176,24 @@ export default function ProjectDetail() {
       {project.designSystem === "appezpag" && <AppEzpagStyleGuide />}
       {project.appCta && <AppCta {...project.appCta} />}
 
+      {project.endCta && (
+        <Reveal className="end-cta">
+          {project.endCta.title && <p className="end-cta-title">{project.endCta.title}</p>}
+          <a
+            className="app-cta-btn"
+            href={project.endCta.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ background: project.endCta.accent, color: project.endCta.accentText }}
+          >
+            {project.endCta.label}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </Reveal>
+      )}
+
       <div className="pd-nav-next">
         <button className="back-btn" onClick={() => navigate(`/projeto/${next.id}`)}>
           Ver {next.name} <ArrowRight />

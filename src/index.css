@@ -760,3 +760,8 @@ a.reset{ color: inherit; text-decoration: none; }
 .apds-tabbar span{ padding:8px 14px; border-radius:999px; color:#EFEFF0; }
 .apds-tabbar span.on{ background: rgba(255,255,255,.16); color:#39DDA2; }
 .apds-steps-top span:first-child{ white-space:nowrap; }
+
+/* Botão no fim do case (ex.: Squad Up · Ver o site) */
+.end-cta{ margin-top: 64px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.end-cta-title{ margin:0; font-family:'Poppins', sans-serif; font-weight:600; font-size: clamp(1.3rem, 2.6vw, 1.8rem); letter-spacing:-0.015em; color: var(--ink); }
+.end-cta .app-cta-btn{ margin-top: 20px; }
