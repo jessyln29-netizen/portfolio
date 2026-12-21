@@ -7,8 +7,7 @@
 <title>Squad Up — Home</title>
 <meta name="description" content="Squad Up: conceito de site de fã para a comunidade de Battlefield 6, por Jéssica Nascimento. Não afiliado à EA, à DICE ou a Battlefield.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <style>
 body{margin:0;background:#0E1110}
 a{color:#E8E2D0;text-decoration:none}a:hover{color:#FF7A2E}
@@ -30,12 +29,29 @@ a{color:#E8E2D0;text-decoration:none}a:hover{color:#FF7A2E}
 @media (max-width:900px){.nav-perfil{width:42px;height:42px;padding:0 !important;display:flex !important;align-items:center;justify-content:center}.nav-perfil .nav-label{display:none}.nav-perfil .nav-ic{display:block}.lbl-long{display:none}.lbl-short{display:inline}}
 @media (max-width:700px){.navbar{gap:8px !important;padding-left:12px !important}.nav-desk{flex:1 1 auto;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.nav-desk::-webkit-scrollbar{display:none}.nav-desk a{font-size:12px !important;padding:8px !important}}
 div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
+
+@media (max-width:700px){
+h1{font-size:clamp(54px,17vw,76px) !important;line-height:.92 !important}
+h2{font-size:clamp(36px,11vw,46px) !important;line-height:.95 !important}
+section,header{padding-left:20px !important;padding-right:20px !important}
+.stage{height:auto !important;padding:64px 20px 22px !important;display:flex;flex-direction:column}
+.stage .st-word{top:118px !important;transform:none !important;font-size:clamp(56px,19vw,84px) !important;letter-spacing:1px !important}
+.stage .st-img{position:relative !important;left:auto !important;top:auto !important;transform:none !important;margin:0 auto 6px !important;display:block}
+.stage .st-badge{width:230px !important;height:230px !important}
+.stage .st-gun{width:100% !important;max-width:520px}
+.stage .st-side{display:none !important}
+.stage .st-info{position:relative !important;left:auto !important;bottom:auto !important;max-width:none !important;margin-top:8px}
+.slots{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.hero-in{padding:32px 0 100px !important;gap:32px !important}
+.hero-in .glass:first-child{font-size:11px !important;letter-spacing:.5px !important}
+.stage .st-list{position:relative !important;right:auto !important;top:auto !important;bottom:auto !important;transform:none !important;margin-top:18px;align-self:stretch}
+}
 </style>
 
 </head>
 <body>
 <div id="app"></div>
-<a href="/projeto/squad-up" style="position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;color:#E8E2D0;background:rgba(14,17,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.4)">← Voltar ao portfólio</a>
+<a href="/projeto/squad-up" style="position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;color:#E8E2D0;background:rgba(14,17,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.4)">← <span class="bk-long">Voltar ao </span>Portfólio</a><style>@media (max-width:700px){.bk-long{display:none}}</style>
 <template id="dc-template">
 
 <div style="min-height: 100vh; background: #0E1110; color: #E8E2D0; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
@@ -69,7 +85,7 @@ div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
 
 <!-- NAV -->
 
-<div style="position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 72px 32px 120px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+<div class="hero-in" style="position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 72px 32px 120px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 560px; min-width: 0">
 <span class="glass" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6A1A; box-shadow: 0 0 10px #FF6A1A"></span>QG DA COMUNIDADE · BATTLEFIELD 6</span>
 <h1 style="margin: 26px 0 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 128px; line-height: .9; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 4px 30px rgba(0,0,0,.55)">Ninguém joga<br>Battlefield<br><span style="color: #FF6A1A">sozinho.</span></h1>
@@ -88,7 +104,7 @@ div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
 </div>
 <div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 36px; text-transform: uppercase; margin-top: 16px">Pelotão Cerrado</div>
 <div style="font-size: 14px; color: #D8D3C2; margin-top: 4px">Breakthrough · PC · Com mic · Foco no objetivo</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px">
+<div class="slots" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px">
 <div style="padding: 12px 4px; text-align: center; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12)"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #E8E2D0">ASSAULT</div><div style="font-weight: 700; font-size: 13px; margin-top: 6px">vulto_bh</div></div>
 <div style="padding: 12px 4px; text-align: center; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12)"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #E8E2D0">ENGINEER</div><div style="font-weight: 700; font-size: 13px; margin-top: 6px">Tanqueira</div></div>
 <div style="padding: 12px 4px; text-align: center; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12)"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #E8E2D0">RECON</div><div style="font-weight: 700; font-size: 13px; margin-top: 6px">olhodeaguia</div></div>
@@ -175,23 +191,23 @@ div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
 </div>
 <p style="margin: 0 0 28px; color: #B9B6A6; font-size: 16px; line-height: 1.6; max-width: 680px">Aqui não conta kill. Os pontos vêm dos selos dados por outros jogadores, dos novatos ajudados e das operações da comunidade.</p>
 
-<div style="position: relative; height: 620px; border-radius: 28px; overflow: hidden; background: #0B0D0C; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.5)">
+<div class="stage" style="position: relative; height: 620px; border-radius: 28px; overflow: hidden; background: #0B0D0C; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.5)">
 <div aria-hidden="true" class="dots" style="position: absolute; inset: 0; opacity: .7"></div>
 <div aria-hidden="true" style="{{rk.band}}"></div>
 <div aria-hidden="true" style="{{rk.glow}}"></div>
-<div aria-hidden="true" style="{{rk.word}}">{{rk.name}}</div>
+<div aria-hidden="true" class="st-word" style="{{rk.word}}">{{rk.name}}</div>
 
 <sc-if value="{{rk.hasImg}}">
-<img src="{{rk.img}}" alt="Escudo do {{rk.name}}" style="position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; object-fit: cover; transform: translate(-50%, -56%); -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 50%, transparent 71%); mask-image: radial-gradient(circle at 50% 48%, #000 50%, transparent 71%)">
+<img class="st-img st-badge" src="{{rk.img}}" alt="Escudo do {{rk.name}}" style="position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; object-fit: cover; transform: translate(-50%, -56%); -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 50%, transparent 71%); mask-image: radial-gradient(circle at 50% 48%, #000 50%, transparent 71%)">
 </sc-if>
 <sc-if value="{{rk.noImg}}">
-<svg width="300" height="300" viewBox="0 0 56 56" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -56%); filter: drop-shadow(0 24px 50px rgba(0,0,0,.7))"><path d="M28 3 L51 16 V40 L28 53 L5 40 V16 Z" fill="rgba(14,17,16,.85)" stroke="{{rk.color}}" stroke-width="1.6"></path><text x="28" y="34" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="17" fill="{{rk.color}}">{{rk.tag}}</text></svg>
+<svg class="st-img st-badge" width="300" height="300" viewBox="0 0 56 56" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -56%); filter: drop-shadow(0 24px 50px rgba(0,0,0,.7))"><path d="M28 3 L51 16 V40 L28 53 L5 40 V16 Z" fill="rgba(14,17,16,.85)" stroke="{{rk.color}}" stroke-width="1.6"></path><text x="28" y="34" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="17" fill="{{rk.color}}">{{rk.tag}}</text></svg>
 </sc-if>
 
 <div style="position: absolute; left: 32px; top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #FFB27A">{{rk.periodLabel}}</div>
-<div aria-hidden="true" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; color: #9A9C8E; white-space: nowrap">POSIÇÃO {{rk.pos}} DE {{rk.total}}</div>
+<div aria-hidden="true" class="st-side" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; color: #9A9C8E; white-space: nowrap">POSIÇÃO {{rk.pos}} DE {{rk.total}}</div>
 
-<div style="position: absolute; left: 32px; bottom: 32px; max-width: 470px">
+<div class="st-info" style="position: absolute; left: 32px; bottom: 32px; max-width: 470px">
 <div style="display: flex; align-items: baseline; gap: 14px">
 <span style="{{rk.posStyle}}">#{{rk.pos}}</span>
 <span style="{{rk.trendStyle}}">{{rk.trend}}</span>
@@ -206,7 +222,7 @@ div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
 </div>
 </div>
 
-<nav aria-label="Posições do ranking" class="glass" style="position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-radius: 22px">
+<nav aria-label="Posições do ranking" class="glass st-list" style="position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-radius: 22px">
 <div aria-hidden="true" style="position: absolute; left: 21px; top: 32px; bottom: 32px; border-left: 1px dashed rgba(232,226,208,.25)"></div>
 <sc-for list="{{rk.steps}}" as="st" hint-placeholder-count="7">
 <button onClick="{{st.pick}}" aria-pressed="{{st.on}}" style="position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 6px; background: transparent; border: 0; cursor: pointer; text-align: left">
@@ -226,18 +242,18 @@ div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
 <h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: .95; text-transform: uppercase">Arsenal</h2>
 <span style="font-size: 16px; color: #B9B6A6">Cada classe tem a arma que combina com ela.</span>
 </div>
-<div style="position: relative; height: 620px; border-radius: 28px; overflow: hidden; background: #0B0D0C; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.5)">
+<div class="stage" style="position: relative; height: 620px; border-radius: 28px; overflow: hidden; background: #0B0D0C; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.5)">
 <div aria-hidden="true" class="dots" style="position: absolute; inset: 0; opacity: .7"></div>
 <div aria-hidden="true" style="{{ars.band}}"></div>
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 760px; height: 420px; margin: -210px 0 0 -380px; border-radius: 50%; filter: blur(70px); background: rgba(255,106,26,.22)"></div>
 
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); text-align: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 230px; line-height: 1; letter-spacing: 4px; text-transform: uppercase; color: #E8E2D0; white-space: nowrap">{{ars.word}}</div>
-<img src="{{ars.img}}" alt="{{ars.alt}}" style="position: absolute; left: 50%; top: 50%; width: 74%; max-width: 900px; transform: translate(-50%, -54%); -webkit-mask-image: radial-gradient(ellipse 48% 40% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 48% 40% at 50% 50%, #000 62%, transparent 100%); filter: drop-shadow(0 20px 40px rgba(0,0,0,.6))">
+<div aria-hidden="true" class="st-word" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); text-align: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 230px; line-height: 1; letter-spacing: 4px; text-transform: uppercase; color: #E8E2D0; white-space: nowrap">{{ars.word}}</div>
+<img class="st-img st-gun" src="{{ars.img}}" alt="{{ars.alt}}" style="position: absolute; left: 50%; top: 50%; width: 74%; max-width: 900px; transform: translate(-50%, -54%); -webkit-mask-image: radial-gradient(ellipse 48% 40% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 48% 40% at 50% 50%, #000 62%, transparent 100%); filter: drop-shadow(0 20px 40px rgba(0,0,0,.6))">
 
 <div style="position: absolute; left: 32px; top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #FFB27A">{{ars.counter}}</div>
-<div aria-hidden="true" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; color: #9A9C8E; white-space: nowrap">CLASSE · {{ars.word}}</div>
+<div aria-hidden="true" class="st-side" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; color: #9A9C8E; white-space: nowrap">CLASSE · {{ars.word}}</div>
 
-<div style="position: absolute; left: 32px; bottom: 32px; max-width: 420px">
+<div class="st-info" style="position: absolute; left: 32px; bottom: 32px; max-width: 420px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #B9B6A6">ARMA RECOMENDADA</div>
 <div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; line-height: 1; margin-top: 6px">{{ars.weapon}}</div>
 <div style="font-size: 14px; color: #D8D3C2; margin-top: 6px">{{ars.sub}}</div>
@@ -247,7 +263,7 @@ div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
 </div>
 </div>
 
-<nav aria-label="Classes" style="position: absolute; right: 40px; bottom: 40px; display: flex; flex-direction: column; gap: 4px">
+<nav aria-label="Classes" class="st-list" style="position: absolute; right: 40px; bottom: 40px; display: flex; flex-direction: column; gap: 4px">
 <sc-for list="{{ars.steps}}" as="st" hint-placeholder-count="4">
 <button onClick="{{st.pick}}" aria-pressed="{{st.on}}" style="{{st.row}}"><span style="{{st.dot}}"></span><span style="{{st.label}}">{{st.name}}</span></button>
 </sc-for>
