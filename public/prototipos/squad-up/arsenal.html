@@ -34,6 +34,11 @@ section,header{padding-left:20px !important;padding-right:20px !important}
 .stage .st-gun{width:100% !important;max-width:520px}
 .stage .st-side{display:none !important}
 .stage .st-info{position:relative !important;left:auto !important;bottom:auto !important;max-width:none !important;margin-top:8px}
+.ars-bg{width:150% !important;max-width:none !important;right:-8% !important;top:130px !important;transform:none !important;opacity:.7}
+.ars-in{padding:32px 0 40px !important}
+.ars-tabs{flex-wrap:nowrap !important;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.ars-tabs button{flex:none}
+.ars-shade{background:linear-gradient(180deg,rgba(9,11,10,.35),rgba(9,11,10,.7) 55%,rgba(9,11,10,.9) 85%) !important}
 .stage .st-list{position:relative !important;right:auto !important;top:auto !important;bottom:auto !important;transform:none !important;margin-top:18px;align-self:stretch}
 }
 </style>
@@ -65,16 +70,17 @@ section,header{padding-left:20px !important;padding-right:20px !important}
 </header>
 
 <!-- HERO -->
-<section class="dots" style="position: relative; overflow: hidden; margin-top: -88px; padding-top: 88px; border-bottom: 1px solid rgba(255,255,255,.06)">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #090B0A 0%, #14150F 55%, #2A1A10 100%)"></div>
-<div aria-hidden="true" style="position: absolute; width: 760px; height: 320px; left: -200px; bottom: -200px; border-radius: 50%; filter: blur(50px); background: rgba(255,106,26,.4)"></div>
-<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 52px 32px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
-<div style="flex: 1 1 560px; min-width: 0">
+<section class="ars-hero" style="position: relative; overflow: hidden; min-height: 520px; box-sizing: border-box; margin-top: -88px; padding-top: 88px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; justify-content: center; background: #0B0C0B">
+<img class="ars-bg" src="assets/arsenal-hero-cut.webp" alt="" aria-hidden="true" style="position: absolute; right: 0; top: 50%; transform: translateY(-44%); width: 54%; max-width: 940px; height: auto">
+<div class="ars-shade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,11,10,.92) 0%, rgba(9,11,10,.7) 34%, rgba(9,11,10,0) 60%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,11,10,.55) 0%, rgba(9,11,10,0) 22%, rgba(9,11,10,0) 80%, #0E1110 100%)"></div>
+<div class="ars-in" style="position: relative; width: 100%; max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 44px 32px 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
+<div style="max-width: 640px; min-width: 0">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FF7A2E; letter-spacing: 2px">[ ARSENAL ]</div>
 <h1 style="margin: 14px 0 12px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 92px; line-height: .95">Monte a arma do <span style="color: #FF6A1A; text-shadow: 0 0 28px rgba(255,106,26,.5)">seu jeito.</span></h1>
 <p style="margin: 0; font-size: 17px; color: #D8D3C2; line-height: 1.6; max-width: 620px">Não existe arma melhor, existe arma melhor pra você. Escolha sua classe e seu estilo de jogo, e veja quais componentes deixam ela mais forte.</p>
 </div>
-<div role="group" aria-label="Classe" class="glass" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 999px">
+<div role="group" aria-label="Classe" class="glass ars-tabs" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 999px">
 <sc-for list="{{classes}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for>
 </div>
 </div>
