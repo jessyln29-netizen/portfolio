@@ -152,9 +152,11 @@ export type Project = {
   // caso simples (Envia+, Coin Run)
   screenCaption?: string;
   blocks?: ProjectBlock[];
+  /** Oculta o projeto do site (home, navegação e página do case). */
+  hidden?: boolean;
 };
 
-export const projects: Project[] = [
+const allPersonalProjects: Project[] = [
   {
     id: "squad-up",
     name: "Squad Up",
@@ -277,6 +279,7 @@ export const projects: Project[] = [
   },
   {
     id: "orizon",
+    hidden: true,
     name: "Orizon Mudanças",
     tag: "UI/UX · Produto",
     cover: orizon,
@@ -532,6 +535,9 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/* Projetos pessoais visíveis no site. */
+export const projects = allPersonalProjects.filter((p) => !p.hidden);
 
 /** Projetos criados com apoio de IA (seção "Projetos IA"). Adicione aqui. */
 export const aiProjects: Project[] = [
