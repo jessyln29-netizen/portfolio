@@ -158,17 +158,19 @@ export const projects: Project[] = [
   {
     id: "squad-up",
     name: "Squad Up",
-    tag: "UI/UX · Conceito",
+    tag: "Estudo · Design com IA",
     cover: suHero,
     coverAlt: "Home do Squad Up: ninguém joga Battlefield sozinho, com vídeo de esquadrão ao fundo",
-    kicker: "Site de comunidade · Projeto conceitual · 2026",
+    kicker: "Estudo de caso · Design com IA · 2026",
     cardDesc:
-      "Conceito de site de fã para a comunidade de Battlefield 6, feito para criar vínculo entre jogadores e não só mostrar números.",
+      "Estudo criado do zero com IA: um site de fã para a comunidade de Battlefield 6, feito para criar vínculo entre jogadores e não só mostrar números.",
     summary:
-      "Um QG da comunidade de Battlefield 6: encontrar esquadrão, ser reconhecido por quem jogou junto e montar a arma do seu jeito. Um conceito sobre o que acontece quando o centro do jogo deixa de ser o K/D e passa a ser o time.",
+      "Um QG da comunidade de Battlefield 6: encontrar esquadrão, ser reconhecido por quem jogou junto e montar a arma do seu jeito. Um estudo, nascido numa imersão de design com IA, sobre o que acontece quando o centro do jogo deixa de ser o K/D e passa a ser o time.",
     meta: [
       { label: "Meu papel", value: "Product Design · UX/UI · Direção visual · AI-Assisted Prototyping" },
-      { label: "Tipo", value: "Site de comunidade · conceito de fã" },
+      { label: "Tipo", value: "Estudo · site de comunidade criado do zero com IA" },
+      { label: "Origem", value: "Imersão Design Digital com IA · Design Boost · certificado em dez/2026" },
+      { label: "Ferramentas", value: "Claude · Gemini" },
       { label: "Telas", value: "Home, Recrutamento, ID de soldado e Arsenal" },
       { label: "Observação", value: "Projeto conceitual feito por fã. Não é afiliado à EA, à DICE ou a Battlefield." },
     ],
@@ -195,7 +197,7 @@ export const projects: Project[] = [
         title: "Ninguém joga Battlefield sozinho.",
         paragraphs: [
           "O Squad Up é um conceito de site para quem ama Battlefield 6. A ideia não é ser mais um painel de estatísticas, e sim um lugar onde a comunidade se encontra: achar um esquadrão que jogue do seu jeito, guardar as jogadas que ninguém acreditaria e ser reconhecido por quem dividiu a partida com você.",
-          "É um projeto pessoal, feito para explorar direção visual, interação e como transformar um jogo competitivo em uma experiência de vínculo.",
+          "É um estudo. Ele nasceu na imersão Design Digital com IA, da Design Boost (workshop \"Criando uma página Web método IA Boost\"), em que o desafio era criar um projeto do zero usando IA. Escolhi um tema que eu conheço como jogadora e levei o exercício além da página: virou um site navegável, com quatro telas, interações e versão mobile.",
         ],
       },
       {
@@ -240,6 +242,20 @@ export const projects: Project[] = [
         paragraphs: [
           "As cores vêm da primeira versão: areia, laranja e um preto esverdeado que lembram poeira e explosão. Por cima, painéis em liquid glass deixam o vídeo e as imagens aparecerem por trás, inspirados em sites de jogos como o de Call of Duty.",
           "A tipografia condensada e em caixa alta dá peso de pôster de guerra aos títulos, e a fonte mono traz o tom de rádio e de ficha militar nos rótulos.",
+        ],
+      },
+      {
+        kicker: "Processo",
+        title: "Do zero ao site navegável, com IA",
+        paragraphs: [
+          "A IA entrou em todas as etapas, mas as decisões continuaram sendo de design: o que o site valoriza, como a comunidade se encontra e o que cada tela precisa responder.",
+        ],
+        bullets: [
+          "Ideação com o Claude: seções, funcionalidades e o que faria a comunidade voltar.",
+          "Direção visual guiada por referências: a primeira versão em areia e laranja, depois o liquid glass inspirado em sites de jogos.",
+          "Imagens e vídeo gerados no Gemini, com prompts que definiam cena, enquadramento e paleta.",
+          "Interface e código com o Claude, iterando tela a tela, até virar um site em HTML hospedado neste portfólio.",
+          "Revisão no navegador, no computador e no celular, ajustando o que quebrava.",
         ],
       },
       {
