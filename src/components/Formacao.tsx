@@ -4,6 +4,13 @@ type Item = { year: string; date: string; role: string; school: string; desc: st
 
 const items: Item[] = [
   {
+    year: "2027",
+    date: "dez 2026 a dez 2027 · em andamento",
+    role: "MBA em Inovação Orientada à Inteligência Artificial e Experiência do Usuário",
+    school: "Unifast",
+    desc: "Pós-graduação lato sensu: inteligência artificial aplicada à inovação e à experiência do usuário.",
+  },
+  {
     year: "2026",
     date: "fev 2025 a dez 2026",
     role: "Tecnólogo, Gestão de Produtos",
