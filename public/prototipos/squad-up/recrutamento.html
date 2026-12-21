@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad Up — Recrutamento</title>
+<meta name="description" content="Squad Up: conceito de site de fã para a comunidade de Battlefield 6, por Jéssica Nascimento. Não afiliado à EA, à DICE ou a Battlefield.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1110}
+a{color:#E8E2D0;text-decoration:none}a:hover{color:#FF6A1A}
+.dots{background-image:radial-gradient(rgba(232,226,208,.09) 1px,transparent 1px);background-size:28px 28px}
+select,input{font:500 15px Inter,sans-serif}
+.navbar{flex-wrap:nowrap !important}
+.nav-desk{flex-wrap:nowrap !important;white-space:nowrap;min-width:0}
+.nav-ic,.lbl-short{display:none}
+@media (max-width:1180px){.nav-desk{gap:2px !important}.nav-desk a{padding:8px 10px !important;font-size:13px !important}.brand-text{display:none}.nav-perfil,.nav-cta{padding:10px 14px !important;font-size:13px !important}}
+@media (max-width:900px){.nav-perfil{width:42px;height:42px;padding:0 !important;display:flex !important;align-items:center;justify-content:center}.nav-perfil .nav-label{display:none}.nav-perfil .nav-ic{display:block}.lbl-long{display:none}.lbl-short{display:inline}}
+@media (max-width:700px){.navbar{gap:8px !important;padding-left:12px !important}.nav-desk{flex:1 1 auto;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.nav-desk::-webkit-scrollbar{display:none}.nav-desk a{font-size:12px !important;padding:8px !important}}
+div[aria-hidden="true"],svg[aria-hidden="true"]{pointer-events:none}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<a href="/projeto/squad-up" style="position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;color:#E8E2D0;background:rgba(14,17,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.4)">← Voltar ao portfólio</a>
+<template id="dc-template">
+
+<div style="min-height: 100vh; background: #0E1110; color: #E8E2D0; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
+
+<header style="position: sticky; top: 0; z-index: 50; max-width: 1280px; margin: 0 auto; padding: 16px 32px">
+<div class="navbar" style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 20px; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.03)), rgba(14,17,16,.4); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 20px 50px rgba(0,0,0,.4)">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 L26 9 V19 L14 26 L2 19 V9 Z" fill="none" stroke="#FF6A1A" stroke-width="2"></path><path d="M9 17 L14 10 L19 17" fill="none" stroke="#E8E2D0" stroke-width="2.2"></path></svg>
+<span class="brand-text" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 21px; letter-spacing: 1px">SQUAD<span style="color: #FF6A1A">UP</span></span>
+</a>
+<nav class="nav-desk" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; font-weight: 500">
+<a href="index.html" style="padding: 10px 16px; color: #B9B6A6">Início</a>
+<a href="recrutamento.html" style="padding: 10px 16px; border-radius: 10px; background: rgba(255,255,255,.06)">Recrutamento</a>
+<a href="arsenal.html" style="padding: 10px 16px; color: #B9B6A6">Arsenal</a>
+<a href="index.html#diario" style="padding: 10px 16px; color: #B9B6A6">Diário de guerra</a>
+<a href="index.html#ranking" style="padding: 10px 16px; color: #B9B6A6">Pelotões</a>
+<a href="index.html#destaques" style="padding: 10px 16px; color: #B9B6A6">Operações</a>
+</nav>
+<a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" style="padding: 12px 16px; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,.14); border-radius: 12px"><svg class="nav-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="nav-label">Meu perfil</span></a>
+</div>
+</header>
+
+<section style="position: relative; min-height: 500px; box-sizing: border-box; margin-top: -88px; padding-top: 88px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; justify-content: center">
+<img src="assets/recrut-hero.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 42%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,11,10,.88) 0%, rgba(9,11,10,.6) 38%, rgba(9,11,10,0) 64%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,11,10,.55) 0%, rgba(9,11,10,0) 22%, rgba(9,11,10,0) 80%, #0E1110 100%)"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<div style="max-width: 680px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FF6A1A; letter-spacing: 2px">[ MURAL DE RECRUTAMENTO ]</div>
+<h1 style="margin: 14px 0 12px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 92px; line-height: .95">Quem falta no seu <span style="color: #FF6A1A; text-shadow: 0 0 28px rgba(255,106,26,.5)">esquadrão?</span></h1>
+<p style="margin: 0; font-size: 17px; color: #E8E2D0; line-height: 1.6; text-shadow: 0 2px 12px rgba(0,0,0,.8)">Escolha a classe que você joga e veja quem está precisando de você agora.</p>
+</div>
+<a href="#novo" style="padding: 18px 26px; background: linear-gradient(135deg, #FFB27A, #FF6A1A 55%, #E85A10); color: #1A0D05; font-weight: 700; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,240,225,.7), 0 12px 32px rgba(255,106,26,.4)">+ Criar anúncio</a>
+</div>
+</section>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 96px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<aside aria-label="Filtros" style="flex: 1 1 280px; max-width: 100%; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.025)), rgba(14,17,16,.45); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 24px 60px rgba(0,0,0,.4); padding: 24px; display: flex; flex-direction: column; gap: 22px">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px; margin-bottom: 12px">CLASSE QUE FALTA</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{classes}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="plat" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px">PLATAFORMA</label>
+<select id="plat" style="padding: 12px; background: #0E1110; color: #E8E2D0; border: 1px solid rgba(255,255,255,.12); border-radius: 10px"><option>Todas</option><option>PC</option><option>PlayStation 5</option><option>Xbox Series</option></select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="modo" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px">MODO DE JOGO</label>
+<select id="modo" style="padding: 12px; background: #0E1110; color: #E8E2D0; border: 1px solid rgba(255,255,255,.12); border-radius: 10px"><option>Todos</option><option>Conquest</option><option>Breakthrough</option><option>Rush</option><option>Portal</option></select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="hora" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px">HORÁRIO</label>
+<select id="hora" style="padding: 12px; background: #0E1110; color: #E8E2D0; border: 1px solid rgba(255,255,255,.12); border-radius: 10px"><option>Qualquer horário</option><option>Agora</option><option>Hoje à noite</option><option>Fim de semana</option></select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px">ESTILO</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #FF6A1A">Com microfone</label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #FF6A1A">De boa</label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #FF6A1A">Tryhard</label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #FF6A1A">Aceita iniciantes</label>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: #B9B6A6">
+<span>{{countLabel}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D8D3C2">ORDENAR: MAIS RECENTES</span>
+</div>
+
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="4">
+<article style="{{p.box}}">
+<div style="{{p.glow}}"></div>
+<div style="position: relative; flex: 1 1 340px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 19px">{{p.squad}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E">{{p.meta}}</span>
+</div>
+<p style="margin: 10px 0 14px; font-size: 16px; line-height: 1.55; color: #D8D3C2">{{p.text}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="{{p.tag}}">FALTA {{p.need}}</span>
+<sc-for list="{{p.tags}}" as="t" hint-placeholder-count="2"><span style="padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); color: #B9B6A6; font-size: 12px">{{t}}</span></sc-for>
+</div>
+</div>
+<div style="position: relative; flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(4, 46px); gap: 6px">
+<sc-for list="{{p.slots}}" as="s" hint-placeholder-count="4"><div title="{{s.full}}" style="{{s.style}}">{{s.abbr}}</div></sc-for>
+</div>
+<button style="padding: 14px 18px; border-radius: 12px; background: rgba(255,255,255,.06); color: #E8E2D0; border: 1px solid rgba(255,255,255,.16); font: 700 14px Inter, sans-serif; cursor: pointer">Pedir pra entrar</button>
+</div>
+</article>
+</sc-for>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed rgba(255,255,255,.16); border-radius: 18px; padding: 40px; text-align: center; color: #B9B6A6">Nenhum esquadrão precisando dessa classe agora. Que tal criar um anúncio?</div>
+</sc-if>
+
+<section id="novo" class="dots" style="position: relative; margin-top: 18px; border: 1px solid rgba(255,106,26,.3); border-radius: 20px; background-color: #1E140D; padding: 28px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,106,26,.2), transparent 62%)"></div>
+<h2 style="position: relative; margin: 0 0 18px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px">Criar anúncio de recrutamento</h2>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 14px; align-items: end">
+<div style="flex: 3 1 320px; display: flex; flex-direction: column; gap: 8px">
+<label for="msg" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px">SUA MENSAGEM</label>
+<input id="msg" placeholder="Ex.: Procuro Support pra Breakthrough hoje às 21h, com mic" style="padding: 14px; background: #0E1110; color: #E8E2D0; border: 1px solid rgba(255,255,255,.12); border-radius: 12px">
+</div>
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px">
+<label for="falta" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9C8E; letter-spacing: 1px">CLASSE QUE FALTA</label>
+<select id="falta" style="padding: 14px; background: #0E1110; color: #E8E2D0; border: 1px solid rgba(255,255,255,.12); border-radius: 12px"><option>Support</option><option>Assault</option><option>Engineer</option><option>Recon</option></select>
+</div>
+<button style="padding: 15px 24px; border-radius: 12px; background: linear-gradient(135deg, #FFB27A, #FF6A1A 55%, #E85A10); color: #1A0D05; border: 0; font: 700 15px Inter, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,240,225,.7), 0 12px 32px rgba(255,106,26,.4)">Publicar no mural</button>
+</div>
+</section>
+</main>
+</div>
+</div>
+</template>
+<script id="dc-logic" type="text/plain">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cls: 'TODAS' }; }
+  renderVals() {
+    const sel = this.state.cls;
+    const col = { ASSAULT: '#E8C27A', ENGINEER: '#E8E2D0', SUPPORT: '#FF7A2E', RECON: '#9BC4A0' };
+    const classes = ['TODAS', 'ASSAULT', 'ENGINEER', 'SUPPORT', 'RECON'].map((n) => ({
+      label: n, on: sel === n ? 'true' : 'false',
+      style: 'padding: 10px 12px; min-height: 44px; border-radius: 10px; font: 700 11px "JetBrains Mono", monospace; letter-spacing: 1px; cursor: pointer; ' +
+        (sel === n ? 'background: linear-gradient(135deg, #FFB27A, #FF6A1A 55%, #E85A10); color: #1A0D05; border: 1px solid #FF6A1A; box-shadow: 0 0 16px rgba(255,106,26,.45)' : 'background: transparent; color: #D8D3C2; border: 1px solid rgba(255,255,255,.12)'),
+      pick: () => this.setState({ cls: n })
+    }));
+    const order = ['ASSAULT', 'ENGINEER', 'SUPPORT', 'RECON'];
+    const all = [
+      { squad: 'Pelotão Cerrado', meta: 'BREAKTHROUGH · PC · HOJE 21H', text: 'Procuro Support pra Breakthrough hoje às 21h. Revive rápido e caixa de munição sempre por perto. Com mic, sem toxicidade.', need: 'SUPPORT', tags: ['Com mic', 'Foco no objetivo'] },
+      { squad: 'Os Sem Mapa', meta: 'CONQUEST · PS5 · 20H30', text: 'Recon que marque alvos e não fique só de sniper no morro. Galera tranquila, mais risada que vitória.', need: 'RECON', tags: ['De boa', 'Aceita iniciantes'] },
+      { squad: 'Blindados do Sul', meta: 'RUSH · XBOX · 22H', text: 'Time fechado de Rush precisa de Engineer pra segurar os blindados. Somos tryhard, mas respeitamos todo mundo.', need: 'ENGINEER', tags: ['Tryhard', 'Com mic'] },
+      { squad: 'Madrugada FC', meta: 'CONQUEST · CROSSPLAY · 0H', text: 'Corujas que jogam depois da meia-noite: falta um Assault que entre primeiro no objetivo.', need: 'ASSAULT', tags: ['Com mic', 'De boa'] },
+      { squad: 'Esquadrão Vovó', meta: 'BREAKTHROUGH · PC · SÁB 15H', text: 'Grupo 30+, jogamos sábado à tarde com calma. Procuramos Support paciente que goste de jogar junto.', need: 'SUPPORT', tags: ['De boa', 'Aceita iniciantes'] }
+    ];
+    const posts = all.filter((p) => sel === 'TODAS' || p.need === sel).map((p) => {
+      const k = col[p.need];
+      return { ...p,
+        box: 'position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.025)), rgba(14,17,16,.45); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 24px 60px rgba(0,0,0,.4); padding: 22px; display: flex; flex-wrap: wrap; gap: 22px; align-items: center',
+        glow: 'position: absolute; right: -60px; top: -90px; width: 280px; height: 220px; border-radius: 50%; background: radial-gradient(circle, ' + k + '2E, transparent 65%); pointer-events: none',
+        tag: 'padding: 6px 10px; border-radius: 8px; border: 1px solid ' + k + '88; color: ' + k + '; font: 700 11px "JetBrains Mono", monospace; letter-spacing: 1px',
+        slots: order.map((c) => ({ abbr: c.slice(0, 3), full: c,
+          style: 'height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font: 700 11px "JetBrains Mono", monospace; ' +
+            (c === p.need ? 'border: 1px dashed ' + k + '; color: ' + k + '; background: ' + k + '1A; box-shadow: 0 0 14px ' + k + '55' : 'background: rgba(255,255,255,.05); color: #9A9C8E; border: 1px solid rgba(255,255,255,.15)') }))
+      };
+    });
+    const n = posts.length;
+    return { classes, posts, empty: n === 0, countLabel: n + (n === 1 ? ' esquadrão com vaga' : ' esquadrões com vaga') };
+  }
+}
+</script>
+<script src="preact.min.js"></script>
+<script src="dc.js"></script>
+</body>
+</html>

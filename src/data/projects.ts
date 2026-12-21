@@ -172,6 +172,14 @@ export const projects: Project[] = [
     ],
     heroImage: suHero,
     heroImageAlt: "Hero do Squad Up com vídeo em loop, menu em vidro e card de esquadrão aberto",
+    appCta: {
+      image: suHero,
+      url: "/prototipos/squad-up/",
+      alt: "Abrir o site do Squad Up: home com vídeo, ranking dos pelotões, recrutamento e arsenal",
+      accent: "#FF6A1A",
+      accentText: "#1A0D05",
+      label: "Ver o site",
+    },
     galleryTitle: "O site, tela a tela",
     gallery: [
       { id: 1, title: "Ninguém joga sozinho", description: "Home com vídeo em loop e esquadrão aberto", imageSrc: suHero },
