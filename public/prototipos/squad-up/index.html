@@ -275,7 +275,7 @@ section,header{padding-left:20px !important;padding-right:20px !important}
 <section id="diario" style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 40px">
 <h2 style="margin: 0 0 28px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: .95; text-transform: uppercase">Diário de guerra</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<article style="display: flex; flex-direction: column">
+<article class="card" style="display: flex; flex-direction: column">
 <div style="position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #0B0E0D, #2A1A10 60%, #6A2E0E)">
 <div class="smoke" style="width: 360px; height: 200px; left: 20px; bottom: -60px; background: rgba(255,106,26,.55)"></div>
 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><button aria-label="Assistir clipe" class="glass" style="width: 72px; height: 72px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="#E8E2D0"></path></svg></button></div>
@@ -288,10 +288,10 @@ section,header{padding-left:20px !important;padding-right:20px !important}
 <button aria-label="Ver comentários" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: #E8E2D0; font: 600 13px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#E8E2D0" stroke-width="1.8" stroke-linejoin="round"></path></svg>48</button>
 </div>
 </article>
-<article style="display: flex; flex-direction: column">
-<div style="position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #0C0F0D, #1E241D 60%, #3A3B2C)">
-<div class="smoke" style="width: 320px; height: 200px; right: -40px; top: 20px; background: rgba(232,226,208,.2)"></div>
-<svg aria-hidden="true" viewBox="0 0 400 230" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 230 V160 h40 v-30 h30 v30 h60 v-60 h20 v60 h80 v-40 h50 v40 h60 v-70 h30 v70 h30 V230 Z" fill="#070908"></path></svg>
+<article class="card" style="display: flex; flex-direction: column">
+<div class="dimg" style="position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: #0B0E0D">
+<img class="cimg" src="assets/diario-revive.webp" alt="Soldado reanimando um companheiro caído num prédio destruído" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,11,10,0) 55%, rgba(9,11,10,.45) 100%)"></div>
 </div>
 <div style="display: flex; gap: 8px; margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span style="padding: 4px 8px; border-radius: 6px; background: rgba(232,226,208,.12)">MENTORIA</span><span style="padding: 4px 0; color: #9A9C8E">POR LU · HÁ 4 DIAS</span></div>
 <h3 style="margin: 10px 0 0; font-size: 19px; line-height: 1.4">Minha primeira partida, e eu salvei o esquadrão com um revive no último segundo</h3>
@@ -300,10 +300,10 @@ section,header{padding-left:20px !important;padding-right:20px !important}
 <button aria-label="Ver comentários" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: #E8E2D0; font: 600 13px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#E8E2D0" stroke-width="1.8" stroke-linejoin="round"></path></svg>31</button>
 </div>
 </article>
-<article style="display: flex; flex-direction: column">
-<div style="position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #0A0C0B, #1B1C16 50%, #4A3A24)">
-<div class="smoke" style="width: 300px; height: 200px; left: 30%; bottom: -80px; background: rgba(255,170,90,.35)"></div>
-<svg aria-hidden="true" viewBox="0 0 400 230" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><polygon points="250,230 280,230 360,0 330,0" fill="rgba(232,226,208,.07)"></polygon><path d="M0 230 V180 h70 v-50 h20 v50 h90 v-30 h60 v30 h80 v-80 h24 v80 h56 V230 Z" fill="#070908"></path></svg>
+<article class="card" style="display: flex; flex-direction: column">
+<div class="dimg" style="position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: #0B0E0D">
+<img class="cimg" src="assets/diario-faca.webp" alt="Esquadrão avançando entre prédios em ruínas e fumaça" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,11,10,0) 55%, rgba(9,11,10,.45) 100%)"></div>
 </div>
 <div style="display: flex; gap: 8px; margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span style="padding: 4px 8px; border-radius: 6px; background: rgba(232,226,208,.12)">PORTAL</span><span style="padding: 4px 0; color: #9A9C8E">POR OLHODEAGUIA · HÁ 1 SEMANA</span></div>
 <h3 style="margin: 10px 0 0; font-size: 19px; line-height: 1.4">Criei um modo "só faca no escuro" e a comunidade transformou em tradição</h3>
