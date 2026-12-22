@@ -291,15 +291,6 @@ const allPersonalProjects: Project[] = [
           "Revisão em computador, tablet e celular, até as seções ficarem mais leves.",
         ],
       },
-      {
-        kicker: "Próximos passos",
-        title: "O que ainda falta",
-        bullets: [
-          "Validar casos reais com um contador.",
-          "Testar com pessoas de cada perfil.",
-          "Atualizar os valores quando saírem o salário mínimo de 2027 e a decisão final do STF.",
-        ],
-      },
     ],
   },
   {
