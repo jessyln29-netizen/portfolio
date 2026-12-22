@@ -206,7 +206,7 @@ const allPersonalProjects: Project[] = [
     sections: [
       {
         kicker: "Introdução",
-        title: "Quanto imposto eu vou pagar em 2027?",
+        title: "Quanto de imposto eu vou pagar em 2027?",
         paragraphs: [
           "O Brasil vai passar por uma grande mudança nos impostos, e ela chega para quem é MEI, para quem está no Simples, para a PJ e para quem trabalha como autônomo. O assunto está em toda parte, quase sempre explicado por siglas e alíquotas.",
           "A ideia nasceu de uma pergunta simples: e se a pessoa dissesse o que faz e quanto movimenta, e o site contasse o que muda e quanto ela deve pagar?",

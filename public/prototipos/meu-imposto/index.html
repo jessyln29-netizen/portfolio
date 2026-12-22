@@ -36,7 +36,7 @@ h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;line-height:1.2;letter-spa
 <header class="hero"><div class="in">
 <div class="nav"><a class="logo" href="#calculo"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 1h22v27l-3.7-3-3.6 3-3.7-3-3.7 3-3.6-3L2 28z" fill="#fff"/><path d="M7 8h12M7 13h12M7 18h7" stroke="#1746ea" stroke-width="2.4"/></svg>Meu imposto</a>
 <nav aria-label="Seções"><a href="#calculo">Calcular</a><a href="#muda">O que muda</a><a href="#dicionario">Dicionário</a></nav></div>
-<h1>Quanto imposto você vai pagar em 2027?</h1>
+<h1>Quanto de imposto <br>você vai pagar <br>em 2027?</h1>
 <div class="obj"><picture><source media="(max-width:760px)" srcset="hero-m.webp" width="1284" height="1451"><img src="hero.webp" width="1779" height="1437" alt="Tablet com o simulador de 2027 e cartões de exemplo: a guia do MEI passa de R$ 82,05 para cerca de R$ 89,15, o DAS do Simples continua igual, e no Lucro Presumido a CBS de 10,4% entra no lugar de PIS e Cofins de 3,65%. Calendário marca 1º de março de 2027."></picture></div>
 <div class="say"><p>Os impostos mudam com a reforma tributária. Responda poucas perguntas e veja o valor, sem termo difícil.</p><a class="btn" href="#calculo">Calcular agora</a></div>
 <p class="who">Para MEI, Simples, Lucro Presumido e quem trabalha como pessoa física</p>
@@ -178,7 +178,7 @@ footer{background:var(--night);position:relative;overflow:hidden;margin-top:14px
 body{font-size:16px}.in{max-width:1080px}
 h2{font-size:clamp(27px,3vw,38px)}h3{font-size:18px}
 .band{padding-block:clamp(26px,3.6vw,48px)}
-.hero .in{min-height:min(600px,90vh)}.hero h1{font-size:clamp(34px,4.1vw,52px);padding-top:clamp(16px,6vh,52px)}.say{font-size:17px;gap:20px;padding:18px 0 26px}.who{font-size:15px;padding-bottom:30px}.obj{margin-bottom:16px}
+.hero .in{min-height:min(600px,90vh)}.hero h1{font-size:clamp(34px,4.1vw,52px);padding-top:clamp(16px,6vh,52px);white-space:nowrap}.say{font-size:17px;gap:20px;padding:18px 0 26px}.who{font-size:15px;padding-bottom:30px}.obj{margin-bottom:16px}
 .nav{padding:14px 0}.btn{min-height:46px}
 .calc{margin-top:20px;border-radius:22px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.ask{padding:clamp(18px,2.4vw,30px);gap:22px;border-radius:22px 0 0 22px}.res{padding:clamp(20px,2.4vw,32px);gap:18px}
 legend,.lab{font-size:17px;margin-bottom:9px}.hint{font-size:14px;margin:-5px 0 9px}.ops label{padding:9px 13px;min-height:46px;font-size:15.5px}
@@ -193,7 +193,7 @@ legend,.lab{font-size:17px;margin-bottom:9px}.hint{font-size:14px;margin:-5px 0 
 .verb{padding:clamp(20px,2.4vw,32px);gap:16px;min-height:440px;border-radius:20px}.verb h3{font-size:clamp(32px,3.6vw,46px)}.verb .ex{margin-top:5px}.verb .de{font-size:clamp(17px,1.5vw,19px)}.prat{padding:14px 18px}.prat div{padding:7px 0}.prat div:last-child{font-size:18px}.meta{font-size:15px}.rel{padding-top:14px}.rel button{font-size:15px;padding:0 14px}
 footer{padding-top:clamp(40px,4.6vw,60px)}.fcta{padding-bottom:26px}.fcta h2{font-size:clamp(24px,2.6vw,33px)}.fcol{padding:26px 0;gap:22px 32px}.fcol h3{font-size:16px;margin-bottom:4px}.fcol li a{min-height:40px;font-size:15px}.fine{padding:16px 0;font-size:14px;gap:8px}.fine summary{font-size:16px}.fw{font-size:min(13vw,130px);margin-top:6px}
 .ops:not(.tri):not(.one) label:last-child:nth-child(odd){grid-column:1/-1}
-@media(max-width:760px){.hero .in{min-height:0}.hero h1{padding-top:10px}.say{padding:14px 0;gap:16px;font-size:16.5px}.who{padding-bottom:12px}.obj{width:min(84%,340px);margin-bottom:10px}.calc{grid-template-columns:minmax(0,1fr)}.ask{border-radius:22px 22px 0 0}.verb{min-height:0}.idx{gap:12px}.line div{padding:0 0 18px 20px}}
+@media(max-width:760px){.hero .in{min-height:0}.hero h1{padding-top:10px;white-space:normal}.hero h1 br{display:none}.say{padding:14px 0;gap:16px;font-size:16.5px}.who{padding-bottom:12px}.obj{width:min(84%,340px);margin-bottom:10px}.calc{grid-template-columns:minmax(0,1fr)}.ask{border-radius:22px 22px 0 0}.verb{min-height:0}.idx{gap:12px}.line div{padding:0 0 18px 20px}}
 </style>
 <a class="go" id="go" hidden href="#resultado"><span id="gov"></span><u>Ver resultado</u></a>
 <script>
