@@ -131,6 +131,8 @@ export type CaseSection = {
   layout?: "text" | "imageRight" | "imageLeft" | "imageFull";
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
+  /** Painel de identidade visual exibido logo abaixo do texto. */
+  board?: "meu-imposto";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -261,10 +263,11 @@ const allPersonalProjects: Project[] = [
       },
       {
         kicker: "Direção visual",
-        title: "Azul, branco e cinza",
+        title: "Cara de cupom, cor de calma",
         paragraphs: [
-          "O azul ocupa o fundo inteiro, e os painéis brancos e cinza guardam o que precisa ser lido com calma. A imagem da hero, um tablet com cartões de vidro, partiu de uma referência que gerei no Gemini e foi refeita com os números do próprio simulador.",
+          "Imposto costuma chegar com cara de cobrança. A identidade parte de algo mais próximo, o cupom fiscal, e de um azul que ocupa a tela inteira para a leitura ficar tranquila. São poucas cores, e cada uma tem um trabalho.",
         ],
+        board: "meu-imposto",
       },
       {
         kicker: "Mobile",

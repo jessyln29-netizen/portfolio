@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { CaseHeaderA } from "../components/CaseHeader";
 import { motion } from "framer-motion";
@@ -8,6 +9,7 @@ import RaceOnStyleGuide from "../components/RaceOnStyleGuide";
 import AppEzpagStyleGuide from "../components/AppEzpagStyleGuide";
 import EzuiStyleGuide from "../components/EzuiStyleGuide";
 import EnviaStyleGuide from "../components/EnviaStyleGuide";
+import MeuImpostoIdentidade from "../components/MeuImpostoIdentidade";
 import CreationStages from "../components/CreationStages";
 import AppCta from "../components/AppCta";
 import CardStack from "../components/CardStack";
@@ -122,7 +124,10 @@ export default function ProjectDetail() {
       {rich ? (
         <>
           {project.sections!.map((s, i) => (
-            <CaseSectionBlock s={s} key={i} />
+            <Fragment key={i}>
+              <CaseSectionBlock s={s} />
+              {s.board === "meu-imposto" && <MeuImpostoIdentidade />}
+            </Fragment>
           ))}
           {project.gallery && (
             <Reveal className="cs-gallery">
