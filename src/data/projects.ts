@@ -12,6 +12,13 @@ import ozFlow5 from "../assets/oz-flow5.webp";
 import ozFlow6 from "../assets/oz-flow6.webp";
 import ozFlow7 from "../assets/oz-flow7.webp";
 import ozFlow8 from "../assets/oz-flow8.webp";
+import miCapa from "../assets/mi-capa.webp";
+import miHero from "../assets/mi-hero.webp";
+import miCalculo from "../assets/mi-calculo.webp";
+import miMuda from "../assets/mi-muda.webp";
+import miDicionario from "../assets/mi-dicionario.webp";
+import miRodape from "../assets/mi-rodape.webp";
+import miCelular from "../assets/mi-celular.webp";
 import suHero from "../assets/su-hero.webp";
 import suRanking from "../assets/su-ranking.webp";
 import suArsenalHome from "../assets/su-arsenal-home.webp";
@@ -157,6 +164,144 @@ export type Project = {
 };
 
 const allPersonalProjects: Project[] = [
+  {
+    id: "meu-imposto",
+    name: "Meu Imposto",
+    tag: "Projeto pessoal · Design com IA",
+    cover: miCapa,
+    coverAlt: "Tablet com o simulador do Meu Imposto e cartões de vidro para MEI, Simples Nacional e Lucro Presumido, sobre fundo azul",
+    kicker: "Projeto pessoal · Design com IA · 2026",
+    cardDesc:
+      "Um simulador que explica a reforma tributária em linguagem simples: a pessoa diz como trabalha e quanto recebe, e vê o que muda no imposto em 2027.",
+    summary:
+      "A reforma tributária está em alta no Brasil, mas nem todo mundo entende o que muda para si. O Meu Imposto troca a sigla pela pergunta certa: como você trabalha, o que faz e quanto entra por mês. A resposta aparece na hora, com o valor de hoje e o de 2027 lado a lado.",
+    meta: [
+      { label: "Meu papel", value: "Product Design · UX/UI · Prototyping · AI-Assisted Development" },
+      { label: "Tipo", value: "Projeto pessoal · simulador e guia da reforma tributária" },
+      { label: "Para quem", value: "MEI, Simples Nacional, Lucro Presumido e pessoa física" },
+      { label: "Ferramentas", value: "Claude · Gemini" },
+      { label: "Telas", value: "Home, calculadora, o que muda e dicionário" },
+      { label: "Observação", value: "Os valores são estimativas e não substituem o contador. Não é um site do governo." },
+    ],
+    heroImage: miHero,
+    heroImageAlt: "Hero do Meu Imposto com um tablet inclinado, cartões de vidro por perfil e o botão Calcular agora",
+    endCta: {
+      url: "/prototipos/meu-imposto/",
+      label: "Ver o site",
+      title: "Agora faça a sua conta.",
+      accent: "#1746EA",
+      accentText: "#FFFFFF",
+    },
+    galleryTitle: "O site, tela a tela",
+    gallery: [
+      { id: 1, title: "Uma pergunta que todo mundo faz", description: "Home com exemplos de cada perfil", imageSrc: miHero },
+      { id: 2, title: "Pergunta de um lado, resposta do outro", description: "Calculadora com resultado imediato", imageSrc: miCalculo },
+      { id: 3, title: "O que muda para você", description: "Mudanças e datas por perfil", imageSrc: miMuda },
+      { id: 4, title: "As palavras difíceis, traduzidas", description: "Dicionário com exemplo em números", imageSrc: miDicionario },
+      { id: 5, title: "De onde vêm as regras", description: "Leis, fontes oficiais e avisos no rodapé", imageSrc: miRodape },
+      { id: 6, title: "Feito para o celular", description: "As mesmas telas em um formato menor", imageSrc: miCelular },
+    ],
+    sections: [
+      {
+        kicker: "Introdução",
+        title: "Quanto imposto eu vou pagar em 2027?",
+        paragraphs: [
+          "O Brasil vai passar por uma grande mudança nos impostos, e ela chega para quem é MEI, para quem está no Simples, para a PJ e para quem trabalha como autônomo. O assunto está em toda parte, quase sempre explicado por siglas e alíquotas.",
+          "A ideia nasceu de uma pergunta simples: e se a pessoa dissesse o que faz e quanto movimenta, e o site contasse o que muda e quanto ela deve pagar?",
+        ],
+      },
+      {
+        kicker: "Decisão de produto",
+        title: "Pergunta de um lado, resposta do outro",
+        image: miCalculo,
+        imageAlt: "Calculadora com as perguntas em um painel azul-escuro e o resultado em um painel branco",
+        caption: "O resultado muda enquanto a pessoa responde, sem botão de calcular",
+        layout: "imageFull",
+        paragraphs: [
+          "As perguntas usam palavras do dia a dia. Em vez de receita bruta, \"quanto entra por mês\". Quem não sabe o próprio regime encontra uma ajuda para descobrir pela guia que paga.",
+          "Só aparece o que muda a conta daquele perfil. O resultado abre com uma frase, como \"Seu DAS fica no mesmo valor\", e depois mostra hoje e 2027 lado a lado.",
+        ],
+      },
+      {
+        kicker: "Do número à ação",
+        title: "O que muda e o que fazer",
+        image: miMuda,
+        imageAlt: "Seção O que muda com abas por perfil, cartões e uma linha do tempo",
+        caption: "Cada perfil tem as próprias mudanças e datas",
+        layout: "imageRight",
+        paragraphs: [
+          "Saber o valor não basta. Cada perfil tem as mudanças que importam para ele e uma linha do tempo com o que fazer e quando.",
+          "Quem está no Simples também compara duas formas de pagar os impostos novos, porque a escolha pesa para quem vende para outras empresas.",
+        ],
+      },
+      {
+        kicker: "Linguagem",
+        title: "Um dicionário para as siglas",
+        image: miDicionario,
+        imageAlt: "Dicionário do imposto com palavras agrupadas e o verbete Crédito aberto",
+        caption: "Cada palavra tem uma explicação curta e um exemplo com números",
+        layout: "imageLeft",
+        paragraphs: [
+          "CBS, IBS, DAS, Fator R: não dá para fugir de todas as siglas, então elas ganharam tradução. São 17 termos, com o que significam, onde aparecem e para quem valem.",
+          "O exemplo \"Na prática\" mostra a conta. Em Crédito, por exemplo: R$ 900 de imposto das vendas, menos R$ 200 das compras, dá R$ 700.",
+        ],
+      },
+      {
+        kicker: "Confiança",
+        title: "Conferir antes de simplificar",
+        paragraphs: [
+          "Simplificar um tema fiscal traz um risco: explicar bem uma regra errada. Por isso pedi a conferência das regras em fontes oficiais, como o texto da lei, a Receita Federal, o Senado e o STF, e ela mudou o produto.",
+        ],
+        bullets: [
+          "Autônomos de profissões que não podem ser MEI apareciam como isentos. O perfil foi refeito e passou a tratar do CNPJ técnico.",
+          "A alíquota passou a seguir a profissão, com a lista que está na lei.",
+          "O cálculo do Lucro Presumido e o do aluguel foram corrigidos.",
+          "Os avisos dizem o que é projeção, o que ainda pode mudar e que o site não substitui o contador.",
+        ],
+      },
+      {
+        kicker: "Direção visual",
+        title: "Azul, branco e cinza",
+        paragraphs: [
+          "O azul ocupa o fundo inteiro, e os painéis brancos e cinza guardam o que precisa ser lido com calma. A imagem da hero, um tablet com cartões de vidro, partiu de uma referência que gerei no Gemini e foi refeita com os números do próprio simulador.",
+        ],
+      },
+      {
+        kicker: "Mobile",
+        title: "A mesma conta, na palma da mão",
+        image: miCelular,
+        imageAlt: "Quatro telas do Meu Imposto no celular: home, calculadora, resultado e dicionário",
+        caption: "Home, calculadora, resultado e dicionário no celular",
+        layout: "imageFull",
+        paragraphs: [
+          "No celular, o valor de 2027 fica fixo no rodapé enquanto a pessoa responde, a imagem da hero tem uma versão própria e as palavras do dicionário deslizam para o lado.",
+        ],
+      },
+      {
+        kicker: "Processo",
+        title: "Da notícia ao site navegável, com IA",
+        paragraphs: [
+          "A IA pesquisou, escreveu e programou comigo. As decisões continuaram sendo de design: para quem é, em que ordem perguntar, o que mostrar primeiro e quando avisar que um número é estimativa.",
+        ],
+        bullets: [
+          "Pesquisa sobre a reforma com o Claude, a partir de um resumo que eu trouxe.",
+          "Primeira versão funcional, para testar a ideia com números reais.",
+          "Direção visual guiada por referências de hero e de calculadora.",
+          "Novas rodadas para o dicionário, o rodapé, os perfis e as fontes.",
+          "Revisão em computador, tablet e celular, até as seções ficarem mais leves.",
+        ],
+      },
+      {
+        kicker: "Próximos passos",
+        title: "O que ainda falta",
+        bullets: [
+          "Validar casos reais com um contador.",
+          "Testar com pessoas de cada perfil.",
+          "Atualizar os valores quando saírem o salário mínimo de 2027 e a decisão final do STF.",
+        ],
+      },
+    ],
+  },
   {
     id: "squad-up",
     name: "Squad Up",
