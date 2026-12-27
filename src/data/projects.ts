@@ -114,6 +114,18 @@ import sbPersonas from "../assets/sb-personas.webp";
 import sbRun from "../assets/sb-run.webp";
 import sbMenu from "../assets/sb-menu.webp";
 import sbCelular from "../assets/sb-celular.webp";
+import seCapa from "../assets/se-capa.webp";
+import seHero from "../assets/se-hero.webp";
+import seHome from "../assets/se-home.webp";
+import seVitrine from "../assets/se-vitrine.webp";
+import seCaminho from "../assets/se-caminho.webp";
+import seRitual from "../assets/se-ritual.webp";
+import seBlocos from "../assets/se-blocos.webp";
+import seLoja from "../assets/se-loja.webp";
+import seProduto from "../assets/se-produto.webp";
+import seReceita from "../assets/se-receita.webp";
+import sePedido from "../assets/se-pedido.webp";
+import seCelular from "../assets/se-celular.webp";
 
 export type ProjectBlock =
   | { label: string; paragraphs: string[] }
@@ -132,7 +144,7 @@ export type CaseSection = {
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
   /** Painel de identidade visual exibido logo abaixo do texto. */
-  board?: "meu-imposto";
+  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -166,6 +178,123 @@ export type Project = {
 };
 
 const allPersonalProjects: Project[] = [
+  {
+    id: "serene",
+    name: "Serene",
+    tag: "E-commerce · Design com IA",
+    cover: seCapa,
+    coverAlt: "Logotipo Serene sobre duas telas de celular, a home e a página de um tônico, entre fotos dos produtos",
+    kicker: "E-commerce · Design com IA · 2026",
+    cardDesc:
+      "Site e loja para uma farmácia de manipulação de alto padrão: a linha própria vai para a sacola, e a fórmula sob medida começa pela receita.",
+    summary:
+      "A Serene é uma farmácia de manipulação de alto padrão. O desafio foi criar uma experiência calma e minimalista, com cara de marca de luxo, que vendesse a linha própria de cuidados e recebesse receitas para manipulação, sem tratar remédio como produto de prateleira.\n\nConduzi o projeto das referências ao protótipo navegável: arquitetura, textos, direção de arte, imagens geradas com IA e o site, no computador e no celular.",
+    meta: [
+      { label: "Meu papel", value: "Direção de arte · Product Design · UX/UI · AI-Assisted Development" },
+      { label: "Tipo", value: "Site e loja · protótipo navegável" },
+      { label: "Para quem", value: "Público de alto padrão que busca cuidado com a pele" },
+      { label: "Ferramentas", value: "Claude · Gemini · Blender" },
+      { label: "Telas", value: "Home, loja, produto, envio de receita e revisão do pedido" },
+      { label: "Observação", value: "Protótipo de demonstração: preços e condições são ilustrativos. As imagens foram geradas com IA." },
+    ],
+    heroImage: seHero,
+    heroImageAlt: "Home da Serene no computador e no celular",
+    endCta: {
+      url: "/prototipos/serene/",
+      label: "Ver o site",
+      title: "Agora conheça a Serene.",
+      accent: "#8A9F7B",
+      accentText: "#23201A",
+    },
+    galleryTitle: "O site, tela a tela",
+    gallery: [
+      { id: 1, title: "A sua pele, no seu tempo", description: "Home com o que cada produto cuida", imageSrc: seHome },
+      { id: 2, title: "Uma prateleira pequena", description: "A linha própria, lado a lado", imageSrc: seVitrine },
+      { id: 3, title: "Por onde começamos?", description: "Entrada por necessidade ou por receita", imageSrc: seCaminho },
+      { id: 4, title: "O seu ritual", description: "A Brume em vídeo", imageSrc: seRitual },
+      { id: 5, title: "Um pouco de ciência", description: "Blocos sobre escolha, receita e entrega", imageSrc: seBlocos },
+      { id: 6, title: "Todos os produtos", description: "Busca, filtros e ordenação", imageSrc: seLoja },
+      { id: 7, title: "Página de produto", description: "Fotos, quantidade e preço no botão", imageSrc: seProduto },
+      { id: 8, title: "Envie sua receita", description: "Três passos, com o rótulo se formando ao lado", imageSrc: seReceita },
+      { id: 9, title: "Revisar pedido", description: "Resumo antes do pagamento", imageSrc: sePedido },
+      { id: 10, title: "No celular", description: "As mesmas jornadas em tela pequena", imageSrc: seCelular },
+    ],
+    sections: [
+      {
+        kicker: "Introdução",
+        title: "Uma farmácia com a calma de uma marca de luxo",
+        paragraphs: [
+          "O objetivo era um site e uma loja clean e minimalistas, para um público de alto padrão: contar quem é a farmácia, mostrar os produtos, permitir comprar e abrir um caminho fácil para quem quer manipular uma fórmula.",
+          "Comecei pela arquitetura e pelos textos de cada seção, do cabeçalho ao rodapé, antes de desenhar qualquer tela.",
+        ],
+      },
+      {
+        kicker: "Cenário",
+        title: "Manipulado não é produto de prateleira",
+        paragraphs: [
+          "No Brasil, as regras da Anvisa (RDC 67/2007) restringem a exposição e a propaganda de fórmulas manipuladas. Isso mudou o desenho da loja desde o começo.",
+        ],
+        bullets: [
+          "Linha própria de cuidados: tem vitrine, preço e sacola.",
+          "Fórmula sob medida: começa pelo envio da receita, e o orçamento vem depois da conferência do farmacêutico.",
+          "Sem avaliações, descontos ou promessas de resultado inventados para preencher a página.",
+        ],
+      },
+      {
+        kicker: "Referências",
+        title: "Onde fui buscar o tom",
+        paragraphs: [
+          "Juntei referências de fotografia e de site antes de decidir o visual. Das fotos veio o clima; das páginas, o ritmo entre imagem, texto e produto.",
+        ],
+        board: "serene-referencias",
+      },
+      {
+        kicker: "Direção visual",
+        title: "Travertino, luz lateral e muito respiro",
+        paragraphs: [
+          "A marca é uma serifa fina e espaçada. Todo o resto fica quieto para ela aparecer: fundo claro, tons de areia, uma fonte sem serifa e um único verde para as ações.",
+        ],
+        board: "serene-identidade",
+      },
+      {
+        kicker: "Geração de imagens",
+        title: "Primeiro o roteiro, depois o prompt",
+        paragraphs: [
+          "Antes de gerar, escrevi um roteiro de direção de arte e usei essas regras como base dos pedidos ao Gemini, para que o produto fosse o mesmo de uma imagem para outra.",
+        ],
+        bullets: [
+          "Produto: formato, tampa, cores e texto de cada rótulo descritos um a um.",
+          "Cenário: travertino, parede texturizada, ramos de oliveira e flores brancas.",
+          "Luz: sol dourado de lado, com sombras suaves.",
+          "Formato: 16:9 com espaço para o título na hero, 3:4 nos produtos e sem cortar as tampas no celular.",
+        ],
+        board: "serene-imagens",
+      },
+      {
+        kicker: "Processo",
+        title: "Uma versão no ar, um ajuste por vez",
+        paragraphs: [
+          "O Claude construiu o protótipo, e eu avaliei cada versão na tela, pedindo ajustes curtos com uma referência ao lado.",
+        ],
+        bullets: [
+          "Menu com efeito de vidro e hero com o rosto como protagonista.",
+          "Fontes e paleta testadas no próprio site, até o verde e os tons de areia.",
+          "Vitrine no lugar de um bloco de texto que não se conectava com a página.",
+          "Envio de receita redesenhado em três passos, com a lista do que a receita precisa mostrar.",
+          "Vídeo da Brume animado no Blender a partir da foto do produto, sem alterar o frasco.",
+        ],
+      },
+      {
+        kicker: "Desafios",
+        title: "Bonito sem prometer o que não existe",
+        bullets: [
+          "Antes e depois: sem fotos reais, o comparador mostra a mesma imagem nos dois lados e avisa que é ilustrativa.",
+          "Receita é dado de saúde: a tela diz quem vê o arquivo, e o protótipo não envia nada.",
+          "Celular: menu, sacola, filtros e envio de receita pensados para o toque, com a opção de tirar foto da receita.",
+        ],
+      },
+    ],
+  },
   {
     id: "meu-imposto",
     name: "Meu Imposto",

@@ -10,6 +10,9 @@ import AppEzpagStyleGuide from "../components/AppEzpagStyleGuide";
 import EzuiStyleGuide from "../components/EzuiStyleGuide";
 import EnviaStyleGuide from "../components/EnviaStyleGuide";
 import MeuImpostoIdentidade from "../components/MeuImpostoIdentidade";
+import SereneIdentidade from "../components/SereneIdentidade";
+import SereneReferencias from "../components/SereneReferencias";
+import SereneImagens from "../components/SereneImagens";
 import CreationStages from "../components/CreationStages";
 import AppCta from "../components/AppCta";
 import CardStack from "../components/CardStack";
@@ -127,6 +130,9 @@ export default function ProjectDetail() {
             <Fragment key={i}>
               <CaseSectionBlock s={s} />
               {s.board === "meu-imposto" && <MeuImpostoIdentidade />}
+              {s.board === "serene-referencias" && <SereneReferencias />}
+              {s.board === "serene-identidade" && <SereneIdentidade />}
+              {s.board === "serene-imagens" && <SereneImagens />}
             </Fragment>
           ))}
           {project.gallery && (
