@@ -1536,5 +1536,7 @@ export const en: Record<string, string> = {
  "Dashboards e indicadores": "Dashboards and metrics",
  "Testes de usabilidade e A/B": "Usability and A/B testing",
  "Senior Product Designer e PO na EzPag": "Senior Product Designer and PO at EzPag",
- "Senior Product Designer na EzPag": "Senior Product Designer at EzPag"
+ "Senior Product Designer na EzPag": "Senior Product Designer at EzPag",
+ "Fintech dos EUA, híbrido. Do discovery ao acompanhamento da implementação. Liderei o redesenho do Antifraude, usado pelos analistas para avaliar pedidos, e a evolução do EzCall para uma camada de análise com IA. Concebi um modelo de SLA por equipe, baseado na jornada real de cada time. Design System no Figma, testes de usabilidade e experimentos A/B.": "US fintech, hybrid. From discovery to implementation follow-up. I led the redesign of Anti-fraud, used by analysts to evaluate orders, and the evolution of EzCall into an AI analysis layer. I conceived a per-team SLA model based on each team's real journey. Design System in Figma, usability tests and A/B experiments.",
+ "Eu usava IA todos os dias no meu trabalho de designer, e todos os dias explicava tudo de novo: quem é o público, qual o formato, o que já tinha sido decidido. Cada conversa começava do zero e o resultado dependia de quanto contexto eu lembrava de colar.": "I used AI every day in my work as a designer, and every day I explained everything again: who the audience is, what the format is, what had already been decided. Every conversation started from scratch and the result depended on how much context I remembered to paste."
 };

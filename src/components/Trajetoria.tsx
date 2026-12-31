@@ -5,9 +5,9 @@ type Item = { date: string; role: string; co?: string; desc: string };
 const items: Item[] = [
   {
     date: "Ago 2024 a atual",
-    role: "Senior Product Designer e Product Owner",
+    role: "Senior Product Designer",
     co: "· EzPag",
-    desc: "Fintech dos EUA, híbrido. Designer e PO do discovery ao acompanhamento da implementação. Liderei o redesenho do Antifraude, usado pelos analistas para avaliar pedidos, e a evolução do EzCall para uma camada de análise com IA. Concebi um modelo de SLA por equipe, baseado na jornada real de cada time. Backlog com user stories e critérios de aceite, Design System no Figma, testes de usabilidade e experimentos A/B.",
+    desc: "Fintech dos EUA, híbrido. Do discovery ao acompanhamento da implementação. Liderei o redesenho do Antifraude, usado pelos analistas para avaliar pedidos, e a evolução do EzCall para uma camada de análise com IA. Concebi um modelo de SLA por equipe, baseado na jornada real de cada time. Design System no Figma, testes de usabilidade e experimentos A/B.",
   },
   {
     date: "Nov 2023 a Jul 2024",
