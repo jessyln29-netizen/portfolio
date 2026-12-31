@@ -1497,5 +1497,7 @@ export const en: Record<string, string> = {
  "Status tem cor fixa": "Status has a fixed color",
  "Aprovada, em análise, revisar e negada usam sempre as mesmas cores, na fila, na análise e na visão geral. O verde da marca fica só para agir.": "Approved, under review, review and denied always use the same colors, in the queue, the analysis and the overview. The brand green is reserved for actions.",
  "Escuro para o dia inteiro": "Dark for the whole day",
- "Quem analisa passa horas na fila. No escuro, os cards ficam em #151515 e o verde acende para #27F795, com contraste de 12,9 para 1.": "Analysts spend hours in the queue. In dark mode, cards are #151515 and the green brightens to #27F795, with a 12.9:1 contrast ratio."
+ "Quem analisa passa horas na fila. No escuro, os cards ficam em #151515 e o verde acende para #27F795, com contraste de 12,9 para 1.": "Analysts spend hours in the queue. In dark mode, cards are #151515 and the green brightens to #27F795, with a 12.9:1 contrast ratio.",
+ "Capa do EzCall: telas do produto nos modos escuro e claro e um resumo gerado por IA": "EzCall cover: product screens in dark and light modes and an AI-generated summary",
+ "Capa do Antifraude: a análise do pedido no modo escuro, a fila de análise e o informe de risco": "Anti-fraud cover: the order analysis in dark mode, the analysis queue and the risk report"
 };

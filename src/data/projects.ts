@@ -989,7 +989,7 @@ export const aiProjects: Project[] = [
     name: "EzCall",
     tag: "IA aplicada · Produto interno",
     cover: ezCover,
-    coverAlt: "Capa do EzCall: cada ligação vira informação, com telas do produto e um resumo gerado por IA",
+    coverAlt: "Capa do EzCall: telas do produto nos modos escuro e claro e um resumo gerado por IA",
     kicker: "Transformando milhares de conversas em decisões de produto.",
     cardDesc:
       "De repositório de gravações a uma camada de análise com IA para vendas, cobrança e produto.",
@@ -1286,7 +1286,7 @@ export const aiProjects: Project[] = [
     name: "Antifraude",
     tag: "Discovery · IA aplicada",
     cover: afCover,
-    coverAlt: "Capa do Antifraude: da tela espalhada à decisão guiada, com o informe de risco e a etapa de conclusão",
+    coverAlt: "Capa do Antifraude: a análise do pedido no modo escuro, a fila de análise e o informe de risco",
     kicker: "Remodelação do fluxo de análise · EzPag · 2026",
     cardDesc:
       "Do discovery com o time de análise a um fluxo guiado em 5 etapas, com o risco sempre à vista.",
