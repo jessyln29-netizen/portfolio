@@ -11,6 +11,13 @@ const items: Item[] = [
     desc: "Pós-graduação lato sensu: inteligência artificial aplicada à inovação e à experiência do usuário.",
   },
   {
+    year: "Atual",
+    date: "em andamento · curso",
+    role: "Inglês",
+    school: "Fluency",
+    desc: "Nível intermediário, com foco em conversação.",
+  },
+  {
     year: "2026",
     date: "dez 2026 · curso",
     role: "Criando uma página web, método IA Boost",
@@ -19,17 +26,17 @@ const items: Item[] = [
   },
   {
     year: "2026",
+    date: "fev 2025 a dez 2026 · concluído",
+    role: "Tecnólogo em Gestão de Produtos",
+    school: "Anhanguera Educacional",
+    desc: "Gestão de produtos digitais e a visão de negócio por trás das decisões de design.",
+  },
+  {
+    year: "2026",
     date: "jul 2026 · curso",
     role: "Formação em Design Engineering",
     school: "UX Unicórnio",
     desc: "Foco em IA, agentes de IA e IA aplicada a UX.",
-  },
-  {
-    year: "2026",
-    date: "fev 2025 a jul 2026",
-    role: "Tecnólogo em Gestão de Produtos",
-    school: "Anhanguera Educacional",
-    desc: "Gestão de produtos digitais e a visão de negócio por trás das decisões de design.",
   },
   {
     year: "2023",

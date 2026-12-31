@@ -1524,5 +1524,9 @@ export const en: Record<string, string> = {
  "Gestão de produtos digitais e a visão de negócio por trás das decisões de design.": "Digital product management and the business view behind design decisions.",
  "MBA em UX Research, Operação de Pesquisa e Liderança em Design": "MBA in UX Research, Research Operations and Design Leadership",
  "O método por trás das decisões orientadas a evidência.": "The method behind evidence-driven decisions.",
- "Graduação em Gestão de Marketing": "Bachelor's degree in Marketing Management"
+ "Graduação em Gestão de Marketing": "Bachelor's degree in Marketing Management",
+ "fev 2025 a dez 2026 · concluído": "Feb 2025 to Dec 2026 · completed",
+ "em andamento · curso": "in progress · course",
+ "Inglês": "English",
+ "Nível intermediário, com foco em conversação.": "Intermediate level, focused on conversation."
 };
