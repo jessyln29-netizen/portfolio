@@ -146,7 +146,7 @@ export type CaseSection = {
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
   /** Painel de identidade visual exibido logo abaixo do texto. */
-  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens";
+  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -1244,13 +1244,20 @@ export const aiProjects: Project[] = [
           "Tratar dados reais com cuidado: nomes de clientes e do time foram substituídos nas telas deste case.",
         ],
       },
+      {
+        kicker: "Design system",
+        title: "O sistema por trás do EzCall",
+        paragraphs: [
+          "O protótipo foi construído sobre o EZUI v2, o design system da EzPag. Recriei aqui em código os tokens que o EzCall usa: a marca em verde, os modos claro e escuro e as cores que contam o desfecho de cada ligação.",
+        ],
+        board: "ezcall-identidade",
+      },
     ],
-    designSystem: "ezui",
     appCta: {
       image: ezCta,
       url: "/prototipos/ezcall/",
       alt: "Teste o protótipo do EzCall: ligações transcritas, resumidas e medidas",
-      accent: "#6691FF",
+      accent: "#0E7E4E",
       accentText: "#ffffff",
       label: "Abrir protótipo · requer senha",
     },

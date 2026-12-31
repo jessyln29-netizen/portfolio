@@ -11,6 +11,7 @@ import EzuiStyleGuide from "../components/EzuiStyleGuide";
 import EnviaStyleGuide from "../components/EnviaStyleGuide";
 import MeuImpostoIdentidade from "../components/MeuImpostoIdentidade";
 import SereneIdentidade from "../components/SereneIdentidade";
+import EzcallIdentidade from "../components/EzcallIdentidade";
 import SereneReferencias from "../components/SereneReferencias";
 import SereneImagens from "../components/SereneImagens";
 import CreationStages from "../components/CreationStages";
@@ -133,6 +134,7 @@ export default function ProjectDetail() {
               {s.board === "serene-referencias" && <SereneReferencias />}
               {s.board === "serene-identidade" && <SereneIdentidade />}
               {s.board === "serene-imagens" && <SereneImagens />}
+              {s.board === "ezcall-identidade" && <EzcallIdentidade />}
             </Fragment>
           ))}
           {project.gallery && (
