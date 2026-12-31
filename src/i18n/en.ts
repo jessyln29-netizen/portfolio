@@ -1528,5 +1528,12 @@ export const en: Record<string, string> = {
  "fev 2025 a dez 2026 · concluído": "Feb 2025 to Dec 2026 · completed",
  "em andamento · curso": "in progress · course",
  "Inglês": "English",
- "Nível intermediário, com foco em conversação.": "Intermediate level, focused on conversation."
+ "Nível intermediário, com foco em conversação.": "Intermediate level, focused on conversation.",
+ "Discovery e workshops": "Discovery and workshops",
+ "Product Owner · backlog e user stories": "Product Owner · backlog and user stories",
+ "Protótipos em código com IA": "Code prototypes with AI",
+ "IA aplicada a produto": "AI applied to product",
+ "Dashboards e indicadores": "Dashboards and metrics",
+ "Testes de usabilidade e A/B": "Usability and A/B testing",
+ "Senior Product Designer e PO na EzPag": "Senior Product Designer and PO at EzPag"
 };

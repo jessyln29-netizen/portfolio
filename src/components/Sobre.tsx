@@ -1,12 +1,16 @@
 import Reveal from "./Reveal";
 
 const tags = [
-  "Discovery",
+  "Discovery e workshops",
   "UX Research",
-  "Figma / Design System",
-  "Prototipação",
-  "Testes de usabilidade",
-  "Hotjar / GA / A-B",
+  "Product Owner · backlog e user stories",
+  "Design Engineering",
+  "Protótipos em código com IA",
+  "IA aplicada a produto",
+  "Design System (EZUI v2)",
+  "Dashboards e indicadores",
+  "Testes de usabilidade e A/B",
+  "Hotjar / GA",
 ];
 
 export default function Sobre() {
@@ -69,7 +73,7 @@ export default function Sobre() {
                 <strong>Setor Atual</strong>Fintech de crédito e rent-to-own
               </div>
               <div>
-                <strong>Hoje</strong>Product Designer Sênior na EzPag
+                <strong>Hoje</strong>Senior Product Designer e PO na EzPag
               </div>
             </div>
             </div>
