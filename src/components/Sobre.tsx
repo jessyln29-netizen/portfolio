@@ -3,7 +3,6 @@ import Reveal from "./Reveal";
 const tags = [
   "Discovery e workshops",
   "UX Research",
-  "Product Owner · backlog e user stories",
   "Design Engineering",
   "Protótipos em código com IA",
   "IA aplicada a produto",
@@ -73,7 +72,7 @@ export default function Sobre() {
                 <strong>Setor Atual</strong>Fintech de crédito e rent-to-own
               </div>
               <div>
-                <strong>Hoje</strong>Senior Product Designer e PO na EzPag
+                <strong>Hoje</strong>Senior Product Designer na EzPag
               </div>
             </div>
             </div>

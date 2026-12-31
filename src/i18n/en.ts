@@ -1535,5 +1535,6 @@ export const en: Record<string, string> = {
  "IA aplicada a produto": "AI applied to product",
  "Dashboards e indicadores": "Dashboards and metrics",
  "Testes de usabilidade e A/B": "Usability and A/B testing",
- "Senior Product Designer e PO na EzPag": "Senior Product Designer and PO at EzPag"
+ "Senior Product Designer e PO na EzPag": "Senior Product Designer and PO at EzPag",
+ "Senior Product Designer na EzPag": "Senior Product Designer at EzPag"
 };
