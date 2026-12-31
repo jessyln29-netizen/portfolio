@@ -12,6 +12,7 @@ import EnviaStyleGuide from "../components/EnviaStyleGuide";
 import MeuImpostoIdentidade from "../components/MeuImpostoIdentidade";
 import SereneIdentidade from "../components/SereneIdentidade";
 import EzcallIdentidade from "../components/EzcallIdentidade";
+import AntifraudeIdentidade from "../components/AntifraudeIdentidade";
 import SereneReferencias from "../components/SereneReferencias";
 import SereneImagens from "../components/SereneImagens";
 import CreationStages from "../components/CreationStages";
@@ -135,6 +136,7 @@ export default function ProjectDetail() {
               {s.board === "serene-identidade" && <SereneIdentidade />}
               {s.board === "serene-imagens" && <SereneImagens />}
               {s.board === "ezcall-identidade" && <EzcallIdentidade />}
+              {s.board === "antifraude-identidade" && <AntifraudeIdentidade />}
             </Fragment>
           ))}
           {project.gallery && (

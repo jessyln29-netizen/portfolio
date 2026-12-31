@@ -72,6 +72,10 @@ import afNovoDocs from "../assets/af-novo-docs.webp";
 import afNovoEndereco from "../assets/af-novo-endereco.webp";
 import afNovoFaturamento from "../assets/af-novo-faturamento.webp";
 import afNovoConclusao from "../assets/af-novo-conclusao.webp";
+import afNovoEscuro from "../assets/af-novo-escuro.webp";
+import afFilaEscuro from "../assets/af-fila-escuro.webp";
+import afVisao from "../assets/af-visao.webp";
+import afConcEscuro from "../assets/af-conc-escuro.webp";
 import ezCta from "../assets/ez-cta.webp";
 import ezAntes1 from "../assets/ez-antes1.webp";
 import ezAntes2 from "../assets/ez-antes2.webp";
@@ -146,7 +150,7 @@ export type CaseSection = {
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
   /** Painel de identidade visual exibido logo abaixo do texto. */
-  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade";
+  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -1426,11 +1430,24 @@ export const aiProjects: Project[] = [
         kicker: "O protótipo",
         title: "A fila que mostra o que importa",
         image: afNovoFila,
-        imageAlt: "Nova fila de antifraude com analista, frete e SLA de cada ordem",
-        caption: "Analista responsável, frete e SLA visíveis em cada linha",
+        imageAlt: "Nova fila de antifraude com indicadores, a prioridade do momento, filtros por analista e o SLA de cada ordem",
+        caption: "Indicadores no topo, a ordem mais antiga em destaque e o SLA em cada linha. Dados fictícios.",
         layout: "imageFull",
         paragraphs: [
           "A partir do Figma, construí o protótipo funcional com apoio de IA sobre o EzUI v2, o design system da EzPag. A fila passou a mostrar quem está com cada ordem, o tipo de frete e há quanto tempo ela espera, com cor de alerta conforme o prazo aperta.",
+          "No topo, quatro indicadores do período e um aviso com a ordem que espera há mais tempo, com um botão para abri-la direto. As abas de status mostram quantas ordens há em cada uma.",
+        ],
+      },
+      {
+        kicker: "Visão geral",
+        title: "Um painel para quem gere a fila",
+        image: afVisao,
+        imageAlt: "Visão geral do antifraude com indicadores, decisões por dia, distribuição por score e motivos de negação",
+        caption: "Decisões por dia, distribuição por faixa de score e os motivos que mais travam pedidos. Dados fictícios.",
+        layout: "imageFull",
+        paragraphs: [
+          "O protótipo ganhou uma visão geral para a liderança do time: pedidos aguardando análise, taxa de negação, tempo médio por análise e pendências abertas, com a comparação com o período anterior.",
+          "Abaixo ficam as decisões por dia, a distribuição das ordens por faixa de score, os principais motivos de negação e os documentos que mais geram pendência com vendas.",
         ],
       },
       {
@@ -1492,6 +1509,18 @@ export const aiProjects: Project[] = [
         ],
       },
       {
+        kicker: "Interface",
+        title: "Uma interface mais clara, também no escuro",
+        image: afNovoEscuro,
+        imageAlt: "Análise do pedido no modo escuro, com as etapas em verde e o informe de risco na lateral",
+        caption: "A etapa de dados iniciais no modo escuro. Dados fictícios.",
+        layout: "imageFull",
+        paragraphs: [
+          "Numa nova rodada, refinei a interface do protótipo. O menu lateral do painel interno ganhou a marca e um contador da fila, o topo ganhou a trilha de navegação e as etapas passaram a usar o verde da marca.",
+          "O protótipo também passou a ter tema claro e escuro, pensado para quem passa o dia inteiro analisando ordens.",
+        ],
+      },
+      {
         kicker: "Impacto esperado",
         title: "O que muda na operação",
         paragraphs: [
@@ -1529,13 +1558,21 @@ export const aiProjects: Project[] = [
           "Tratar um tema sensível em público: nomes, documentos, endereços e critérios de decisão foram substituídos ou ocultados neste case e no protótipo.",
         ],
       },
+      {
+        kicker: "Design system",
+        title: "O sistema por trás do Antifraude",
+        paragraphs: [
+          "O módulo foi construído sobre o EZUI v2, o design system da EzPag. Recriei aqui em código as peças que o Antifraude usa: a marca em verde, os modos claro e escuro, as cores de status e o medidor de risco.",
+        ],
+        board: "antifraude-identidade",
+      },
     ],
     appCta: {
       image: afCta,
       url: "/prototipos/antifraude/",
       alt: "Teste o protótipo do Antifraude: a análise em 5 etapas, com o informe de risco sempre à vista",
-      accent: "#39DDA2",
-      accentText: "#0F241A",
+      accent: "#0E7E4E",
+      accentText: "#FFFFFF",
       label: "Abrir protótipo · requer senha",
     },
     galleryTitle: "O protótipo, etapa a etapa",
@@ -1546,8 +1583,11 @@ export const aiProjects: Project[] = [
       { id: 4, title: "Endereço", description: "Mapa de cluster, risco por CEP e grupo familiar", imageSrc: afNovoEndereco },
       { id: 5, title: "Faturamento", description: "Leitura financeira gerada pela IA", imageSrc: afNovoFaturamento },
       { id: 6, title: "Conclusão", description: "Checklist, pendências e decisão guiada", imageSrc: afNovoConclusao },
-      { id: 7, title: "Primeira versão no Figma", description: "Dados iniciais, endereço e histórico", imageSrc: afFigma },
-      { id: 8, title: "Documento de ação", description: "O resultado do discovery", imageSrc: afSlide01 },
+      { id: 7, title: "Visão geral", description: "Indicadores, decisões por dia e motivos de negação", imageSrc: afVisao },
+      { id: 8, title: "Modo escuro", description: "A fila de análise no tema escuro", imageSrc: afFilaEscuro },
+      { id: 9, title: "Conclusão no escuro", description: "Checklist e pendências no tema escuro", imageSrc: afConcEscuro },
+      { id: 10, title: "Primeira versão no Figma", description: "Dados iniciais, endereço e histórico", imageSrc: afFigma },
+      { id: 11, title: "Documento de ação", description: "O resultado do discovery", imageSrc: afSlide01 },
     ],
   },
   {

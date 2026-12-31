@@ -960,3 +960,28 @@ a.reset{ color: inherit; text-decoration: none; }
   .ezi-logo-icon svg{ width:32px; height:32px; }
 }
 @media (max-width: 480px){ .ezi-ui{ grid-template-columns:1fr; } }
+
+/* ---------- Antifraude: style guide (usa a base .ezi-) ---------- */
+.afi-nome{ font-size: clamp(2rem,3.8vw,2.9rem) !important; }
+.afi-num{ font-variant-numeric: tabular-nums; }
+.afi-comp{ background:#15593B; }
+.afi-risco{ flex-direction:row !important; align-items:center; gap:16px !important; }
+.afi-risco svg{ width:46%; max-width:210px; flex-shrink:0; overflow:visible; }
+.afi-risco path{ fill:none; stroke-width:14; stroke-linecap:butt; }
+.afi-marcador{ transition: cx .45s cubic-bezier(.22,1,.36,1), cy .45s cubic-bezier(.22,1,.36,1); }
+.afi-score{ font:800 34px 'Inter',sans-serif; fill:#030303; letter-spacing:-1px; font-variant-numeric: tabular-nums; }
+.afi-risco > div{ display:flex; flex-direction:column; gap:5px; align-items:flex-start; min-width:0; }
+.afi-risco > div b{ font-size:1.02rem; }
+.afi-risco > div p{ font-size:.9rem; }
+.afi-etapas{ display:flex; align-items:center; min-height:44px; }
+.afi-etapas i{ width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid #CDE6DA; box-sizing:border-box; flex-shrink:0; }
+.afi-etapas i.ok{ background:#0E7E4E; border-color:#0E7E4E; }
+.afi-etapas i.on{ border:5px solid #0E7E4E; width:22px; height:22px; }
+.afi-etapas b{ flex:1; height:3px; background:#CDE6DA; }
+.afi-etapas b.ok{ background:#0E7E4E; }
+.afi-status, .afi-sla{ display:flex; flex-wrap:wrap; gap:6px; min-height:44px; align-content:center; }
+.afi-status em, .afi-sla em{ font-style:normal; font-size:.78rem; font-weight:600; padding:4px 10px; border-radius:999px; }
+.afi-sla em{ font-variant-numeric: tabular-nums; font-size:.86rem; }
+.afi-sla .ok{ background:#E3F4EA; color:#0F6B45; }
+.afi-sla .bad{ background:#FBE6E6; color:#9E2B2B; }
+@media (max-width: 480px){ .afi-risco{ flex-direction:column !important; align-items:stretch; } .afi-risco svg{ width:70%; margin:0 auto; } }
