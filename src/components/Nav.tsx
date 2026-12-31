@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
+import { LangToggle } from "../i18n/I18n";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -151,6 +152,7 @@ export default function Nav() {
         </div>
 
         <div className="lg-actions">
+          <LangToggle />
           <ThemeToggle />
           <button
             type="button"
