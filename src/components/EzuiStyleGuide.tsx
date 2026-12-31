@@ -10,20 +10,21 @@ const escala = [
   { spec: "overline-10 · 10 / 600", name: "OVERLINE", px: 11, weight: 600 },
 ];
 
-const azul = [
-  { name: "blue-100", hex: "#ECF1FF", light: true },
-  { name: "blue-200", hex: "#D9E3FF", light: true },
-  { name: "blue-400", hex: "#8CACFF" },
-  { name: "blue-500", hex: "#6691FF", note: "brand-primary-base" },
-  { name: "blue-600", hex: "#4075FF", note: "hover" },
-  { name: "blue-700", hex: "#245AE5", note: "pressionado" },
+const verde = [
+  { name: "green-lighter", hex: "#E9F4EF", light: true },
+  { name: "green-light", hex: "#CDE6DA", light: true },
+  { name: "green-base", hex: "#0E7E4E", note: "brand-primary-base" },
+  { name: "green-dark", hex: "#007243", note: "hover" },
+  { name: "green-darker", hex: "#15593B", note: "pressionado" },
+  { name: "green-dark-mode", hex: "#27F795", note: "marca no modo escuro" },
 ];
 const neutros = [
-  { name: "neutral-50", hex: "#FFFFFF", note: "Card", light: true },
-  { name: "Canvas", hex: "#EBEBEB", note: "Fundo do app", light: true },
-  { name: "neutral-300", hex: "#7C7C83", note: "Texto secundário" },
-  { name: "neutral-500", hex: "#4B4B53", note: "text-strong" },
-  { name: "neutral-700", hex: "#19191C", note: "Fundo no dark" },
+  { name: "Fundo e card", hex: "#FFFFFF", note: "modo claro", light: true },
+  { name: "Menu lateral", hex: "#FDFDFD", note: "modo claro", light: true },
+  { name: "Borda", hex: "#E5E5E5", note: "divisórias", light: true },
+  { name: "Texto suave", hex: "#737373", note: "muted-foreground" },
+  { name: "Fundo e card", hex: "#151515", note: "modo escuro" },
+  { name: "Menu lateral", hex: "#000000", note: "modo escuro" },
 ];
 const feedback = [
   { name: "Success", hex: "#39DDA2", note: "Venda fechada, resolvida" },
@@ -73,9 +74,9 @@ export default function EzuiStyleGuide() {
         <span className="en-eyebrow">Design System · EZUI v2</span>
         <h2 className="en-title">O sistema por trás do EzCall</h2>
         <p className="en-lead">
-          O protótipo foi construído sobre o EZUI v2, o design system da EzPag: azul como marca,
-          cores de feedback para o desfecho de cada ligação e Inter no corpo. Recriei aqui em código
-          os tokens que o EzCall usa. Cada peça abaixo é HTML/CSS real.
+          O protótipo foi construído sobre o EZUI v2, o design system da EzPag, com a marca do EzCall em verde,
+          modo claro e escuro, cores de feedback para o desfecho de cada ligação e Inter no corpo. Recriei aqui
+          em código os tokens que o EzCall usa. Cada peça abaixo é HTML/CSS real.
         </p>
       </Reveal>
 
@@ -107,12 +108,12 @@ export default function EzuiStyleGuide() {
       <Reveal className="en-block">
         <div className="en-block-head">
           <h3>Paleta de cores</h3>
-          <span>Azul é a marca; o feedback dá cor ao desfecho. Clique para copiar o HEX.</span>
+          <span>Verde é a marca, nos modos claro e escuro; o feedback dá cor ao desfecho. Clique para copiar o HEX.</span>
         </div>
         <p className="en-group-label">Brand primary</p>
-        <div className="en-swatches">{azul.map((c) => <Swatch key={c.name} {...c} />)}</div>
-        <p className="en-group-label">Neutros e superfícies</p>
-        <div className="en-swatches">{neutros.map((c) => <Swatch key={c.name} {...c} />)}</div>
+        <div className="en-swatches">{verde.map((c) => <Swatch key={c.name} {...c} />)}</div>
+        <p className="en-group-label">Superfícies nos modos claro e escuro</p>
+        <div className="en-swatches">{neutros.map((c) => <Swatch key={c.name + c.hex} {...c} />)}</div>
         <p className="en-group-label">Feedback</p>
         <div className="en-swatches">{feedback.map((c) => <Swatch key={c.name} {...c} />)}</div>
       </Reveal>

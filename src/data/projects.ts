@@ -92,6 +92,8 @@ import ez6Vendas from "../assets/ez6-vendas.webp";
 import ez6Cobranca from "../assets/ez6-cobranca.webp";
 import ez6Criterios from "../assets/ez6-criterios.webp";
 import ez6Demanda from "../assets/ez6-demanda.webp";
+import ez6VendasEscuro from "../assets/ez6-vendas-escuro.webp";
+import ez6DetalheEscuro from "../assets/ez6-detalhe-escuro.webp";
 
 import apCapa from "../assets/ap-capa.webp";
 import apCard from "../assets/ap-card.webp";
@@ -1125,6 +1127,18 @@ export const aiProjects: Project[] = [
         ],
       },
       {
+        kicker: "Interface",
+        title: "Uma interface mais clara, também no escuro",
+        image: ez6VendasEscuro,
+        imageAlt: "Tela de desempenho de vendas do EzCall em modo escuro, com indicadores e a meta de ligações acima de 2 minutos",
+        caption: "Desempenho de vendas no modo escuro. Dados fictícios.",
+        layout: "imageFull",
+        paragraphs: [
+          "Numa nova rodada, refinei a interface do protótipo. O menu lateral ganhou a marca do EzCall e um contador de ligações, o topo ganhou a trilha de navegação e os filtros viraram controles segmentados, com a quantidade de ligações em cada aba.",
+          "Os cards de indicador ficaram mais fáceis de ler, com o selo de variação ao lado do título, e o protótipo passou a ter tema claro e escuro.",
+        ],
+      },
+      {
         kicker: "Desempenho de vendas",
         title: "Separar o que é do vendedor do que é do produto",
         image: ez6Meta,
@@ -1252,6 +1266,8 @@ export const aiProjects: Project[] = [
       { id: 8, title: "Perguntas da liderança", description: "Respondidas por nível e por analista", imageSrc: ez6Perguntas },
       { id: 9, title: "Quando o cliente eleva o tom", description: "Motivos e como o analista retoma", imageSrc: ez6Tom },
       { id: 10, title: "Critérios", description: "Rubricas por equipe e nível, com pesos", imageSrc: ez6Criterios },
+      { id: 11, title: "Modo escuro", description: "Desempenho de vendas no tema escuro", imageSrc: ez6VendasEscuro },
+      { id: 12, title: "Detalhe no escuro", description: "A mesma ligação no tema escuro", imageSrc: ez6DetalheEscuro },
     ],
   },
   {
