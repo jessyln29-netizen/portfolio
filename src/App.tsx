@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import WhatsAppFab from "./components/WhatsAppFab";
 import Home from "./pages/Home";
 import ProjectDetail from "./pages/ProjectDetail";
 
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/projeto/:id" element={<ProjectDetail />} />
       </Routes>
       <Footer />
+      <WhatsAppFab />
     </>
   );
 }

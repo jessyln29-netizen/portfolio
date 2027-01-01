@@ -1595,7 +1595,7 @@ export const aiProjects: Project[] = [
     name: "EzTracker",
     tag: "Produto novo · Em andamento",
     cover: etCover,
-    coverAlt: "Capa do EzTracker: do clique à receita, com o funil de conversão e a confiança da atribuição",
+    coverAlt: "Capa do EzTracker: o dashboard e a lista de leads, com a confiança da atribuição",
     kicker: "Rastreamento e atribuição de leads · EzPag · 2026",
     cardDesc:
       "Um motor de atribuição que liga cada clique de marketing ao lead, à venda e à receita.",
