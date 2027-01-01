@@ -150,7 +150,7 @@ export type CaseSection = {
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
   /** Painel de identidade visual exibido logo abaixo do texto. */
-  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade";
+  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade" | "deploy";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -291,6 +291,14 @@ const allPersonalProjects: Project[] = [
         ],
       },
       {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "Este projeto não ficou no Figma nem num arquivo parado. Eu levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel. O mesmo caminho de um time de produto, feito por uma pessoa só.",
+        ],
+        board: "deploy",
+      },
+      {
         kicker: "Desafios",
         title: "Bonito sem prometer o que não existe",
         bullets: [
@@ -429,6 +437,14 @@ const allPersonalProjects: Project[] = [
           "Revisão em computador, tablet e celular, até as seções ficarem mais leves.",
         ],
       },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "Este projeto não ficou no Figma nem num arquivo parado. Eu levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel. O mesmo caminho de um time de produto, feito por uma pessoa só.",
+        ],
+        board: "deploy",
+      },
     ],
   },
   {
@@ -533,6 +549,14 @@ const allPersonalProjects: Project[] = [
           "Interface e código com o Claude, iterando tela a tela, até virar um site em HTML hospedado neste portfólio.",
           "Revisão no navegador, no computador e no celular, ajustando o que quebrava.",
         ],
+      },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "Este projeto não ficou no Figma nem num arquivo parado. Eu levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel. O mesmo caminho de um time de produto, feito por uma pessoa só.",
+        ],
+        board: "deploy",
       },
       {
         kicker: "Desafios",

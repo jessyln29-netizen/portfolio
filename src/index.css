@@ -985,3 +985,39 @@ a.reset{ color: inherit; text-decoration: none; }
 .afi-sla .ok{ background:#E3F4EA; color:#0F6B45; }
 .afi-sla .bad{ background:#FBE6E6; color:#9E2B2B; }
 @media (max-width: 480px){ .afi-risco{ flex-direction:column !important; align-items:stretch; } .afi-risco svg{ width:70%; margin:0 auto; } }
+
+/* ---------- Do design ao deploy ---------- */
+.df{ display:grid; gap:16px; margin-top:8px; }
+.df-trilho ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; position:relative; }
+.df-trilho ol::before{ content:""; position:absolute; left:32px; right:32px; top:27px; height:2px; background:linear-gradient(90deg, var(--accent, #6B7CF6), rgba(107,124,246,.15)); z-index:0; }
+.df-trilho li{ position:relative; z-index:1; display:flex; flex-direction:column; gap:6px; padding:0 4px; }
+.df-ic{ width:56px; height:56px; border-radius:16px; display:grid; place-items:center; background:var(--card, #fff); border:1px solid var(--line); color:var(--ink); box-shadow:0 10px 24px -16px rgba(0,0,0,.35); margin-bottom:8px; }
+.df-trilho li:last-child .df-ic{ background:#16A36A; border-color:#16A36A; color:#fff; }
+.df-ic svg{ width:24px; height:24px; }
+.df-trilho small{ font-size:.75rem; letter-spacing:.1em; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+.df-trilho strong{ font-size:1.02rem; color:var(--ink); }
+.df-trilho p{ font-size:.9rem; line-height:1.5; color:var(--ink-soft); margin:0; }
+.df-ficha{ border:1px solid var(--line); border-radius:20px; padding:8px 24px; background:var(--card, transparent); }
+.df-ficha dl{ margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:28px; }
+.df-ficha dl > div{ padding:16px 0; border-bottom:1px solid var(--line); min-width:0; }
+.df-ficha dl > div:nth-last-child(-n+3){ border-bottom:0; }
+.df-ficha dt{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; }
+.df-ficha dd{ margin:0; color:var(--ink); font-size:.95rem; line-height:1.45; overflow-wrap:anywhere; }
+.df-ficha a{ color:inherit; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.df-ficha a:hover{ text-decoration-thickness:2px; }
+.df-hash{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.9em; }
+@media (max-width: 900px){
+  .df-trilho ol{ grid-template-columns:1fr; gap:0; }
+  .df-trilho ol::before{ left:27px; right:auto; top:28px; bottom:28px; width:2px; height:auto; background:linear-gradient(180deg, var(--accent, #6B7CF6), rgba(107,124,246,.15)); }
+  .df-trilho li{ display:grid; grid-template-columns:56px 1fr; column-gap:16px; padding:0 0 18px; }
+  .df-ic{ grid-row:1 / span 3; margin:0; }
+  .df-ficha dl{ grid-template-columns:1fr 1fr; }
+  .df-ficha dl > div:nth-last-child(-n+3){ border-bottom:1px solid var(--line); }
+  .df-ficha dl > div:nth-last-child(-n+2){ border-bottom:0; }
+}
+@media (max-width: 480px){
+  .df-ficha{ padding:4px 18px; }
+  .df-ficha dl{ grid-template-columns:1fr; }
+  .df-ficha dl > div:nth-last-child(-n+2){ border-bottom:1px solid var(--line); }
+  .df-ficha dl > div:last-child{ border-bottom:0; }
+}
