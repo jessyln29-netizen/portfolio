@@ -749,6 +749,14 @@ const allPersonalProjects: Project[] = [
           "O principal desafio foi desenvolver uma experiência digital capaz de transmitir segurança sem parecer complexa ou distante. A solução precisava simplificar cada etapa da transferência, apresentar informações e valores com transparência e criar uma comunicação próxima e acolhedora. Além da eficiência, era fundamental construir uma identidade que valorizasse o público brasileiro e fortalecesse a confiança necessária para movimentar dinheiro entre países.",
         ],
       },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "A landing e o app não ficaram no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei pelo GitHub Pages.",
+        ],
+        board: "deploy",
+      },
     ],
   },
   {
@@ -965,6 +973,14 @@ export const aiProjects: Project[] = [
         imageAlt: "Fluxos do MVP: acesso, cobrança e contrato, vários aparelhos, loja, compra, seguro, chamado de entrega e ajuda",
         caption: "Os fluxos desenhados e as pendências registradas.",
         layout: "imageFull",
+      },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "O protótipo não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel, com senha e dados fictícios por ser um produto da empresa.",
+        ],
+        board: "deploy",
       },
       {
         kicker: "Impacto esperado",
@@ -1234,6 +1250,14 @@ export const aiProjects: Project[] = [
         paragraphs: [
           "O número do contrato liga o que foi prometido na venda, o que foi assinado e o que foi vivido na cobrança. Não é um projeto de integração, é uma consulta, e responde perguntas que a empresa ainda não conseguia fazer.",
         ],
+      },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "O protótipo não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel, com senha e dados fictícios por ser um produto da empresa.",
+        ],
+        board: "deploy",
       },
       {
         kicker: "Impacto esperado",
@@ -1545,6 +1569,14 @@ export const aiProjects: Project[] = [
         ],
       },
       {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "O protótipo não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel, com senha e dados fictícios por ser um produto da empresa.",
+        ],
+        board: "deploy",
+      },
+      {
         kicker: "Impacto esperado",
         title: "O que muda na operação",
         paragraphs: [
@@ -1723,6 +1755,14 @@ export const aiProjects: Project[] = [
           "Atribuição só vale se não tiver buracos. O monitoramento mostra a saúde dos redirecionamentos e das integrações com WhatsApp, CRM e sistemas internos, e cada alerta já vem com a ação: reprocessar, investigar ou abrir o parceiro.",
           "Os registros sem vínculo ficam separados por tipo, como lead sem CRM, pedido sem identificador ou lead sem origem, para que o time corrija antes do fechamento do mês.",
         ],
+      },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "O protótipo não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel, com senha e dados fictícios por ser um produto da empresa.",
+        ],
+        board: "deploy",
       },
       {
         kicker: "Impacto esperado",

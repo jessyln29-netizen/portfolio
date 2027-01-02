@@ -1012,7 +1012,7 @@ a.reset{ color: inherit; text-decoration: none; }
 .dfx-phone{ position:absolute; right:-8px; bottom:0; width:25%; min-width:110px; aspect-ratio:9/19; border-radius:26px; overflow:hidden; border:7px solid #141414; background:#fff; box-shadow:0 30px 60px -20px rgba(0,0,0,.55); }
 .dfx-phone img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
 .dfx-commit{ position:absolute; left:-18px; bottom:8px; width:min(62%, 360px); display:flex; flex-direction:column; gap:6px; padding:14px 16px; border-radius:14px; background:#fff; color:#1a1a1a; text-decoration:none; box-shadow:0 24px 50px -18px rgba(0,0,0,.45); border:1px solid rgba(0,0,0,.06); transition:transform .2s; }
-.dfx-commit:hover{ transform:translateY(-3px); }
+.dfx-commit.solo{ left:auto; right:-14px; }
 .dfx-commit-top{ font-size:.72rem; color:#6b6b6b; display:flex; align-items:center; gap:8px; }
 .dfx-commit-top b{ font-weight:600; font-size:.68rem; padding:2px 8px; border-radius:999px; background:#E8EFE4; color:#2F4A2A; }
 .dfx-commit-msg{ font-size:.86rem; font-weight:600; line-height:1.35; }
@@ -1047,5 +1047,6 @@ a.reset{ color: inherit; text-decoration: none; }
   .dfx-phone{ width:32%; right:-4px; border-width:5px; border-radius:20px; }
   .dfx-status{ right:6px; top:-12px; font-size:.72rem; }
   .dfx-stats > div{ padding:14px 14px; }
-  .dfx-btn{ width:100%; justify-content:center; }
+  .dfx-btn{ width:100%; justify-content:center; padding:0 14px; font-size:.88rem; text-align:center; }
+  .dfx-commit.solo{ right:-4px; left:auto; }
 }
