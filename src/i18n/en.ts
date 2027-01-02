@@ -1817,4 +1817,5 @@ export const en: Record<string, string> = {
   "Widgets deixam o essencial à mão, para quando o celular está por perto.": "Widgets keep the essentials at hand when the phone is nearby.",
   "Limite da proposta: Siri, widgets e carro são simulados, e um app de terceiro não tem palavra de ativação própria, depende da Siri ou do toque.": "Limit of the proposal: Siri, widgets and car are simulated, and a third-party app has no wake word of its own; it depends on Siri or touch.",
   "Um banco conceito que sai do aplicativo: você chama pela voz, sem abrir o app nem pegar o celular.": "A concept bank that leaves the app: you call it by voice, without opening the app or picking up the phone.",
+  "Siri com o celular bloqueado": "Siri with the phone locked",
 };

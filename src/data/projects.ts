@@ -134,6 +134,7 @@ import sePedido from "../assets/se-pedido.webp";
 import seCelular from "../assets/se-celular.webp";
 
 import alHero from "../assets/al-hero.webp";
+import alSiri from "../assets/al-siri.webp";
 import alHome from "../assets/al-home.webp";
 import alPix from "../assets/al-pix.webp";
 import alCaixinhas from "../assets/al-caixinhas.webp";
@@ -1825,11 +1826,12 @@ export const featuredProjects: Project[] = [
     ],
     galleryTitle: "O Alvor, tela a tela",
     gallery: [
-      { id: 1, title: "Widgets", description: "Estilo em bege com relevo", imageSrc: alBege },
-      { id: 2, title: "Entrada", description: "Senha ou rosto simulado", imageSrc: alLogin },
-      { id: 3, title: "Início", description: "Saldo, voz e atalhos", imageSrc: alHome },
-      { id: 4, title: "Pix", description: "Para quem é o Pix?", imageSrc: alPix },
-      { id: 5, title: "Caixinhas", description: "Guardar dinheiro", imageSrc: alCaixinhas },
+      { id: 1, title: "Na voz", description: "Siri com o celular bloqueado", imageSrc: alSiri },
+      { id: 2, title: "Widgets", description: "Estilo em bege com relevo", imageSrc: alBege },
+      { id: 3, title: "Entrada", description: "Senha ou rosto simulado", imageSrc: alLogin },
+      { id: 4, title: "Início", description: "Saldo, voz e atalhos", imageSrc: alHome },
+      { id: 5, title: "Pix", description: "Para quem é o Pix?", imageSrc: alPix },
+      { id: 6, title: "Caixinhas", description: "Guardar dinheiro", imageSrc: alCaixinhas },
     ],
     galleryVariant: "poster",
     endCta: { url: "/prototipos/alvor/", label: "Ver o site do Alvor", title: "Agora conheça o Alvor.", accent: "#F15A3A", accentText: "#1A0C12" },
