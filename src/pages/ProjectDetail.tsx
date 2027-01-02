@@ -14,7 +14,8 @@ import MeuImpostoIdentidade from "../components/MeuImpostoIdentidade";
 import SereneIdentidade from "../components/SereneIdentidade";
 import EzcallIdentidade from "../components/EzcallIdentidade";
 import AntifraudeIdentidade from "../components/AntifraudeIdentidade";
-import { AlvorEstudo, AlvorMercado, AlvorIdentidade, AlvorFontes } from "../components/AlvorEstudo";
+import { AlvorEstudo, AlvorMercado, AlvorFontes } from "../components/AlvorEstudo";
+import { AlvorIdentidade, AlvorReferencias, AlvorImagens } from "../components/AlvorDesign";
 import DeployFlow from "../components/DeployFlow";
 import SereneReferencias from "../components/SereneReferencias";
 import SereneImagens from "../components/SereneImagens";
@@ -145,6 +146,8 @@ export default function ProjectDetail() {
               {s.board === "alvor-estudo" && <AlvorEstudo />}
               {s.board === "alvor-mercado" && <AlvorMercado />}
               {s.board === "alvor-identidade" && <AlvorIdentidade />}
+              {s.board === "alvor-referencias" && <AlvorReferencias />}
+              {s.board === "alvor-imagens" && <AlvorImagens />}
               {s.board === "alvor-fontes" && <AlvorFontes />}
               {s.board === "deploy" && <DeployFlow id={project.id} />}
             </Fragment>

@@ -9,6 +9,9 @@ import squadM from "../assets/df-squad-up-m.webp";
 import enviaD from "../assets/df-envia-d.webp";
 import enviaM from "../assets/df-envia-m.webp";
 
+import alvorD from "../assets/df-alvor-d.webp";
+import alvorM from "../assets/df-alvor-m.webp";
+
 const REPO = "https://github.com/jessyln29-netizen/portfolio";
 
 type Tema = { bg: string; ink: string; soft: string; accent: string; accentInk: string; card: string; line: string };
@@ -33,6 +36,22 @@ type Info = {
 };
 
 const dados: Record<string, Info> = {
+  alvor: {
+    pasta: "alvor",
+    desk: alvorD,
+    mob: alvorM,
+    tema: { bg: "#120B0D", ink: "#FFF1EA", soft: "#C3A9A4", accent: "#F15A3A", accentInk: "#1A0C12", card: "#221519", line: "#3A272C" },
+    ia: "O Claude escreveu o site, o protótipo e a simulação em HTML, CSS e JavaScript. Imagens do Gemini.",
+    commit: "c4cbf113bde9d2b205eba27c85c6cad705254cf0",
+    msg: "Alvor: nova capa, app integrado e apresentação do estudo em 10 slides",
+    data: "02/01/2027",
+    stats: [
+      ["1 pessoa", "da ideia ao site no ar"],
+      ["3 páginas", "site, protótipo e simulação"],
+      ["10 slides", "o estudo resumido"],
+      ["02/01/2027", "no ar desde"],
+    ],
+  },
   serene: {
     pasta: "serene",
     desk: sereneD,

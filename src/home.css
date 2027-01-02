@@ -721,3 +721,26 @@ header.site-nav{ position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
 .alv-deck-nav{ display:flex; align-items:center; gap:14px; margin-top:14px; flex-wrap:wrap; }
 .alv-deck-nav button{ width:44px; height:44px; border-radius:50%; border:1px solid currentColor; background:transparent; color:inherit; font-size:22px; cursor:pointer; }
 .alv-deck-nav a{ margin-left:auto; font-weight:600; text-decoration:underline; color:inherit; }
+.alv-id .se-marca{ background:#120B0D; color:#FFF1EA; }
+.alv-id .se-marca .alv-marca{ padding:0; margin:auto; background:none; flex-wrap:wrap; }
+.alv-id .se-marca .alv-orb{ width:150px; }
+.alv-id .se-marca strong{ font-size:2.4rem; }
+.alv-id .se-imagem{ min-height:340px; }
+.alv-id .se-imagem img{ object-position:center 35%; }
+.alv-id .se-tipo, .alv-id .se-titulo, .alv-id .se-corpo{ font-family:'Inter Tight',sans-serif; }
+.alv-id .se-aa{ color:#6D261F; }
+.alv-id .se-comp{ background:#6D261F; }
+.alv-id .se-pergunta{ color:#FFF1EA; }
+.alv-id .se-chips button[aria-pressed="true"]{ background:#F15A3A; color:#1A0C12; }
+.alv-fala{ margin-top:auto; display:flex; flex-direction:column; gap:10px; background:#120B0D; border-radius:16px; padding:18px; min-height:150px; }
+.alv-fala p{ font-weight:300; color:#FFB08A; }
+.alv-fala b{ color:#FFF1EA; font-size:1.15rem; line-height:1.35; }
+.alv-id .se-ui{ background:#FFF1EA; }
+.alv-id .se-btn-pri{ background:#F15A3A; color:#1A0C12; }
+.alv-id .se-btn-sec{ border-color:#6D261F; color:#6D261F; }
+.alv-id .se-ritmo i{ background:#6D261F; }
+.alv-id .mi-evo img{ aspect-ratio:4/3; }
+.alv-id .mi-evo h3 ~ h3{ margin-top:34px; }
+.alv-ger .se-grupo img{ aspect-ratio:3/4; object-position:top; }
+.alv-id ul.alv-cards, .se-refs ul.alv-cards{ list-style:none; padding-left:0; }
+.alv-id ul.alv-cards b, .se-refs ul.alv-cards b{ font-size:1.05rem; line-height:1.35; display:block; margin-bottom:4px; }
