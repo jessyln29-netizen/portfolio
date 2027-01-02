@@ -7,7 +7,7 @@
 <meta name="description" content="Alvor é um banco conceito com inteligência artificial: dentro do app, nos widgets, pela Siri e no carro. Projeto de estudo de Jess Nascimento.">
 <meta property="og:title" content="Alvor · Seu banco atende pelo nome">
 <meta property="og:description" content="Um banco conceito que você usa sem abrir o app.">
-<link rel="icon" href="img/sol.webp">
+<link rel="icon" href="img/orb.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700&display=swap">
 <style>
@@ -76,11 +76,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
  .pair{gap:12px}.pair .phone{border-radius:26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.try a{transition:none}}
+.logo canvas.mini{width:34px;height:34px;aspect-ratio:1}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
- <a class="logo" href="#top"><img src="img/sol.webp" alt="">alvor</a>
+ <a class="logo" href="#top"><canvas class="mini" aria-hidden="true"></canvas>alvor</a>
  <a class="l" href="#app">No app</a><a class="l" href="#tela">Na tela</a><a class="l" href="#voz">Na voz</a><a class="l" href="#carro">No carro</a><a class="l" href="#seguranca">Segurança</a>
  <a class="btn" href="#testar">Testar</a>
 </div></nav>
@@ -178,6 +179,12 @@ function draw(ms){const t=still?0:ms/1000;x.clearRect(0,0,S,S);
   const w=1+.09*Math.sin(3*q+t*1.4)+.07*Math.sin(4*X+t),k=S*.38*w,d=(Z+1)/2;
   x.globalAlpha=.2+.8*d;x.fillStyle=q<0?'#FFB08A':'#F15A3A';x.beginPath();x.arc(S/2+X*k,S/2+q*k,S*(.0022+.0028*d),0,7);x.fill()}
  if(!still)requestAnimationFrame(draw)}
+const m=document.querySelector('.logo canvas.mini'),y=m.getContext('2d'),D=m.width=m.height=34*Math.min(devicePixelRatio,2);
+function icon(ms){const t=still?0:ms/1000;y.clearRect(0,0,D,D);
+ for(let i=0;i<N;i+=3){const[p,q,r]=P[i],a=t*.25,X=p*Math.cos(a)+r*Math.sin(a),Z=r*Math.cos(a)-p*Math.sin(a),k=D*.42*(1+.09*Math.sin(3*q+t*1.4)+.07*Math.sin(4*X+t)),d=(Z+1)/2;
+  y.globalAlpha=.2+.8*d;y.fillStyle=q<0?'#FFB08A':'#F15A3A';y.fillRect(D/2+X*k,D/2+q*k,D*.02+D*.02*d,D*.02+D*.02*d)}
+ if(!still)requestAnimationFrame(icon)}
+icon(0);
 addEventListener('resize',()=>{size();if(still)draw(0)});size();draw(0)})();
 </script>
 </body>

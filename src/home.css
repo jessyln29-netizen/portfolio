@@ -700,8 +700,7 @@ header.site-nav{ position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
 .alv-cards li{ border:1px solid var(--line); border-radius:18px; padding:20px; }
 .alv-cards b{ display:block; font-size:1.7rem; color:#F15A3A; letter-spacing:-.02em; }
 .alv-cards span{ color:var(--ink-soft); font-size:.95rem; }
-.alv-marca{ display:grid; grid-template-columns: 1fr auto 1fr; align-items:center; justify-items:center; gap:20px; background:#120B0D; border-radius:24px; padding:32px 20px; }
-.alv-marca img{ width:min(100%,180px); height:auto; }
+.alv-marca{ display:flex; align-items:center; justify-content:center; gap:20px; background:#120B0D; border-radius:24px; padding:32px 20px; }
 .alv-marca strong{ color:#FFF1EA; font-size:clamp(2rem,6vw,4rem); letter-spacing:.06em; }
 .alv-cores{ display:grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap:10px; }
 .alv-cores li{ border-radius:16px; min-height:110px; padding:14px; display:flex; flex-direction:column; justify-content:flex-end; border:1px solid var(--line); }
@@ -716,3 +715,5 @@ header.site-nav{ position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
   .alv-tabela td{ display:block; border:0; padding:3px 0; }
   .alv-tabela td:not(:first-child)::before{ content: attr(data-label) ": "; font-weight:600; color:var(--ink); }
 }
+
+.alv-marca .alv-orb { width: min(200px, 42vw); height: auto; aspect-ratio: 1; flex: none; }

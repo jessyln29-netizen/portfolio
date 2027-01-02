@@ -1,6 +1,5 @@
+import AlvorOrb from "./AlvorOrb";
 import Reveal from "./Reveal";
-import sol from "../assets/al-sol.webp";
-import orb from "../assets/al-orb.webp";
 
 const estudo = {"h": ["Conceito", "Como funciona", "No banco"], "r": [["Interface conversacional", "A pessoa pede em linguagem natural", "“Quanto gastei com mercado este mês?”"], ["Interface generativa", "A IA monta cartões e gráficos sob demanda", "Um gráfico de gastos aparece na conversa"], ["Interface com agente", "A IA executa passos e mostra o que fez", "Prepara o Pix e espera a aprovação"], ["Zero UI", "Interação sem tela, por voz ou contexto", "Consultar o saldo só falando"]]};
 const mercado = {"h": ["Quem", "O que já faz", "O que o Alvor propõe"], "r": [["FAB First (Emirados)", "App com transferências, pagamentos e análises por conversa", "Sair do formato de chat"], ["Nubank para IAs", "Assistentes externos consultam a conta e preparam Pix de compras, com aprovação no app", "Experiência própria, com a cara do banco"], ["Banco do Brasil", "Conversa por voz ou texto; em testes por mensageria, 69% mais Pix concluídos", "Interface que se monta, sem menus por trás"], ["Bradesco BIA", "Pix por texto, voz e QR code no app e no WhatsApp", "A conversa como o app inteiro"]]};
@@ -44,10 +43,10 @@ export function AlvorIdentidade() {
   return (
     <Reveal className="alv-board">
       <div className="alv-marca">
-        <img src={sol} alt="Símbolo: sol nascendo, feito de pontos" loading="lazy" />
+        <AlvorOrb label="Ícone do Alvor: a esfera de pontos animada da IA" />
         <strong data-no-tr>alvor</strong>
-        <img src={orb} alt="Esfera de pontos do assistente" loading="lazy" />
       </div>
+      <p>O ícone é a própria IA: a esfera de pontos em movimento.</p>
       <h3>Paleta</h3>
       <ul className="alv-cores">
         {cores.map(([n, hex, ink]) => <li key={hex} style={{ background: hex, color: ink }}><b>{n}</b><span>{hex}</span></li>)}
