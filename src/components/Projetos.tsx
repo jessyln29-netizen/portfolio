@@ -144,7 +144,7 @@ export function CaseDestaque() {
               <b>Seu banco</b> atende pelo nome
             </motion.p>
             <motion.p className="mx2-text" {...up(0.18)}>
-              Um banco conceito com inteligência artificial que você usa sem precisar abrir o app: nos widgets, pela Siri e no carro.
+              Um banco conceito que sai do aplicativo: você chama pela voz, sem abrir o app nem pegar o celular.
             </motion.p>
             <motion.ul className="mx2-chips" aria-label="Onde o Alvor aparece" {...up(0.24)}>
               {["No app", "Na tela", "Na voz", "No carro"].map((t) => <li key={t}>{t}</li>)}

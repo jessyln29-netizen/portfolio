@@ -1,7 +1,7 @@
 /* Dicionário português → inglês do portfólio. Gerado a partir dos textos do site. */
 export const en: Record<string, string> = {
  "Um banco que atende pelo nome": "A bank that answers to its name",
- "O ponto de partida foi uma pergunta: e se a pessoa não precisasse procurar nada no app do banco? Hoje ela trabalha para o app: descobre em qual menu está cada função, traduz a dúvida em saldo, extrato e fatura e junta tudo sozinha para decidir.": "It started with a question: what if people never had to search for anything in their banking app? Today they work for the app: finding which menu holds each function, turning a doubt into balance, statement and bill, and piecing it together to decide.",
+ "O ponto de partida foi uma pergunta: e se a pessoa não precisasse procurar nada no app do banco? Hoje ela trabalha para o app: descobre em qual menu está cada função, traduz a dúvida em saldo, extrato e fatura e junta tudo sozinha para decidir.": "The question guiding the project: what if people never had to search for anything in their banking app? Today they work for the app: finding which menu holds each function, turning a doubt into balance, statement and bill, and piecing it together to decide.",
  "A proposta é inverter: a pessoa diz o que quer resolver, e o app monta a resposta. É uma hipótese de design, que ainda precisa ser validada com usuários.": "The proposal flips it: people say what they want to solve and the app builds the answer. It is a design hypothesis that still needs user validation.",
  "Estudo inicial": "Initial study",
  "Antes da tela, entender se a ideia se sustentava": "Before any screen, checking whether the idea held up",
@@ -118,7 +118,7 @@ export const en: Record<string, string> = {
  "Abrir o site do Alvor": "Open the Alvor website",
  "Início do aplicativo Alvor": "Alvor app home screen",
  "Conversa com o Alvor com o celular bloqueado": "Talking to Alvor with the phone locked",
- "Três telas do Alvor: cartão, início do aplicativo e conversa com o assistente": "Three Alvor screens: card, app home and conversation with the assistant",
+ "Alvor fora do app: Siri com o celular bloqueado, tela do carro e widgets": "Alvor outside the app: Siri on a locked phone, car screen and widgets",
  "Projeto conceito · Banco com IA": "Concept project · AI bank",
  "Um banco que você usa sem precisar abrir o app.": "A bank you use without having to open the app.",
  "Um banco que você usa sem": "A bank you use without",
@@ -1802,5 +1802,19 @@ export const en: Record<string, string> = {
  "Pessoal · produto próprio": "Personal · my own product",
  "Projeto": "Project",
  "A landing e o app não ficaram no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei pelo GitHub Pages: o caminho de um time de produto, feito por uma pessoa só.": "The landing page and the app didn't stay in Figma. I took each design decision to code with AI, versioned it on GitHub and published it with GitHub Pages: a product team's path, done by one person.",
- "O Claude construiu a landing page e o app MVP em HTML, CSS e JavaScript, a partir das minhas decisões de fluxo e interface.": "Claude built the landing page and the MVP app in HTML, CSS and JavaScript, from my flow and interface decisions."
+ "O Claude construiu a landing page e o app MVP em HTML, CSS e JavaScript, a partir das minhas decisões de fluxo e interface.": "Claude built the landing page and the MVP app in HTML, CSS and JavaScript, from my flow and interface decisions.",
+  "kicker: \"Um banco que você chama pela voz, sem abrir o app nem pegar o celular.\"": "A bank you call by voice, without opening the app or picking up the phone.",
+  "O banco fora do aplicativo: você chama pela voz, com o celular bloqueado ou no carro.": "The bank outside the app: you call it by voice, with the phone locked or in the car.",
+  "O Alvor é um estudo de um banco com inteligência artificial que sai das quatro paredes do aplicativo. A ideia principal: chamar o banco só pela voz, sem abrir o app e sem estar com o celular na mão.\n\nO estudo começou pela conversa dentro do aplicativo. Ao longo do processo, o que era extensão, Siri com o celular bloqueado, carro e widgets, virou o centro do projeto.\n\nO banco e os dados são fictícios. Siri, widgets e carro são simulados, as respostas são roteirizadas e nada foi testado com pessoas.": "Alvor is a study of an AI bank that leaves the four walls of the app. The main idea: calling your bank by voice alone, without opening the app and without holding the phone.\n\nThe study began with conversation inside the app. Along the way, what was an extension (Siri on a locked phone, the car and widgets) became the center of the project.\n\nThe bank and data are fictional. Siri, widgets and car are simulated, answers are scripted and nothing has been tested with people.",
+  "O banco fora do aplicativo": "The bank outside the app",
+  "A pergunta que guia o projeto: e se a pessoa não precisasse nem abrir o app do banco? Dirigindo ou com as mãos ocupadas, ela chama, pede em voz alta e ouve a resposta.": "The question guiding the project: what if you didn't even need to open the bank app? Driving or with your hands full, you call it, ask out loud and hear the answer.",
+  "É essa a ideia principal do Alvor. A conversa e as telas do aplicativo continuam, como apoio para quando a pessoa quer ver e tocar.": "That is Alvor's main idea. In-app conversation and screens remain, as support for when you want to see and touch.",
+  "A ideia principal": "The main idea",
+  "Só chamar, sem as mãos no celular": "Just call, no hands on the phone",
+  "Com o iPhone bloqueado ou no carro, a pessoa diz “Ei Siri, abra o Alvor”, pergunta o saldo ou a fatura e ouve em voz alta. No Pix, o Alvor repete valor e nome e pede a palavra-chave. Valor alto ou destinatário novo espera o rosto.": "With the iPhone locked or in the car, you say “Hey Siri, open Alvor”, ask for your balance or card bill and hear it out loud. For Pix, Alvor repeats amount and name and asks for the passphrase. High amounts or new recipients wait for your face.",
+  "Por voz: saldo, fatura, mês mais folgado no cartão e caixinhas.": "By voice: balance, card bill, lightest month on the card and savings boxes.",
+  "No carro, o que pede o rosto fica pendente até parar.": "In the car, anything that needs your face waits until you stop.",
+  "Widgets deixam o essencial à mão, para quando o celular está por perto.": "Widgets keep the essentials at hand when the phone is nearby.",
+  "Limite da proposta: Siri, widgets e carro são simulados, e um app de terceiro não tem palavra de ativação própria, depende da Siri ou do toque.": "Limit of the proposal: Siri, widgets and car are simulated, and a third-party app has no wake word of its own; it depends on Siri or touch.",
+  "Um banco conceito que sai do aplicativo: você chama pela voz, sem abrir o app nem pegar o celular.": "A concept bank that leaves the app: you call it by voice, without opening the app or picking up the phone.",
 };
