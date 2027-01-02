@@ -135,6 +135,7 @@ import seCelular from "../assets/se-celular.webp";
 
 import alHero from "../assets/al-hero.webp";
 import alSiri from "../assets/al-siri.webp";
+import alMosaico from "../assets/al-mosaico.webp";
 import alHome from "../assets/al-home.webp";
 import alPix from "../assets/al-pix.webp";
 import alCaixinhas from "../assets/al-caixinhas.webp";
@@ -159,7 +160,7 @@ export type CaseSection = {
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
   /** Painel de identidade visual exibido logo abaixo do texto. */
-  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade" | "deploy" | "alvor-estudo" | "alvor-mercado" | "alvor-identidade" | "alvor-fontes";
+  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade" | "deploy" | "alvor-apresentacao" | "alvor-estudo" | "alvor-mercado" | "alvor-identidade" | "alvor-fontes";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -1796,11 +1797,11 @@ export const featuredProjects: Project[] = [
     name: "Alvor",
     tag: "Projeto conceito · Banco com IA",
     cover: alHero,
-    coverAlt: "Alvor fora do app: Siri com o celular bloqueado, tela do carro e widgets",
+    coverAlt: "E se você não precisasse abrir o app do seu banco? Alvor, com telas do aplicativo ao fundo",
     kicker: "Um banco que você chama pela voz, sem abrir o app nem pegar o celular.",
     cardDesc: "O banco fora do aplicativo: você chama pela voz, com o celular bloqueado ou no carro.",
     summary:
-      "O Alvor é um estudo de um banco com inteligência artificial que sai das quatro paredes do aplicativo. A ideia principal: chamar o banco só pela voz, sem abrir o app e sem estar com o celular na mão.\n\nO estudo começou pela conversa dentro do aplicativo. Ao longo do processo, o que era extensão, Siri com o celular bloqueado, carro e widgets, virou o centro do projeto.\n\nO banco e os dados são fictícios. Siri, widgets e carro são simulados, as respostas são roteirizadas e nada foi testado com pessoas.",
+      "O Alvor é um estudo de um banco com inteligência artificial que sai das quatro paredes do aplicativo. A ideia principal: chamar o banco só pela voz, sem abrir o app e sem estar com o celular na mão.\n\nO estudo começou pela conversa dentro do aplicativo. Ao longo do processo, Siri com o celular bloqueado, carro e widgets viraram o destaque, e o app continua fazendo parte do mesmo banco.\n\nO banco e os dados são fictícios. Siri, widgets e carro são simulados, as respostas são roteirizadas e nada foi testado com pessoas.",
     meta: [
       { label: "Meu papel", value: "Ideia e direção · Product Design · UX · Identidade visual" },
       { label: "Tipo", value: "Estudo conceitual · protótipo navegável" },
@@ -1810,10 +1811,11 @@ export const featuredProjects: Project[] = [
       { label: "Observação", value: "Projeto conceito: dados fictícios, respostas roteirizadas, ainda sem teste com pessoas. Sem vínculo com a Apple." },
     ],
     heroImage: alHero,
-    heroImageAlt: "Alvor fora do app: Siri com o celular bloqueado, tela do carro e widgets",
+    heroImageAlt: "E se você não precisasse abrir o app do seu banco? Alvor, com telas do aplicativo ao fundo",
     sections: [
-      {kicker: "Introdução", title: "O banco fora do aplicativo", paragraphs: ["A pergunta que guia o projeto: e se a pessoa não precisasse nem abrir o app do banco? Dirigindo ou com as mãos ocupadas, ela chama, pede em voz alta e ouve a resposta.", "É essa a ideia principal do Alvor. A conversa e as telas do aplicativo continuam, como apoio para quando a pessoa quer ver e tocar."]},
+      {kicker: "Introdução", title: "O banco fora do aplicativo", paragraphs: ["A pergunta que guia o projeto: e se a pessoa não precisasse nem abrir o app do banco? Dirigindo ou com as mãos ocupadas, ela chama, pede em voz alta e ouve a resposta.", "O destaque é usar sem abrir o app, e o estudo também desenha o aplicativo: conversa para pedir, telas para entender e toque para decidir. Um completa o outro."], image: alMosaico, imageAlt: "Mosaico com as telas do app, os widgets e as peças da campanha do Alvor", layout: "imageFull"},
       {kicker: "A ideia principal", title: "Só chamar, sem as mãos no celular", paragraphs: ["Com o iPhone bloqueado ou no carro, a pessoa diz “Ei Siri, abra o Alvor”, pergunta o saldo ou a fatura e ouve em voz alta. No Pix, o Alvor repete valor e nome e pede a palavra-chave. Valor alto ou destinatário novo espera o rosto."], bullets: ["Por voz: saldo, fatura, mês mais folgado no cartão e caixinhas.", "No carro, o que pede o rosto fica pendente até parar.", "Widgets deixam o essencial à mão, para quando o celular está por perto.", "Limite da proposta: Siri, widgets e carro são simulados, e um app de terceiro não tem palavra de ativação própria, depende da Siri ou do toque."], image: alCarro, imageAlt: "Central do carro com a tela de voz do Alvor", layout: "imageFull"},
+      {kicker: "Apresentação do estudo", title: "O estudo em 10 slides", paragraphs: ["A versão resumida da apresentação: do problema aos próximos passos, passando pelo app e pelo uso fora dele."], board: "alvor-apresentacao"},
       {kicker: "Estudo inicial", title: "Antes da tela, entender se a ideia se sustentava", paragraphs: ["O primeiro estudo mostrou que a ideia é viável e que o mercado já caminha nessa direção. Banco com chat já não é novidade. O espaço para se diferenciar está no equilíbrio entre conversa e interface visual."], bullets: ["O nome técnico para a ideia é interface generativa: a IA monta o componente visual na hora.", "O desenho mais promissor é híbrido: a conversa é a porta de entrada e o toque continua valendo.", "Dinheiro exige confirmação clara, autenticação e registro: a IA prepara, a pessoa aprova."], board: "alvor-estudo"},
       {kicker: "Cenário", title: "Tem gente perto, e o espaço está no formato", paragraphs: ["Comparei quem já opera por conversa. Nas fontes consultadas não apareceu um banco com o formato proposto aqui, o que não prova que ninguém esteja construindo."], board: "alvor-mercado"},
       {kicker: "Pesquisa de UX", title: "Menos interface no centro, não interface nenhuma", paragraphs: ["Estudei artigos da Nielsen Norman Group e de autores de produto e tecnologia. Há uma direção, não um consenso, e ainda falta evidência de uso em larga escala num banco."], bullets: ["A pessoa passa a dizer o resultado que quer, e o futuro tende a ser híbrido: só chat exige saber escrever bem o pedido.", "Telas montadas na hora podem prejudicar o uso se mudarem demais.", "Permissão, recibo, reversão e atendimento humano fazem parte da interface.", "Pagamentos pedem confirmação explícita, mesmo numa experiência sem telas."]},

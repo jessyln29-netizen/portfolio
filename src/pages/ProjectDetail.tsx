@@ -1,3 +1,4 @@
+import AlvorDeck from "../components/AlvorDeck";
 import { Fragment } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { CaseHeaderA } from "../components/CaseHeader";
@@ -140,6 +141,7 @@ export default function ProjectDetail() {
               {s.board === "serene-imagens" && <SereneImagens />}
               {s.board === "ezcall-identidade" && <EzcallIdentidade />}
               {s.board === "antifraude-identidade" && <AntifraudeIdentidade />}
+              {s.board === "alvor-apresentacao" && <AlvorDeck />}
               {s.board === "alvor-estudo" && <AlvorEstudo />}
               {s.board === "alvor-mercado" && <AlvorMercado />}
               {s.board === "alvor-identidade" && <AlvorIdentidade />}
