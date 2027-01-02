@@ -294,7 +294,7 @@ const allPersonalProjects: Project[] = [
         kicker: "Do design ao deploy",
         title: "Do protótipo ao ar, sem passar por outra pessoa",
         paragraphs: [
-          "Este projeto não ficou no Figma nem num arquivo parado. Eu levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel. O mesmo caminho de um time de produto, feito por uma pessoa só.",
+          "Este projeto não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel: o caminho de um time de produto, feito por uma pessoa só.",
         ],
         board: "deploy",
       },
@@ -441,7 +441,7 @@ const allPersonalProjects: Project[] = [
         kicker: "Do design ao deploy",
         title: "Do protótipo ao ar, sem passar por outra pessoa",
         paragraphs: [
-          "Este projeto não ficou no Figma nem num arquivo parado. Eu levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel. O mesmo caminho de um time de produto, feito por uma pessoa só.",
+          "Este projeto não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel: o caminho de um time de produto, feito por uma pessoa só.",
         ],
         board: "deploy",
       },
@@ -554,7 +554,7 @@ const allPersonalProjects: Project[] = [
         kicker: "Do design ao deploy",
         title: "Do protótipo ao ar, sem passar por outra pessoa",
         paragraphs: [
-          "Este projeto não ficou no Figma nem num arquivo parado. Eu levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel. O mesmo caminho de um time de produto, feito por uma pessoa só.",
+          "Este projeto não ficou no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei na Vercel: o caminho de um time de produto, feito por uma pessoa só.",
         ],
         board: "deploy",
       },
