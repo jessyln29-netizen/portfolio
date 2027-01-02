@@ -699,7 +699,7 @@ const allPersonalProjects: Project[] = [
     meta: [
       { label: "Meu papel", value: "Product Design · UX/UI · Prototyping · AI-Assisted Development" },
       { label: "Tipo", value: "App mobile + landing · Money transfer" },
-      { label: "Empresa", value: "Envia+, do grupo EzPag" },
+      { label: "Projeto", value: "Pessoal · produto próprio" },
       { label: "Ano", value: "2026" },
     ],
     designSystem: "envia",
@@ -748,6 +748,14 @@ const allPersonalProjects: Project[] = [
         paragraphs: [
           "O principal desafio foi desenvolver uma experiência digital capaz de transmitir segurança sem parecer complexa ou distante. A solução precisava simplificar cada etapa da transferência, apresentar informações e valores com transparência e criar uma comunicação próxima e acolhedora. Além da eficiência, era fundamental construir uma identidade que valorizasse o público brasileiro e fortalecesse a confiança necessária para movimentar dinheiro entre países.",
         ],
+      },
+      {
+        kicker: "Do design ao deploy",
+        title: "Do protótipo ao ar, sem passar por outra pessoa",
+        paragraphs: [
+          "A landing e o app não ficaram no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei pelo GitHub Pages: o caminho de um time de produto, feito por uma pessoa só.",
+        ],
+        board: "deploy",
       },
     ],
   },

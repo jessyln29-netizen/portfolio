@@ -6,6 +6,8 @@ import impostoD from "../assets/df-meu-imposto-d.webp";
 import impostoM from "../assets/df-meu-imposto-m.webp";
 import squadD from "../assets/df-squad-up-d.webp";
 import squadM from "../assets/df-squad-up-m.webp";
+import enviaD from "../assets/df-envia-d.webp";
+import enviaM from "../assets/df-envia-m.webp";
 
 const REPO = "https://github.com/jessyln29-netizen/portfolio";
 
@@ -19,6 +21,8 @@ type Info = {
   url?: string;
   endereco?: string;
   repo?: string;
+  repoUrl?: string;
+  codePath?: string;
   host?: string;
   tema: Tema;
   ia: string;
@@ -75,6 +79,28 @@ const dados: Record<string, Info> = {
       ["4 páginas", "home, recrutamento, ID de soldado e arsenal"],
       ["6 versões", "publicadas em um único dia"],
       ["21/12/2026", "no ar desde"],
+    ],
+  },
+  envia: {
+    pasta: "envia-plus",
+    desk: enviaD,
+    mob: enviaM,
+    url: "https://jessyln29-netizen.github.io/envia-plus/",
+    endereco: "jessyln29-netizen.github.io/envia-plus",
+    repo: "jessyln29-netizen / envia-plus",
+    repoUrl: "https://github.com/jessyln29-netizen/envia-plus",
+    codePath: "",
+    host: "GitHub Pages",
+    tema: { bg: "#F6F2FF", ink: "#1E1240", soft: "#5A4F7A", accent: "#5B21D6", accentInk: "#FFFFFF", card: "#FFFFFF", line: "#E3DAFB" },
+    ia: "O Claude construiu a landing page e o app MVP em HTML, CSS e JavaScript, a partir das minhas decisões de fluxo e interface.",
+    commit: "8563988a77e5ee8be38f25bfae796936a692fd45",
+    msg: "Envia+ landing page",
+    data: "27/07/2026",
+    stats: [
+      ["1 pessoa", "da landing page ao app"],
+      ["2 entregas", "landing page e app MVP"],
+      ["7 versões", "publicadas em um único dia"],
+      ["27/07/2026", "no ar desde"],
     ],
   },
 };
@@ -179,10 +205,17 @@ export default function DeployFlow({ id }: { id: string }) {
           {senha ? "Abrir o protótipo · requer senha ↗" : info.empresa ? "Ver o site no ar ↗" : "Ver o site no ar ↗"}
         </a>
         {!info.empresa && (
-          <a className="dfx-btn ghost" href={`${REPO}/tree/main/public/prototipos/${info.pasta}`} target="_blank" rel="noopener noreferrer">Ver o código no GitHub ↗</a>
+          <a
+            className="dfx-btn ghost"
+            href={info.codePath === "" ? info.repoUrl : `${info.repoUrl ?? REPO}/tree/main/${info.codePath ?? `public/prototipos/${info.pasta}`}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver o código no GitHub ↗
+          </a>
         )}
         {!info.empresa && (
-          <a className="dfx-btn ghost" href={`${REPO}/commit/${info.commit}`} target="_blank" rel="noopener noreferrer">Ver o commit ↗</a>
+          <a className="dfx-btn ghost" href={`${info.repoUrl ?? REPO}/commit/${info.commit}`} target="_blank" rel="noopener noreferrer">Ver o commit ↗</a>
         )}
       </div>
     </div>

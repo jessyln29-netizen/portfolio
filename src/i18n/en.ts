@@ -1628,5 +1628,9 @@ export const en: Record<string, string> = {
  "da landing page ao app": "from landing page to app",
  "2 entregas": "2 deliverables",
  "landing page e app MVP": "landing page and MVP app",
- "7 versões": "7 versions"
+ "7 versões": "7 versions",
+ "Pessoal · produto próprio": "Personal · my own product",
+ "Projeto": "Project",
+ "A landing e o app não ficaram no Figma. Levei cada decisão de design até o código com IA, versionei no GitHub e publiquei pelo GitHub Pages: o caminho de um time de produto, feito por uma pessoa só.": "The landing page and the app didn't stay in Figma. I took each design decision to code with AI, versioned it on GitHub and published it with GitHub Pages: a product team's path, done by one person.",
+ "O Claude construiu a landing page e o app MVP em HTML, CSS e JavaScript, a partir das minhas decisões de fluxo e interface.": "Claude built the landing page and the MVP app in HTML, CSS and JavaScript, from my flow and interface decisions."
 };
