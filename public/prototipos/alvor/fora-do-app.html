@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alvor fora do app</title>
+<meta name="claude:search" content="Simulação do banco conceito Alvor usado sem abrir o app: assistente de voz no iPhone bloqueado, widgets na tela de início e tela do carro. Palavra-chave, limites e confirmação facial, com dados fictícios.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#120B0D;--panel:#221519;--a:#F15A3A;--b:#FFB08A;--deep:#6D261F;--on:#1A0C12;--ink:#FFF1EA;--mute:#C3A9A4;--ok:#7BE3B4;--line:#ffffff1f}
+:root[data-p="noite"]{--night:#030817;--panel:#0F172A;--a:#EDEFF5;--b:#7C93C8;--deep:#1E293B;--on:#030817;--ink:#F8FAFC;--mute:#94A3B8}
+*{box-sizing:border-box}
+html,body{margin:0;background:#080607;color:var(--ink);font:14px/1.45 'Inter Tight','Helvetica Neue',Arial,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.02em}h2{font-size:14px;margin:0 0 8px;font-weight:600}
+.mute{color:var(--mute);font-size:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:24px;background:#ffffff0d;border:1px solid var(--line)}
+.seg button{border-radius:20px;padding:7px 16px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--a);color:var(--on);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.stage.car{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{height:720px;border-radius:46px;border:1px solid var(--line);background:linear-gradient(180deg,var(--deep),var(--night) 55%);display:flex;flex-direction:column;overflow:hidden;width:100%;max-width:380px;margin:0 auto;box-shadow:0 0 80px color-mix(in srgb,var(--a) 20%,transparent)}
+.clock{text-align:center;padding:22px 0 6px}.clock b{display:block;font-weight:300;font-size:58px;line-height:1.05}
+.convo{flex:1;min-height:0;overflow-y:auto;padding:10px 18px;display:flex;flex-direction:column;gap:10px}
+.me{align-self:flex-end;background:#ffffff14;border-radius:16px 16px 4px 16px;padding:8px 13px;max-width:85%}
+.al{font-size:17px;line-height:1.35}
+.card{background:#ffffff0f;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;flex:none}
+.card .big{font-size:30px;font-weight:300;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}.row span:first-child{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:#ffffff12;border-radius:18px;padding:8px 13px;font-size:13px}
+.btn.solid{background:var(--a);color:var(--on);font-weight:600;border-color:transparent}
+.bar{height:4px;border-radius:4px;background:#ffffff1a;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}
+.siri{display:flex;flex-direction:column;align-items:center;padding:6px 14px 18px;gap:6px}
+canvas{width:84px;height:84px}
+.in{display:flex;gap:6px;width:100%}
+.in input{flex:1;min-width:0;background:#ffffff0f;border:1px solid var(--line);border-radius:20px;padding:9px 14px}
+.side{display:flex;flex-direction:column;gap:18px}
+.box{border:1px solid var(--line);border-radius:18px;padding:14px;background:#ffffff08}
+label.sw{display:flex;gap:10px;align-items:center;padding:4px 0}
+input[type=checkbox]{accent-color:var(--a);width:17px;height:17px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.carwrap{display:flex;flex-direction:column;gap:18px;max-width:840px;width:100%;margin:0 auto}
+.bezel{padding:12px;border-radius:30px;background:linear-gradient(180deg,#2b2d31,#0d0e10);box-shadow:inset 0 1px 0 #ffffff30,0 30px 60px -20px #000}
+.car-screen{container-type:inline-size;border-radius:20px;overflow:hidden;background:#000;color:#fff}
+.cp{display:grid;grid-template-columns:10.5cqw minmax(0,1fr);aspect-ratio:5/3;font-size:1.9cqw}
+.rail{background:#2a3130cc;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;padding:1.6cqw 0}
+.rail b{font-size:2.5cqw;line-height:1}
+.sig{display:flex;align-items:flex-end;gap:.3cqw;font-size:1.8cqw;font-weight:600}.sig i{width:.6cqw;background:#fff;border-radius:1px}
+.batt{width:4.2cqw;height:2cqw;border:.25cqw solid #fff9;border-radius:.6cqw;padding:.2cqw}.batt i{display:block;width:45%;height:100%;background:#fff;border-radius:.2cqw}
+.rail .ico{width:6.6cqw;height:6.6cqw;border-radius:1.6cqw}
+.homebtn{margin-top:auto;width:4cqw;height:4cqw;border:.4cqw solid #fff;border-radius:1.1cqw}
+.ico{display:grid;place-items:center;border-radius:3cqw;width:13cqw;height:13cqw;flex:none;color:#fff}
+.ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grid{background:radial-gradient(70% 80% at 85% 10%,#1d6a78,transparent 60%),radial-gradient(60% 70% at 10% 100%,#14452f,transparent 60%),#07110f;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;justify-items:center;row-gap:4cqw;padding:2cqw;position:relative}
+.app{display:flex;flex-direction:column;align-items:center;gap:1cqw;padding:0}
+.app span:not(.ico){font-size:2.1cqw;background:#ffffff1c;border-radius:1cqw;padding:.2cqw 1.2cqw}
+.pages{position:absolute;bottom:2cqw;display:flex;gap:1.8cqw}.pages i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#ffffff55}.pages i:first-child{background:#fff}
+.voz{background:radial-gradient(60% 70% at 50% 40%,var(--deep),#000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;text-align:center;padding:2cqw;position:relative}
+.voz .top{position:absolute;top:2cqw;left:2.5cqw;font-weight:600;font-size:2.4cqw}
+.voz canvas{width:24cqw;height:24cqw}
+.voz h3{margin:0;font-size:3.8cqw;font-weight:600}.voz p{margin:0;color:var(--mute);font-size:2.3cqw}
+.voz .btns{justify-content:center;gap:2cqw}
+.voz .btn{min-height:44px;min-width:18cqw;border-radius:99px;font-size:max(13px,2.3cqw);background:#ffffff1f;border:0}
+.voz .btn.solid{background:var(--a);color:var(--on)}
+.voz .bar{width:34cqw}
+.log{max-height:260px}
+/* vidro líquido */
+.cp{position:relative;background:radial-gradient(45% 55% at 12% 85%,color-mix(in srgb,var(--a) 75%,transparent),transparent),radial-gradient(40% 55% at 92% 12%,color-mix(in srgb,var(--b) 60%,transparent),transparent),radial-gradient(45% 50% at 75% 95%,#3b6fb055,transparent),linear-gradient(140deg,var(--deep),var(--night))}
+.car-screen .grid,.car-screen .voz{background:none}
+.car-screen .rail,.car-screen .voz .painel,.car-screen .voz .btn,.car-screen .app span:not(.ico){background:linear-gradient(160deg,#ffffff30,#ffffff0a 42%,#ffffff05 62%,#ffffff1f);border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px #ffffff73,inset 0 -1px 1px #ffffff30,inset 0 0 18px #ffffff10,0 14px 30px -18px #000}
+.car-screen .rail{margin:1cqw;border-radius:3cqw;padding:1.4cqw 0}
+.car-screen .voz{padding:1.2cqw}
+.car-screen .voz .painel{width:100%;height:100%;border-radius:3cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw}
+.car-screen .voz .btn.solid{background:linear-gradient(165deg,#ffffff80,#ffffff00 45%,#ffffff00 70%,#ffffff45),color-mix(in srgb,var(--a) 80%,transparent);color:var(--on)}
+.car-screen .ico{box-shadow:inset 0 1px 1px #ffffffa6,inset 0 -2px 5px #ffffff40,inset 0 0 0 1px #ffffff30,0 8px 18px -10px #000}
+.car-screen .ico{background-image:linear-gradient(160deg,#ffffff59,#ffffff00 48%,#ffffff26)}
+/* ícones com volume */
+.car-screen .ico{border-radius:23%;overflow:hidden;background:linear-gradient(180deg,#ffffff40,#ffffff00 50%),linear-gradient(180deg,var(--c1),var(--c2))}
+.car-screen .ico svg{width:100%;height:100%;filter:drop-shadow(0 1px 1px #0003)}
+.car-screen .ico{color:#fff}
+.carro{width:5cqw;height:3.4cqw;fill:#fff;flex:none}
+/* widgets */
+canvas.worb{width:66px;height:66px;flex:none;--o1:var(--a);--o2:var(--b)}
+.home{padding:28px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;overflow-y:auto;flex:1}
+.w{border-radius:24px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:linear-gradient(165deg,#ffffff1c,#ffffff08);min-width:0}
+.w.wide{grid-column:span 2;min-height:120px}
+.w b{font-size:24px;font-weight:300;font-variant-numeric:tabular-nums}
+.w small{font-size:11px;opacity:.75}
+.bars{display:flex;gap:8px;align-items:flex-end;height:56px}.bars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:10px;gap:3px}.bars i{display:block;border-radius:4px;background:currentColor;opacity:.3}.bars span.low i{opacity:1;background:var(--acc)}
+.dotsring{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.dotsring i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.18}.dotsring i.f{opacity:1}
+.mic{width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.home{--acc:var(--a);--accink:var(--on)}
+.home.bege{background:#e7dfd1;color:#3a3228;--acc:#b4532f;--accink:#fff7ee}
+.home.bege .w{background:#e7dfd1;border-color:#fff8;box-shadow:6px 6px 14px #b9ad9999,-6px -6px 14px #fffaf0}
+.home.bege .mic{box-shadow:inset 0 2px 3px #ffffff66,3px 4px 8px #b9ad99}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Alvor fora do app</h1><div class="mute">Simulação de conceito, dados fictícios. Nenhum dinheiro é movido.</div></div>
+ <div class="seg" id="tabs"></div>
+ <div class="seg" id="pals"></div>
+</header>
+<div class="stage" id="stage"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function el(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x.startsWith('on'))e.addEventListener(x.slice(2),a[x]);else if(x==='checked')e.checked=a[x];else e.setAttribute(x,a[x])}for(const c of k.flat(Infinity))if(c!=null&&c!==false)e.append(c);return e}
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const WORD='girassol',PER=300,DAY=500,HOLD=30;
+const S={view:'siri',bal:4280,used:0,aloud:true,open:false,wait:null,car:'alvor',locked:true,blocked:false,tries:0,log:[],style:'alvor',show:false};
+const KNOWN={'joão':'João','joao':'João','ana':'Ana','mercado':'Mercado'};
+const MONTHS=[['fev',609],['mar',609],['abr',189],['mai',189]];
+const timers=new Set();let tts=null,dict=null,listening=false,heard='';
+(async()=>{try{tts=await window.claude?.use('tts')}catch(e){}
+ try{dict=await window.claude?.use('dictation')}catch(e){}
+ if(!dict)return;
+ dict.onPartial(({text})=>{const i=$('cmd');if(i&&!S.wait)i.value=(heard+' '+text).trim()});
+ dict.onFinal(({text})=>{heard=(heard+' '+text).trim();const i=$('cmd');if(i&&!S.wait)i.value=heard});
+ dict.onState(({state})=>{const was=listening;listening=state==='listening';mark();if(was&&!listening&&heard){const t=heard;heard='';ask(t)}})})();
+function mark(){if(car())return render();const b=$('mic');if(b)b.textContent=listening?'Enviar fala':'Falar'}
+function note(t){const e=$('note');if(e)e.textContent=t}
+function mic(){const i=$('cmd');if(listening){dict.stop();return}
+ if(i.value.trim())return ask(i.value);
+ if(!dict)return note('O microfone não está disponível nesta tela. Escreva ou toque nos exemplos.');
+ try{tts?.stop();speechSynthesis.cancel()}catch(e){}heard='';
+ dict.start().catch(()=>note('Não consegui usar o microfone. Escreva ou toque nos exemplos.'))}
+function local(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){note('Não consegui falar nesta tela. A resposta está escrita acima.')}}
+function voice(t){if(!tts)return local(t);tts.speak(t,{language:'pt-BR'}).catch(()=>local(t))}
+function speak(t){if(!S.aloud&&/R\$/.test(t))return;voice(t)}
+
+/* cada resposta: frase falada, cartão na tela */
+function say(text,card,spoken){S.log.push({text,card});render();speak(spoken||text)}
+const car=()=>S.view==='car';
+const card=(...k)=>el('div',{class:'card'},...k);
+const row=(a,b)=>el('div',{class:'row'},el('span',{},a),el('span',{},b));
+const btn=(t,f,s)=>el('button',{class:'btn'+(s?' solid':''),type:'button',onclick:f},t);
+function answer(title,value,rows,sentence){
+ const hide=car()&&!S.aloud;
+ const text=S.aloud?sentence:hide?'Tem mais gente no carro? Deixei o valor fora da tela e mandei para o seu celular.':`${title}: mostrei na tela.`;
+ say(text,hide?null:()=>card(el('span',{class:'mute'},title),el('div',{class:'big'},value),...(rows||[]).map(r=>row(...r))))}
+
+function ask(raw){
+ const t=raw.trim();if(!t)return;if(car()){S.car='alvor';setTimeout(()=>document.querySelector('.bezel')?.scrollIntoView({block:'nearest'}))}if(listening){heard='';dict.stop()}
+ const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ let n=plain(t);const secret=!!S.wait&&!/cancel|saldo|fatura|caixinha|pix|bloque|parcela/.test(n);
+ S.log.push({me:secret?'••••••••':t});
+ if(secret)return n.includes(WORD)?S.wait.ok():S.wait.wrong();
+ if(S.wait){S.wait.p.done=1;S.wait=null;if(/cancel/.test(n))return say('Cancelei. Nada saiu da conta.')}
+ if(/desfaz/.test(n)){const p=S.last;return p&&p.state==='wait'?p.undo():say('Não há Pix para desfazer.')}
+ n=n.replace(/^\W*(hey|ei|e ai)\W+siri\W*/,'').replace(/^alvor\W+/,'');
+ if(/^(abr|ativ)\w*.*alvor/.test(n)){S.open=true;return say('Alvor aberto. Oi, Luiza, o que você precisa?')}
+ S.open=true;
+ if(S.blocked)return say('O assistente está bloqueado. Abra o app e confirme seu rosto para liberar.');
+ if(/bloque/.test(n)&&/cartao/.test(n))return say('Cartão bloqueado. Para desbloquear, vou pedir seu rosto no app.');
+ const m=n.match(/\d+(?:[.,]\d{1,2})?/);
+ if(/pix|manda|transfer|envia/.test(n)){const who=(t.match(/(?:para|pra|pro)\s+(?:o\s+|a\s+)?([\p{L}]+)/iu)||[])[1];const v=m?+m[0].replace(',','.'):0;
+  if(!v||!who)return say('Diga o valor e para quem. Por exemplo: Pix de 50 para o João.');return pix(v,who)}
+ if(/folga|\bmes\b|parcela/.test(n))return answer('Mês mais folgado no cartão','abril e maio, com R$ 189,00',MONTHS.map(([a,b])=>[a,money(b)]),'Os meses mais folgados no cartão são abril e maio, com R$ 189,00 em parcelas cada. Fevereiro e março têm R$ 609,00 cada.');
+ if(/fatura/.test(n))return answer('Faturas abertas',money(1626.7),[['Cartão físico',money(1240)],['Cartão virtual',money(386.7)],['Vencimento','08/01']],'Sua fatura está em R$ 1.626,70: R$ 1.240,00 no cartão físico e R$ 386,70 no virtual. Vence no dia 8 de janeiro.');
+ if(/caixinha|guardad/.test(n))return answer('Nas caixinhas',money(5200),[['Viagem',money(3100)+' de '+money(5000)],['Reserva',money(2100)+' de '+money(6000)]],'Você tem R$ 5.200,00 nas caixinhas: R$ 3.100,00 em Viagem e R$ 2.100,00 em Reserva.');
+ if(/saldo|quanto (eu )?tenho/.test(n))return answer('Saldo em conta',money(S.bal),null,`Seu saldo hoje é de ${money(S.bal)}.`);
+ say('Não entendi. Posso dizer saldo, fatura, caixinhas, o mês mais folgado ou fazer um Pix.')}
+
+function pix(v,who){
+ const known=KNOWN[who.toLowerCase()],name=known||who[0].toUpperCase()+who.slice(1);
+ if(v>S.bal)return say('Seu saldo não dá para esse valor.',null);
+ const why=!known?`${name} é um destinatário novo`:v>PER?'o valor está acima do seu costume':S.used+v>DAY?'você passaria do limite de voz de hoje':'';
+ const p={v,name};
+ if(why){
+  if(car())return say(`Não vou fazer por voz: ${why}. Guardei o Pix para você confirmar quando estiver parada.`,()=>card(el('b',{},'Pendente no celular'),row('Para',name),row('Valor',money(v)),el('span',{class:'mute'},'Nada saiu da conta.')),`Não vou fazer por voz, porque ${why}. Guardei para você confirmar quando estiver parada.`);
+  return say(`Para esse Pix preciso do seu rosto: ${why}.`,()=>once(p,()=>card(row('Para',name),row('Valor',money(v)),el('div',{class:'btns'},btn('Confirmar com o rosto (simulado)',()=>{p.done=1;send(p,false)},true),btn('Cancelar',()=>{p.done=1;say('Cancelei. Nada saiu da conta.')})))),`Para esse Pix preciso do seu rosto, porque ${why}.`)}
+ const line=`Pix de ${money(v)} para ${name}. Diga a palavra-chave para confirmar.`;
+ const ok=()=>{p.done=1;S.wait=null;S.tries=0;send(p,true)};
+ const wrong=()=>{if(++S.tries>=3){p.done=1;S.wait=null;S.blocked=true;say('Três erros. Bloqueei o assistente e avisei no seu celular.')}else say(`Palavra errada. Restam ${3-S.tries} tentativas.`)};
+ const cancel=()=>{p.done=1;S.wait=null;say('Cancelei. Nada saiu da conta.')};
+ S.wait={p,ok,wrong};
+ S.log.push({text:line,card:()=>once(p,()=>card(row('Para',name),row('Valor',money(v)),el('div',{class:'btns'},
+  btn(`Dizer “${WORD}”`,()=>{S.log.push({me:'••••••••'});ok()},true),
+  btn('Dizer a palavra errada',()=>{S.log.push({me:'••••••••'});wrong()}),
+  btn('Cancelar',cancel))))});
+ render();
+ /* repetir valor e nome em voz alta é parte da proteção */
+ voice(line)}
+const once=(p,f)=>p.done?null:f();
+
+function send(p,byVoice){
+ S.bal-=p.v;if(byVoice)S.used+=p.v;p.left=HOLD;p.state='wait';
+ const stop=()=>{clearInterval(p.t);timers.delete(p.t)};
+ const done=()=>{stop();p.state='sent';render();speak(`Pix de ${money(p.v)} para ${p.name} enviado.`)};
+ p.t=setInterval(()=>{if(--p.left<=0)return done();const e=$('left'+p.id);if(e){e.textContent=p.left+' s';$('fill'+p.id).style.width=p.left/HOLD*100+'%'}},1000);timers.add(p.t);
+ p.undo=()=>{stop();p.state='undone';S.bal+=p.v;if(byVoice)S.used-=p.v;say('Desfeito. O dinheiro não saiu.')};
+ p.now=done;p.id=p.t;S.last=p;
+ say(`Certo. Envio em ${HOLD} segundos, dá tempo de desfazer.`,()=>
+  p.state==='sent'?card(el('b',{style:'color:var(--ok)'},'Pix enviado'),row(p.name,money(p.v)),el('span',{class:'mute'},'Aviso enviado ao celular.'),el('div',{class:'btns'},btn('Não fui eu: bloquear assistente',()=>{S.blocked=true;say('Assistente bloqueado.')}))):
+  p.state==='undone'?card(el('b',{},'Pix desfeito'),row(p.name,money(p.v))):
+  card(el('div',{class:'row'},el('span',{},`Para ${p.name}: ${money(p.v)}`),el('span',{id:'left'+p.id},p.left+' s')),el('div',{class:'bar'},el('i',{id:'fill'+p.id,style:`width:${p.left/HOLD*100}%`})),el('div',{class:'btns'},btn('Desfazer',p.undo,true),btn('Enviar já',p.now))))}
+
+const EXAMPLES=[['Hey Siri, abra o Alvor'],['Qual é o meu saldo?'],['Quanto é minha fatura?'],['Qual mês está mais folgado no cartão?'],['Quanto tem nas caixinhas?'],['Pix de 50 para o João'],['Pix de 900 para o João'],['Pix de 80 para o Marcos'],['Desfazer']];
+const orb=()=>el('canvas',{width:300,height:300,'aria-hidden':'true'});
+function composer(){const i=el('input',{id:'cmd',placeholder:'Escreva o que você diria','aria-label':'Seu pedido',autocomplete:'off',onkeydown:e=>{if(e.key==='Enter')ask(i.value)}});const m=btn(listening?'Enviar fala':'Falar',mic,true);m.id='mic';return el('div',{style:'width:100%'},el('div',{class:'in'},i,m),el('div',{class:'mute',id:'note','aria-live':'polite'}))}
+function convo(){
+ return el('div',{class:'convo',id:'convo','aria-live':'polite'},el('div',{class:'mute'},'Para começar, diga “Hey Siri, abra o Alvor” ou “abra o assistente virtual Alvor”.'),S.log.map(m=>m.me?el('div',{class:'me'},m.me):[el('div',{class:'al'},m.text),m.card?m.card():null]))}
+function controls(){
+ return el('div',{class:'side'},
+  el('div',{class:'box'},el('h2',{},'Toque para simular, ou use o botão Falar'),el('div',{class:'btns'},EXAMPLES.map(([x])=>btn(x,()=>ask(x))))),
+  el('div',{class:'box'},el('h2',{},'Ajustes da usuária'),
+   el('label',{class:'sw',for:'aloud'},el('input',{type:'checkbox',id:'aloud',checked:S.aloud,onchange:e=>{S.aloud=e.target.checked;render()}}),'Falar valores em voz alta'),
+   row('Usado por voz hoje',`${money(S.used)} de ${money(DAY)}`),row('Limite por Pix',money(PER)),row('Palavra-chave de exemplo',WORD),
+   el('div',{class:'btns'},btn('Recomeçar',()=>{timers.forEach(clearInterval);timers.clear();Object.assign(S,{open:false,wait:null,car:'alvor',last:null,bal:4280,used:0,blocked:false,tries:0,log:[]});render()}))),
+  el('div',{class:'box'},el('h2',{},'Regras em teste'),el('ul',{},['Funciona com o iPhone bloqueado.','As respostas são ditas em voz alta; dá para desligar.','Palavra-chave só para quem você já pagou.','Novo destinatário ou valor alto pede o rosto.','No carro, o que pede rosto fica para depois.',`Pix por voz espera ${HOLD} s antes de sair.`].map(x=>el('li',{},x)))))}
+function widgets(){
+ const v=x=>S.show?money(x):'R$ ••••';
+ const open=q=>()=>{S.view='siri';ask(q);nav()};
+ const home=el('div',{class:'home '+S.style},
+  el('button',{class:'w wide',type:'button',onclick:()=>{S.view='siri';nav()}},el('div',{style:'display:flex;align-items:center;gap:12px'},el('canvas',{class:'worb',width:300,height:300,'aria-hidden':'true'}),el('div',{},el('b',{},'Falar com o Alvor'),el('br'),el('small',{},'Sem abrir o app')))),
+  el('button',{class:'w',type:'button',onclick:()=>{S.show=!S.show;render()}},el('small',{},'Saldo'),el('b',{},v(S.bal)),el('small',{},S.show?'Toque para esconder':'Toque para ver')),
+  el('button',{class:'w',type:'button',onclick:open('Quanto é minha fatura?')},el('small',{},'Faturas · vencem 08/01'),el('b',{},v(1626.7)),el('small',{},'2 cartões')),
+  el('button',{class:'w',type:'button',onclick:open('Quanto tem nas caixinhas?')},el('small',{},'Caixinha Viagem'),el('div',{class:'dotsring','aria-label':'62% da meta'},Array.from({length:50},(_,i)=>el('i',{class:i<31?'f':''}))),el('b',{},'62%')),
+  el('button',{class:'w',type:'button',onclick:open('Pix de 50 para o João')},el('small',{},'Pix rápido'),el('b',{},'João'),el('small',{},'R$ 50 · pede a palavra-chave')),
+  el('button',{class:'w wide',type:'button',onclick:open('Qual mês está mais folgado no cartão?')},el('small',{},'Parcelas no cartão · abril e maio são os mais folgados'),el('div',{class:'bars'},MONTHS.map(([m,x])=>el('span',{class:x<200?'low':''},el('i',{style:`height:${x/609*70}%`}),m)))));
+ const side=el('div',{class:'side'},el('div',{class:'box'},el('h2',{},'Estilo dos widgets'),el('div',{class:'seg'},[['alvor','Alvor vidro'],['bege','Bege em relevo']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(S.style===k),onclick:()=>{S.style=k;render()}},l)))),
+  el('div',{class:'box'},el('h2',{},'Como se comportam'),el('ul',{},['Valores começam escondidos na tela de início.','Tocar em um widget abre o assistente sobre a tela, sem entrar no app.','O atalho de Pix ainda passa pela palavra-chave.'].map(x=>el('li',{},x)))));
+ return[el('div',{class:'phone'},home),side]}
+/* tela do carro: ícones próprios, sem copiar os da Apple */
+const F='fill="#fff" stroke="none"';
+const G={
+tel:`<path ${F} d="M8.6 5.2c.8-.4 1.6-.2 2 .6l1.7 3.5c.3.7.2 1.4-.4 1.9l-1.2 1.1c1.2 2.4 2.9 4.100 5.300 5.300l1.1-1.2c.5-.6 1.3-.7 1.9-.4l3.500 1.700c.8.4 1 1.200.6 2-.9 2-2.6 3.100-4.600 2.8C11.600 21.600 6.400 16.400 5.500 9.800 5.200 7.800 6.600 6.100 8.600 5.200z"/>`,
+mus:`<g ${F}><path d="M11 7.5l11-2.4v3.2l-11 2.4z"/><path d="M11 8h1.8v11.500H11zM20.2 6H22v11.500h-1.800z"/><ellipse cx="9.4" cy="19.5" rx="3.4" ry="2.7"/><ellipse cx="18.6" cy="17.5" rx="3.4" ry="2.7"/></g>`,
+map:`<g stroke="none"><path fill="#a9d98b" d="M0 0h11L0 13z"/><path fill="#8cc7f2" d="M28 15v13H13z"/><path fill="none" stroke="#fff" stroke-width="3.2" d="M-2 21L30 7M9 -2l8 32"/><path fill="none" stroke="#f6c453" stroke-width="1.6" d="M-2 21L30 7"/><path fill="#e5484d" stroke="#fff" stroke-width="1" d="M19 4.500a5 5 0 015 5c0 3.600-5 8.500-5 8.500s-5-4.900-5-8.500a5 5 0 015-5z"/><circle cx="19" cy="9.5" r="1.8" fill="#fff"/></g>`,
+aud:`<g ${F}>${[[4,11,6],[8.500,7,14],[13,9.500,9],[17.500,4,20],[22,11.500,5]].map(([x,y,h])=>`<rect x="${x}" y="${y}" width="2.6" height="${h}" rx="1.3"/>`).join('')}</g>`,
+liv:`<g ${F}><path d="M13.200 8C10.500 5.800 7 5.600 3.500 6.600v14.600c3.500-.900 7-.6 9.700 1.400zM14.800 8c2.700-2.200 6.200-2.400 9.700-1.400v14.600c-3.500-.9-7-.6-9.700 1.400z"/></g>`,
+cal:`<g stroke="none"><path fill="#e5484d" d="M0 0h28v9H0z"/><text x="14" y="6.800" text-anchor="middle" font-size="5.2" font-weight="700" fill="#fff">SÁB</text><text x="14" y="23" text-anchor="middle" font-size="14" font-weight="400" fill="#17181b">2</text></g>`,
+aj:`<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h11M22 8h2M4 20h3M14 20h10"/><circle cx="18.500" cy="8" r="3" fill="#fff"/><circle cx="10.500" cy="20" r="3" fill="#fff"/></g>`,
+alv:`<g ${F}><path d="M7.500 19a6.500 6.500 0 0113 0z"/><rect x="3" y="20.500" width="22" height="2.2" rx="1.1"/><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M14 6v3M6 10l2 2M22 10l-2 2"/></g>`};
+const APPS=[['tel','Telefone','#6fe37a','#13a538'],['mus','Músicas','#ff7a59','#d9226a'],['map','Mapas','#f1ede4','#e4ded0'],['alv','Alvor','var(--b)','var(--a)'],['liv','Livros','#ffb23f','#ef7a0a'],['cal','Agenda','#fff','#f1f1f3'],['aj','Ajustes','#a3a9b1','#4a4f57'],['aud','Tocando','#b47cff','#5b2fc4']];
+function ico(k){const a=APPS.find(x=>x[0]===k),e=el('span',{class:'ico',style:`--c1:${a[2]};--c2:${a[3]}`});e.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+G[k]+'</svg>';return e}
+const openAlvor=()=>{S.car='alvor';if(!S.log.length)ask('Hey Siri, abra o Alvor');else render()};
+const carApp=([k,l])=>el('button',{class:'app',type:'button',onclick:k==='alv'?openAlvor:()=>note(l+' não faz parte desta simulação.')},ico(k),el('span',{},l));
+function carState(){
+ const last=[...S.log].reverse().find(m=>m.text),t=last?last.text:'',p=S.last;
+ if(S.blocked)return['Assistente bloqueado','Libere no celular quando parar'];
+ if(listening)return['Ouvindo…','Pode falar'];
+ if(S.wait)return['Diga a palavra-chave','Pix aguardando confirmação'];
+ const title=/^Certo/.test(t)?(p&&p.state==='sent'?'Pix enviado':'Enviando Pix'):/saldo/i.test(t)?'Saldo':/fatura/i.test(t)?'Faturas':/caixinhas/i.test(t)?'Caixinhas':/folgados/i.test(t)?'Parcelas do cartão':/^Desfeito/.test(t)?'Pix desfeito':/^Não vou/.test(t)?'Guardado para depois':/^Cancel/.test(t)?'Pix cancelado':'Alvor ouve você';
+ return[title,title==='Guardado para depois'?'Confirme quando o carro parar':'Resposta em voz alta']}
+function carScreen(){
+ const p=S.last,sending=p&&p.state==='wait';
+ const auto=el('span');auto.innerHTML='<svg class="carro" viewBox="0 0 24 16" aria-hidden="true"><path d="M5.5 1h13l2.4 5.2c1.3.4 2.1 1.4 2.1 2.8v4h-2v2h-3v-2H6v2H3v-2H1V9c0-1.4.8-2.400 2.100-2.800zm.9 1.800L5 6h14l-1.4-3.200zM5.500 8.500a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm13 0a1.500 1.500 0 100 3 1.500 1.500 0 000-3z"/></svg>';
+ const rail=el('div',{class:'rail'},auto.firstChild,el('b',{},'9:41'),el('div',{class:'sig'},[.6,1,1.4,1.8].map(h=>el('i',{style:`height:${h}cqw`})),'5G'),el('div',{class:'batt'},el('i')),
+  ['map','mus','tel'].map(k=>ico(k)),el('button',{class:'homebtn',type:'button','aria-label':'Tela inicial do carro',onclick:()=>{S.car='home';render()}}));
+ let main;
+ if(S.car==='home')main=el('div',{class:'grid'},APPS.map(carApp),el('div',{class:'pages'},el('i'),el('i'),el('i')));
+ else{const[h,sub]=carState();main=el('div',{class:'voz'},el('div',{class:'painel'},el('div',{class:'top'},'Alvor'),orb(),el('h3',{},h),el('p',{},sending?`Sai em `:sub,sending?el('span',{id:'left'+p.id},p.left+' s'):null),
+   sending?el('div',{class:'bar'},el('i',{id:'fill'+p.id,style:`width:${p.left/HOLD*100}%`})):null,
+   el('div',{class:'btns'},sending?btn('Desfazer',p.undo,true):S.wait?btn('Cancelar',()=>ask('cancelar'),true):btn(listening?'Enviar':'Falar',mic,true),btn('Encerrar',()=>{if(S.wait)ask('cancelar');try{tts?.stop();speechSynthesis.cancel()}catch(e){}S.car='home';render()}))))}
+ return el('div',{class:'bezel'},el('div',{class:'car-screen'},el('div',{class:'cp'},rail,main)))}
+function render(){
+ const st=$('stage');st.className='stage'+(car()?' car':'');
+ if(S.view==='widgets')st.replaceChildren(...widgets());
+ else if(car())st.replaceChildren(el('div',{class:'carwrap'},carScreen(),
+  el('div',{class:'box'},el('h2',{},'Sua fala (fora da tela do carro)'),composer(),S.wait?el('div',{class:'btns',style:'margin-top:8px'},btn(`Dizer “${WORD}”`,()=>ask(WORD),true)):null),
+  controls(),
+  el('div',{class:'box'},el('h2',{},'Transcrição para o case'),el('div',{class:'convo log',id:'convo','aria-live':'polite'},S.log.length?S.log.map(m=>m.me?el('div',{class:'me'},m.me):el('div',{},m.text)):el('div',{class:'mute'},'Nada foi dito ainda.')))));
+ else st.replaceChildren(el('div',{class:'phone'},el('div',{class:'clock'},el('span',{class:'mute'},'iPhone bloqueado · sábado, 2 de janeiro'),el('b',{},'9:41')),convo(),el('div',{class:'siri'},orb(),composer())),controls());
+ const c=$('convo');if(c)c.scrollTop=c.scrollHeight}
+function nav(){$('tabs').replaceChildren(...[['siri','Siri'],['widgets','Widgets'],['car','Carro']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(S.view===k),onclick:()=>{if(S.view!==k){S.log=[];S.wait=null;S.car='alvor'}S.view=k;nav();render()}},l)))}
+$('pals').replaceChildren(...[['','Brasa'],['noite','Noite']].map(([k,l],i)=>el('button',{type:'button','aria-pressed':String(!i),onclick:e=>{document.documentElement.dataset.p=k;[...$('pals').children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)))}},l)));
+const PTS=Array.from({length:600},(_,i)=>{const y=1-2*(i+.5)/600,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(ms){const t=still?1:ms/1000,css=getComputedStyle(document.documentElement),A=css.getPropertyValue('--a'),B=css.getPropertyValue('--b');
+ for(const c of document.querySelectorAll('canvas')){const own=c.classList.contains('worb')?getComputedStyle(c):null,o1=own?own.getPropertyValue('--o1'):A,o2=own?own.getPropertyValue('--o2'):B,d=own?9:4,x=c.getContext('2d'),cs=Math.cos(t*.5),sn=Math.sin(t*.5);x.clearRect(0,0,300,300);
+  for(const[px,py,pz]of PTS){const k=1+.12*Math.sin(px*4+t*2)+.08*Math.sin(py*5-t),X=(px*cs+pz*sn)*k,Z=(pz*cs-px*sn)*k;x.globalAlpha=Math.max(.2,(Z+1.3)/2.4);x.fillStyle=py>0?o2:o1;x.fillRect(150+X*(own?125:115),150+py*k*(own?125:115),d,d)}}
+ requestAnimationFrame(draw)}
+nav();render();requestAnimationFrame(draw);
+</script>
+
+
+
+<a href="./" style="position:fixed;left:14px;bottom:14px;z-index:99;font:600 13px sans-serif;color:#FFB08A;background:#120B0Dee;border:1px solid #ffffff26;border-radius:99px;padding:9px 14px;text-decoration:none">← Site do Alvor</a>
+<style>@media(max-width:760px){a[href="./"]{display:none}}</style>
+</body></html>

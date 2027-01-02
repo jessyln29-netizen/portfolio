@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "Sobre", id: "sobre" },
+  { label: "Alvor", id: "alvor" },
   { label: "Métodos IA", id: "metodos-ia" },
   { label: "Projetos IA", id: "projetos-ia" },
   { label: "Projetos pessoais", id: "trabalho" },

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { CaseHeaderA } from "../components/CaseHeader";
 import { motion } from "framer-motion";
-import { getProject, projects, aiProjects, methodProjects, type CaseSection } from "../data/projects";
+import { getProject, projects, aiProjects, methodProjects, featuredProjects, type CaseSection } from "../data/projects";
 import Reveal from "../components/Reveal";
 import DesignSystemShowcase from "../components/DesignSystemShowcase";
 import RaceOnStyleGuide from "../components/RaceOnStyleGuide";
@@ -98,7 +98,8 @@ export default function ProjectDetail() {
 
   const isAi = aiProjects.some((p) => p.id === project.id);
   const isMethod = methodProjects.some((p) => p.id === project.id);
-  const all = [...methodProjects, ...aiProjects, ...projects];
+  const isFeatured = featuredProjects.some((p) => p.id === project.id);
+  const all = [...featuredProjects, ...methodProjects, ...aiProjects, ...projects];
   const index = all.findIndex((p) => p.id === project.id);
   const next = all[(index + 1) % all.length];
   const rich = !!project.sections;
@@ -120,7 +121,7 @@ export default function ProjectDetail() {
             project={project}
             index={index}
             total={all.length}
-            onBack={() => navigate(isMethod ? "/#metodos-ia" : isAi ? "/#projetos-ia" : "/#trabalho")}
+            onBack={() => navigate(isFeatured ? "/#alvor" : isMethod ? "/#metodos-ia" : isAi ? "/#projetos-ia" : "/#trabalho")}
             onPrev={() => go(all[(index - 1 + all.length) % all.length])}
             onNext={() => go(next)}
           />

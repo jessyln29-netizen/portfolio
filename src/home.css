@@ -671,3 +671,17 @@ header.site-nav{ position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
 .wa-fab svg{ width:30px; height:30px; }
 @media (max-width:480px){ .wa-fab{ right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); width:52px; height:52px; } }
 @media (prefers-reduced-motion: reduce){ .wa-fab{ transition:none; } }
+
+/* Case em destaque (Alvor): mesmo cartão dos Métodos IA, em tons de brasa */
+.alv{ padding-bottom: 0; }
+.alv .mx2-card{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: linear-gradient(135deg, rgba(241,90,58,0.24), rgba(109,38,31,0.16) 50%, rgba(255,176,138,0.08)); }
+:root[data-theme="light"] .alv .mx2-card{ background: linear-gradient(135deg, rgba(241,90,58,0.18), rgba(255,255,255,0.7) 50%, rgba(255,176,138,0.22)); }
+.alv .mx2-glow{ background: radial-gradient(circle, rgba(241,90,58,0.38), transparent 65%); }
+.alv .mx2-role b{ color: #F15A3A; }
+.alv .mx2-eyebrow i{ background: #F15A3A; box-shadow: 0 0 0 4px rgba(241,90,58,0.22); }
+.alv-actions{ display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.alv-link{ font-weight: 600; color: var(--ink); text-underline-offset: 4px; text-decoration: underline; }
+.alv-phones{ display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 0; border: 0; background: none; cursor: pointer; }
+.alv-phones img{ width: min(46%, 270px); height: auto; border-radius: 32px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 40px 70px -35px rgba(0,0,0,0.75); }
+.alv-phones img:last-child{ margin-top: 48px; }
+@media (max-width: 960px){ .alv .mx2-card{ grid-template-columns: 1fr; padding-bottom: 32px; } .alv-phones{ margin-top: 32px; gap: 12px; } .alv-phones img{ border-radius: 22px; } }

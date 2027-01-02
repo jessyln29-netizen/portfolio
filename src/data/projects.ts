@@ -133,6 +133,17 @@ import seReceita from "../assets/se-receita.webp";
 import sePedido from "../assets/se-pedido.webp";
 import seCelular from "../assets/se-celular.webp";
 
+import alHero from "../assets/al-hero.webp";
+import alHome from "../assets/al-home.webp";
+import alCartao from "../assets/al-cartao.webp";
+import alPix from "../assets/al-pix.webp";
+import alCaixinhas from "../assets/al-caixinhas.webp";
+import alSiri from "../assets/al-siri.webp";
+import alWidgets from "../assets/al-widgets.webp";
+import alBege from "../assets/al-widgets-bege.webp";
+import alCarro from "../assets/al-carro.webp";
+import alLogin from "../assets/al-login.webp";
+
 export type ProjectBlock =
   | { label: string; paragraphs: string[] }
   | { label: string; items: string[] };
@@ -1780,6 +1791,101 @@ export const aiProjects: Project[] = [
   },
 ];
 
+/** Case em destaque na home, antes dos Métodos IA. */
+export const featuredProjects: Project[] = [
+  {
+    id: "alvor",
+    name: "Alvor",
+    tag: "Projeto conceito · Banco com IA",
+    cover: alHero,
+    coverAlt: "Três telas do Alvor: cartão, início do aplicativo e conversa com o assistente",
+    kicker: "Um banco que você usa sem precisar abrir o app.",
+    cardDesc: "Conversa, telas e toque no mesmo banco: no aplicativo, nos widgets, pela Siri e no carro.",
+    summary:
+      "O Alvor é um estudo de um banco com inteligência artificial. Não é um chatbot: conversa, componentes visuais e toque fazem parte da mesma experiência, e o que a pessoa pede é montado na tela na hora.\n\nA hipótese que guia o projeto é que, quando o caminho antigo fica ao lado, o hábito vence o novo. A segunda ideia é levar o banco para fora do aplicativo: widgets, Siri com o celular bloqueado e carro.\n\nO banco e os dados são fictícios. O protótipo tem respostas roteirizadas e ainda não foi testado com pessoas.",
+    meta: [
+      { label: "Meu papel", value: "Ideia e direção · Product Design · UX · Identidade visual" },
+      { label: "Tipo", value: "Estudo conceitual · protótipo navegável" },
+      { label: "IA no processo", value: "Claude: pesquisa e protótipos\nGemini: imagens da campanha" },
+      { label: "Ano", value: "2027" },
+    ],
+    heroImage: alHero,
+    heroImageAlt: "Três telas do Alvor: cartão, início do aplicativo e conversa com o assistente",
+    sections: [
+      {
+        kicker: "A ideia",
+        title: "O pedido vira tela",
+        image: alHome,
+        imageAlt: "Início do Alvor com saldo, esfera de voz e atalhos",
+        layout: "imageRight",
+        paragraphs: [
+          "Em vez de procurar a função em menus, a pessoa diz o que precisa. O saldo continua no topo, a voz fica no centro e os atalhos vêm logo abaixo.",
+        ],
+        bullets: ["Banco híbrido: conversa, componentes visuais e toque", "Presença do assistente em uma esfera de pontos", "Duas paletas: Brasa e Noite"],
+      },
+      {
+        kicker: "No app",
+        title: "Fatura, cartões e caixinhas na hora",
+        image: alCartao,
+        imageAlt: "Cartões físico e virtual com a fatura atual",
+        layout: "imageLeft",
+        paragraphs: ["O protótipo cobre login, cadastro por voz ou texto, chave Pix, Pix, caixinhas, cartão e fatura, perfil de investidor e extrato."],
+      },
+      {
+        kicker: "Fora do app",
+        title: "Mãos ocupadas? É só chamar",
+        image: alSiri,
+        imageAlt: "Pix pedido por voz com o iPhone bloqueado",
+        layout: "imageRight",
+        paragraphs: ["Com o iPhone bloqueado, o Alvor responde às consultas em voz alta e prepara o Pix. Siri, widgets e carro são simulados."],
+      },
+      {
+        kicker: "Widgets",
+        title: "Saldo e fatura na tela de início",
+        image: alWidgets,
+        imageAlt: "Widgets do Alvor no iPhone",
+        layout: "imageLeft",
+        paragraphs: ["Os valores começam escondidos, e o atalho de Pix ainda passa pela palavra-chave."],
+      },
+      {
+        kicker: "No carro",
+        title: "Pergunta e resposta, sem texto na tela",
+        image: alCarro,
+        imageAlt: "Central do carro com a tela de voz do Alvor",
+        layout: "imageFull",
+        paragraphs: ["A tela mostra só a presença do assistente. O que pede o rosto fica pendente até o carro parar."],
+      },
+      {
+        kicker: "Segurança proposta",
+        title: "Quanto maior o risco, maior a confirmação",
+        bullets: [
+          "Palavra-chave só para quem já recebeu e para valores dentro do costume",
+          "Destinatário novo ou valor alto pede o rosto",
+          "Limite por transação e limite somado no dia",
+          "Pix por voz espera 30 segundos e pode ser desfeito",
+          "Proposta de modo essencial sem IA: saldo, Pix, resgate, boleto e bloqueio",
+        ],
+        quote: "Risco em aberto: outra pessoa pode ouvir a palavra-chave.",
+      },
+      {
+        kicker: "Próximos passos",
+        title: "Testar com pessoas",
+        paragraphs: ["O próximo passo é observar de 3 a 5 pessoas em tarefas como ver quanto podem gastar, fazer um Pix e entender a fatura. Nome, marca e domínio também precisam ser verificados."],
+      },
+    ],
+    galleryTitle: "O Alvor, tela a tela",
+    gallery: [
+      { id: 1, title: "Entrada", description: "Senha ou rosto simulado", imageSrc: alLogin },
+      { id: 2, title: "Início", description: "Saldo, voz e atalhos", imageSrc: alHome },
+      { id: 3, title: "Pix", description: "Para quem é o Pix?", imageSrc: alPix },
+      { id: 4, title: "Caixinhas", description: "Guardar dinheiro", imageSrc: alCaixinhas },
+      { id: 5, title: "Widgets", description: "Estilo em bege com relevo", imageSrc: alBege },
+    ],
+    galleryVariant: "poster",
+    endCta: { url: "/prototipos/alvor/", label: "Ver o site do Alvor", title: "Agora conheça o Alvor.", accent: "#F15A3A", accentText: "#1A0C12" },
+  },
+];
+
 export const methodProjects: Project[] = [
   {
     id: "sobrinho",
@@ -2015,6 +2121,7 @@ export const methodProjects: Project[] = [
 ];
 
 export const getProject = (id?: string) =>
+  featuredProjects.find((p) => p.id === id) ??
   projects.find((p) => p.id === id) ??
   aiProjects.find((p) => p.id === id) ??
   methodProjects.find((p) => p.id === id);
