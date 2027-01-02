@@ -6,11 +6,6 @@ import impostoD from "../assets/df-meu-imposto-d.webp";
 import impostoM from "../assets/df-meu-imposto-m.webp";
 import squadD from "../assets/df-squad-up-d.webp";
 import squadM from "../assets/df-squad-up-m.webp";
-import ezcallD from "../assets/df-ezcall-d.webp";
-import afD from "../assets/df-antifraude-d.webp";
-import etD from "../assets/df-eztracker-d.webp";
-import apD from "../assets/df-app-ezpag-d.webp";
-import enviaD from "../assets/df-envia-d.webp";
 
 const REPO = "https://github.com/jessyln29-netizen/portfolio";
 
@@ -80,90 +75,6 @@ const dados: Record<string, Info> = {
       ["4 páginas", "home, recrutamento, ID de soldado e arsenal"],
       ["6 versões", "publicadas em um único dia"],
       ["21/12/2026", "no ar desde"],
-    ],
-  },
-  "app-ezpag": {
-    pasta: "app-ezpag",
-    desk: apD,
-    empresa: true,
-    tema: { bg: "#0D0F0E", ink: "#F2F5F3", soft: "#A3ADA7", accent: "#2EE59D", accentInk: "#062A19", card: "#171A18", line: "#272C29" },
-    ia: "O Claude construiu o app navegável a partir das minhas decisões de fluxo e interface, junto com o arquivo do Figma e o documento de QA.",
-    commit: "aa685e012c62eb3c11cf0f41fc7bc085268045ab",
-    msg: "App EzPag: primeiro card de Projetos IA, protótipo com senha, design system e sem nomes de colegas",
-    data: "20/12/2026",
-    stats: [
-      ["1 pessoa", "do discovery ao protótipo no ar"],
-      ["3 jornadas", "cobrança, compra self-service e ajuda"],
-      ["2 temas", "claro e escuro"],
-      ["20/12/2026", "no ar desde"],
-    ],
-  },
-  ezcall: {
-    pasta: "ezcall",
-    desk: ezcallD,
-    empresa: true,
-    tema: { bg: "#EEF6F1", ink: "#0B1A12", soft: "#4F6358", accent: "#0E7E4E", accentInk: "#FFFFFF", card: "#FFFFFF", line: "#CDE6DA" },
-    ia: "Claude e ChatGPT na análise das transcrições. O Claude construiu o protótipo funcional, versão a versão.",
-    commit: "ceed4f4befa5bce55ccf2451c05274f962247fff",
-    msg: "Ezcall: nova capa, banner e protótipo navegável (nomes do time substituídos)",
-    data: "14/10/2026",
-    stats: [
-      ["1 pessoa", "do discovery ao protótipo no ar"],
-      ["6 versões", "do produto, a última com modo escuro"],
-      ["5 publicações", "do protótipo no portfólio"],
-      ["14/10/2026", "no ar desde"],
-    ],
-  },
-  antifraude: {
-    pasta: "antifraude",
-    desk: afD,
-    empresa: true,
-    tema: { bg: "#101512", ink: "#F2F5F3", soft: "#A3B1A8", accent: "#27F795", accentInk: "#062A19", card: "#18201B", line: "#26322B" },
-    ia: "O Claude sintetizou os workshops e construiu o protótipo funcional a partir do fluxo que desenhei.",
-    commit: "7f1aa8db2e3e91c23ff9314134d267fd30c0e250",
-    msg: "Projetos IA: case Antifraude (discovery, workshops e protótipo), dados sensíveis substituídos",
-    data: "14/10/2026",
-    stats: [
-      ["1 pessoa", "do discovery ao protótipo no ar"],
-      ["5 etapas", "de análise, com o risco sempre à vista"],
-      ["4 publicações", "do protótipo no portfólio"],
-      ["14/10/2026", "no ar desde"],
-    ],
-  },
-  eztracker: {
-    pasta: "eztracker",
-    desk: etD,
-    empresa: true,
-    tema: { bg: "#EAFBF3", ink: "#04251A", soft: "#3E6255", accent: "#04251A", accentInk: "#EAFBF3", card: "#FFFFFF", line: "#C9F5E6" },
-    ia: "O Claude estruturou a visão do produto e construiu o protótipo funcional a partir da jornada que desenhei.",
-    commit: "f465a6ad1780cc0988d5a279cf040fdcc950773b",
-    msg: "Projetos IA: case EzTracker (atribuição de leads), protótipo com senha",
-    data: "15/10/2026",
-    stats: [
-      ["1 pessoa", "do discovery ao protótipo no ar"],
-      ["6 áreas", "dashboard, campanhas, links, parceiros, leads e monitoramento"],
-      ["2 publicações", "do protótipo no portfólio"],
-      ["15/10/2026", "no ar desde"],
-    ],
-  },
-  envia: {
-    pasta: "envia-plus",
-    desk: enviaD,
-    empresa: true,
-    url: "https://jessyln29-netizen.github.io/envia-plus/",
-    endereco: "jessyln29-netizen.github.io/envia-plus",
-    repo: "jessyln29-netizen / envia-plus",
-    host: "GitHub Pages",
-    tema: { bg: "#F6F2FF", ink: "#1E1240", soft: "#5A4F7A", accent: "#5B21D6", accentInk: "#FFFFFF", card: "#FFFFFF", line: "#E3DAFB" },
-    ia: "O Claude construiu a landing page e o app MVP a partir das minhas decisões de fluxo e interface.",
-    commit: "8563988a77e5ee8be38f25bfae796936a692fd45",
-    msg: "Envia+ landing page",
-    data: "27/07/2026",
-    stats: [
-      ["1 pessoa", "da landing page ao app"],
-      ["2 entregas", "landing page e app MVP"],
-      ["7 versões", "publicadas em um único dia"],
-      ["27/07/2026", "no ar desde"],
     ],
   },
 };
