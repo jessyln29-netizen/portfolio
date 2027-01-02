@@ -135,11 +135,8 @@ import seCelular from "../assets/se-celular.webp";
 
 import alHero from "../assets/al-hero.webp";
 import alHome from "../assets/al-home.webp";
-import alCartao from "../assets/al-cartao.webp";
 import alPix from "../assets/al-pix.webp";
 import alCaixinhas from "../assets/al-caixinhas.webp";
-import alSiri from "../assets/al-siri.webp";
-import alWidgets from "../assets/al-widgets.webp";
 import alBege from "../assets/al-widgets-bege.webp";
 import alCarro from "../assets/al-carro.webp";
 import alLogin from "../assets/al-login.webp";
@@ -161,7 +158,7 @@ export type CaseSection = {
   /** Comparação lado a lado (ex.: o que respondia × o que não respondia). */
   compare?: { title: string; items: string[]; tone?: "yes" | "no" }[];
   /** Painel de identidade visual exibido logo abaixo do texto. */
-  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade" | "deploy";
+  board?: "meu-imposto" | "serene-referencias" | "serene-identidade" | "serene-imagens" | "ezcall-identidade" | "antifraude-identidade" | "deploy" | "alvor-estudo" | "alvor-mercado" | "alvor-identidade" | "alvor-fontes";
   /** Frase de fechamento em destaque. */
   quote?: string;
 };
@@ -1806,72 +1803,25 @@ export const featuredProjects: Project[] = [
     meta: [
       { label: "Meu papel", value: "Ideia e direção · Product Design · UX · Identidade visual" },
       { label: "Tipo", value: "Estudo conceitual · protótipo navegável" },
-      { label: "IA no processo", value: "Claude: pesquisa e protótipos\nGemini: imagens da campanha" },
-      { label: "Ano", value: "2027" },
+      { label: "Para quem", value: "Pessoa física, com visão futura para PJ" },
+      { label: "Ferramentas", value: "Claude · Gemini" },
+      { label: "Telas", value: "Login, início, Pix, cartão, caixinhas, widgets, Siri e carro" },
+      { label: "Observação", value: "Projeto conceito: dados fictícios, respostas roteirizadas, ainda sem teste com pessoas. Sem vínculo com a Apple." },
     ],
     heroImage: alHero,
     heroImageAlt: "Três telas do Alvor: cartão, início do aplicativo e conversa com o assistente",
     sections: [
-      {
-        kicker: "A ideia",
-        title: "O pedido vira tela",
-        image: alHome,
-        imageAlt: "Início do Alvor com saldo, esfera de voz e atalhos",
-        layout: "imageRight",
-        paragraphs: [
-          "Em vez de procurar a função em menus, a pessoa diz o que precisa. O saldo continua no topo, a voz fica no centro e os atalhos vêm logo abaixo.",
-        ],
-        bullets: ["Banco híbrido: conversa, componentes visuais e toque", "Presença do assistente em uma esfera de pontos", "Duas paletas: Brasa e Noite"],
-      },
-      {
-        kicker: "No app",
-        title: "Fatura, cartões e caixinhas na hora",
-        image: alCartao,
-        imageAlt: "Cartões físico e virtual com a fatura atual",
-        layout: "imageLeft",
-        paragraphs: ["O protótipo cobre login, cadastro por voz ou texto, chave Pix, Pix, caixinhas, cartão e fatura, perfil de investidor e extrato."],
-      },
-      {
-        kicker: "Fora do app",
-        title: "Mãos ocupadas? É só chamar",
-        image: alSiri,
-        imageAlt: "Pix pedido por voz com o iPhone bloqueado",
-        layout: "imageRight",
-        paragraphs: ["Com o iPhone bloqueado, o Alvor responde às consultas em voz alta e prepara o Pix. Siri, widgets e carro são simulados."],
-      },
-      {
-        kicker: "Widgets",
-        title: "Saldo e fatura na tela de início",
-        image: alWidgets,
-        imageAlt: "Widgets do Alvor no iPhone",
-        layout: "imageLeft",
-        paragraphs: ["Os valores começam escondidos, e o atalho de Pix ainda passa pela palavra-chave."],
-      },
-      {
-        kicker: "No carro",
-        title: "Pergunta e resposta, sem texto na tela",
-        image: alCarro,
-        imageAlt: "Central do carro com a tela de voz do Alvor",
-        layout: "imageFull",
-        paragraphs: ["A tela mostra só a presença do assistente. O que pede o rosto fica pendente até o carro parar."],
-      },
-      {
-        kicker: "Segurança proposta",
-        title: "Quanto maior o risco, maior a confirmação",
-        bullets: [
-          "Palavra-chave só para quem já recebeu e para valores dentro do costume",
-          "Destinatário novo ou valor alto pede o rosto",
-          "Limite por transação e limite somado no dia",
-          "Pix por voz espera 30 segundos e pode ser desfeito",
-          "Proposta de modo essencial sem IA: saldo, Pix, resgate, boleto e bloqueio",
-        ],
-        quote: "Risco em aberto: outra pessoa pode ouvir a palavra-chave.",
-      },
-      {
-        kicker: "Próximos passos",
-        title: "Testar com pessoas",
-        paragraphs: ["O próximo passo é observar de 3 a 5 pessoas em tarefas como ver quanto podem gastar, fazer um Pix e entender a fatura. Nome, marca e domínio também precisam ser verificados."],
-      },
+      {kicker: "Introdução", title: "Um banco que atende pelo nome", paragraphs: ["O ponto de partida foi uma pergunta: e se a pessoa não precisasse procurar nada no app do banco? Hoje ela trabalha para o app: descobre em qual menu está cada função, traduz a dúvida em saldo, extrato e fatura e junta tudo sozinha para decidir.", "A proposta é inverter: a pessoa diz o que quer resolver, e o app monta a resposta. É uma hipótese de design, que ainda precisa ser validada com usuários."]},
+      {kicker: "Estudo inicial", title: "Antes da tela, entender se a ideia se sustentava", paragraphs: ["O primeiro estudo mostrou que a ideia é viável e que o mercado já caminha nessa direção. Banco com chat já não é novidade. O espaço para se diferenciar está no equilíbrio entre conversa e interface visual."], bullets: ["O nome técnico para a ideia é interface generativa: a IA monta o componente visual na hora.", "O desenho mais promissor é híbrido: a conversa é a porta de entrada e o toque continua valendo.", "Dinheiro exige confirmação clara, autenticação e registro: a IA prepara, a pessoa aprova."], board: "alvor-estudo"},
+      {kicker: "Cenário", title: "Tem gente perto, e o espaço está no formato", paragraphs: ["Comparei quem já opera por conversa. Nas fontes consultadas não apareceu um banco com o formato proposto aqui, o que não prova que ninguém esteja construindo."], board: "alvor-mercado"},
+      {kicker: "Pesquisa de UX", title: "Menos interface no centro, não interface nenhuma", paragraphs: ["Estudei artigos da Nielsen Norman Group e de autores de produto e tecnologia. Há uma direção, não um consenso, e ainda falta evidência de uso em larga escala num banco."], bullets: ["A pessoa passa a dizer o resultado que quer, e o futuro tende a ser híbrido: só chat exige saber escrever bem o pedido.", "Telas montadas na hora podem prejudicar o uso se mudarem demais.", "Permissão, recibo, reversão e atendimento humano fazem parte da interface.", "Pagamentos pedem confirmação explícita, mesmo numa experiência sem telas."]},
+      {kicker: "Hipótese e decisões", title: "Conversa para pedir, visual para entender, toque para decidir", paragraphs: ["A hipótese central: quando o caminho antigo fica ao lado, o hábito vence o novo. Ela nasce de uma experiência de uso e precisa ser testada."], image: alHome, imageAlt: "Início do Alvor com saldo, esfera de voz e atalhos", layout: "imageRight", bullets: ["Não é um app de telas fixas nem um chat em que a resposta some na rolagem.", "A IA combina componentes aprovados; os dados vêm do banco.", "Saída sempre visível: bloquear o cartão e falar com uma pessoa."]},
+      {kicker: "Direção visual", title: "Brasa, Noite e uma presença feita de pontos", paragraphs: ["Alvor é a primeira luz do dia. A marca é um sol nascendo, e a IA aparece como uma esfera de pontos que se move. Fundo escuro, vidro e muito respiro deixam o saldo e a voz em primeiro plano."], board: "alvor-identidade"},
+      {kicker: "Fora do app", title: "Mãos ocupadas? É só chamar", paragraphs: ["Com o iPhone bloqueado, o Alvor responde em voz alta e prepara o Pix. Widgets deixam saldo, fatura e caixinhas à mão, e no carro a tela mostra só a presença do assistente. Siri, widgets e carro são simulados."], image: alCarro, imageAlt: "Central do carro com a tela de voz do Alvor", layout: "imageFull"},
+      {kicker: "Segurança", title: "Quanto maior o risco, maior a confirmação", paragraphs: ["Antes de desenhar as regras, estudei como Nubank, Inter e FAB se protegem e o que LGPD e Banco Central pedem. É um resumo de design, não um parecer jurídico."], bullets: ["Voz serve para pedir; valor alto ou destinatário novo pede o rosto, porque voz pode ser clonada.", "Palavra-chave só para quem já recebeu, com limite por transação e por dia.", "Pix por voz espera 30 segundos e pode ser desfeito.", "Conteúdo recebido, como boleto ou mensagem, é só dado: não dá ordens à IA.", "Proposta de modo essencial sem IA: saldo, Pix, resgate, boleto e bloqueio."], quote: "Risco em aberto: outra pessoa pode ouvir a palavra-chave."},
+      {kicker: "Processo", title: "Estudo, protótipo e um ajuste por vez", paragraphs: ["O Claude apoiou a pesquisa e construiu os protótipos. Eu defini o que entrava, avaliei cada versão na tela e pedi os ajustes."], bullets: ["Escopo fechado primeiro em pessoa física.", "Saldo mantido no topo e atalhos logo abaixo, levando à IA por voz.", "Duas paletas escolhidas e componentes refinados a partir de referências.", "Fase 2: Siri, widgets e carro, depois de perceber que o ponto-chave é usar sem abrir o app."]},
+      {kicker: "Desafios e próximos passos", title: "O que ainda precisa ser provado", bullets: ["Testar com 3 a 5 pessoas: quanto posso gastar, Pix, fatura e cobrança, inclusive onde travam.", "Validar se a pessoa confia num banco sem menus.", "Verificar marca no INPI e domínio.", "Conferir os textos oficiais das regras antes de qualquer promessa."]},
+      {kicker: "Fontes", title: "O que foi estudado", paragraphs: ["Fontes consultadas entre 1º e 2 de janeiro de 2027. Números de mercado são projeções e intenções de investimento, não resultados do Alvor."], board: "alvor-fontes"},
     ],
     galleryTitle: "O Alvor, tela a tela",
     gallery: [
